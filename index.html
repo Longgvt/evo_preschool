@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVO Preschool – Phương án V1</title>
+<meta name="claude:search" content="Hồ sơ phương án ý tưởng cho một ngôi nhà 5 tầng kết hợp trường mầm non định hướng khoa học, công nghệ và tiếng Anh, gửi cho kiến trúc sư. Người xem xoay mô hình 3D, tách tầng, xem đường điện nước và khung kết cấu, đọc mặt bằng từng tầng có lớp điện, nước, kết cấu và phòng cháy, mặt đứng, mặt cắt, sơ đồ cấp thoát nước và danh mục vật tư theo khu. Giống một bộ hồ sơ kiến trúc sơ bộ dạng trang web.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f151d);--ink:light-dark(#17202b,#e7ecf1);--mute:light-dark(#55606e,#a3aebb);--line:light-dark(#e1e5ea,#26313f);--card:light-dark(#f3f5f8,#16202b);--navy:#17284A;--sun:#FFC531;--teal:light-dark(#0B7F78,#3cc9bf);--leaf:#5DAE3B;--warn:light-dark(#B4432E,#f08a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2','Be Vietnam Pro',sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* ===== 3D workspace v1.1 ===== */
+.s3d{display:grid;grid-template-columns:minmax(0,1fr) 400px;border-bottom:1px solid var(--line);background:var(--bg)}
+.stage{position:relative;height:min(80vh,820px);min-height:480px;background:#dfeaf2;overflow:hidden;touch-action:none}
+#c3d{position:absolute;inset:0;z-index:0}
+.bar{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;z-index:5;pointer-events:none;justify-content:space-between}
+.bar>*{pointer-events:auto}
+.seg{display:flex;flex-wrap:wrap;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px #0002}
+.seg button{background:none;border:0;padding:0 12px;min-height:40px;color:#17202b;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:600}
+.seg.tools button[aria-pressed=true]{background:#FFC531;color:#17284A}
+.hint{position:absolute;left:10px;top:62px;right:auto;bottom:auto;max-width:430px;background:#ffffffee;color:#17202b;border-radius:10px;padding:8px 34px 8px 12px;font-size:13px;line-height:1.45;z-index:4;box-shadow:0 1px 4px #0002}
+.hint button{position:absolute;right:4px;top:4px;border:0;background:none;font-size:18px;width:28px;height:28px;color:#17202b}
+.legend3d{position:absolute;right:10px;top:62px;background:#ffffffe6;color:#17202b;border-radius:10px;padding:8px 10px;font-size:12px;z-index:3;display:grid;gap:3px}
+.legend3d i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.ctx{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:5;pointer-events:none}
+.crow{pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#ffffffee;color:#17202b;border-radius:10px;padding:4px 6px;box-shadow:0 1px 4px #0002;font-size:13px;max-width:100%}
+.crow .cl{font-weight:600;padding:0 4px;color:#17284A}
+.crow button{border:1px solid #d5dbe2;background:#fff;color:#17202b;border-radius:8px;min-height:34px;padding:0 10px;font-size:13px}
+.crow button[aria-pressed=true]{background:#17284A;color:#fff;border-color:#17284A}
+.crow .sep{width:1px;height:22px;background:#d5dbe2;margin:0 2px}
+.crow input[type=range]{width:130px;accent-color:#17284A}
+.crow output{font-variant-numeric:tabular-nums;min-width:4.5em;font-weight:600}
+.crow select{border:1px solid #d5dbe2;border-radius:8px;min-height:34px;background:#fff;color:#17202b;font-size:13px}
+.crow .cut{display:flex;align-items:center;gap:6px;padding:0 4px}
+.fbtn{display:flex;gap:3px}
+.fbtn button{min-width:40px}
+.lbl{background:#17284Ae8;color:#fff;font:600 11px/1.25 'Be Vietnam Pro',sans-serif;padding:3px 7px;border-radius:6px;white-space:nowrap;cursor:pointer;pointer-events:auto;user-select:none;text-align:center}
+.lbl small{display:block;font-weight:500;opacity:.85;font-size:10px}
+.lbl.big{background:#FFC531;color:#17284A;font-size:12px}
+.lbl.tech{background:#fff;color:#17202b;border:1px solid #9aa7b6}
+.lbl.room{background:#ffffffee;color:#17202b;border:1px solid #9aa7b6;font-size:11px}
+.lbl.dim{background:#fff;color:#17284A;border:1px solid #17284A;cursor:default;font-size:11px}
+.lbl.meas{background:#e11d48;color:#fff;cursor:default}
+.lbl:hover{outline:2px solid #FFC531}
+.mini{pointer-events:auto;align-self:stretch;background:#fff;color:#17202b;border-radius:12px;box-shadow:0 2px 12px #0003;padding:8px 10px;display:none;align-items:center;gap:8px}
+.mini b{display:block;font-size:14px;line-height:1.25}
+.mini span{font-size:12px;color:#55606e}
+.mini div{flex:1;min-width:0}
+.mini button{border:0;border-radius:8px;min-height:36px;padding:0 10px;background:#17284A;color:#fff;font-size:13px}
+.mini button.x{background:#eef1f5;color:#17202b;min-width:36px}
+.toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:#17284A;color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;z-index:8}
+.side{border-left:1px solid var(--line);height:min(80vh,820px);min-height:480px;overflow:auto;background:var(--bg);display:flex;flex-direction:column}
+.tabs{position:sticky;top:0;z-index:2;display:flex;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;min-height:46px;font-size:14px;color:var(--mute);padding:0 4px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sun);font-weight:700}
+.pane{padding:16px 18px 24px}
+.pane h2{font-size:26px;margin:2px 0 4px}
+.pane h3{font:700 15px 'Be Vietnam Pro',sans-serif;margin:16px 0 6px;color:var(--teal)}
+.pane .cat{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0}
+.pane .where{color:var(--mute);font-size:14px;margin:4px 0 10px;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin:10px 0}
+.kpis div{background:var(--card);border-radius:10px;padding:8px 10px}
+.kpis b{display:block;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpis span{font-size:12px;color:var(--mute)}
+.warn{background:light-dark(#fff4e0,#3a2c10);border-left:4px solid #e8a000;border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
+table.kv{width:100%;border-collapse:collapse;font-size:14px}
+table.kv th{text-align:left;font-weight:600;color:var(--mute);width:38%;vertical-align:top;padding:6px 8px 6px 0;border-top:1px solid var(--line)}
+table.kv td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.acts button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:38px;padding:0 12px;font-size:14px}
+.acts button:first-child{background:var(--navy);color:#fff;border-color:var(--navy)}
+details.zs{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
+details.zs summary{cursor:pointer;font-weight:600;font-size:14px}
+details.zs ul{margin:0;padding-left:18px;font-size:14px}
+label.note{display:block;font-size:14px;font-weight:600;margin-top:12px}
+label.note small{font-weight:400;color:var(--mute)}
+label.note textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
+.tbl th,.tbl td{padding:6px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr[data-floor],.tbl tr[data-room]{cursor:pointer}
+.tbl tr[data-floor]:hover,.tbl tr[data-room]:hover{background:var(--card)}
+.chipz{display:flex;flex-wrap:wrap;gap:6px}
+.chipz button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;min-height:34px}
+.rl{list-style:none;margin:0 0 6px;padding:0}
+.rl button{display:flex;justify-content:space-between;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px;font-size:14px;text-align:left}
+.rl button:hover{background:var(--card)}
+.rl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nl article{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.nl h4{margin:0;font-size:15px}
+.nl p{margin:4px 0 6px;font-size:14px;white-space:pre-wrap}
+.nl .cat{font-size:12px;color:var(--mute)}
+.nl button,.pane .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:34px;padding:0 10px;font-size:13px;margin-right:6px}
+.empty{color:var(--mute);font-size:14px}
+.s3d.fs{position:fixed;inset:0;z-index:1000;height:100vh;height:100dvh}
+.s3d.fs .stage,.s3d.fs .side{height:100%;max-height:none;min-height:0}
+.s3d.fs .mini{display:none!important}
+@media(max-width:960px){
+.s3d{grid-template-columns:1fr}
+.stage{height:72vh;min-height:430px}
+.side{height:auto;max-height:none;min-height:0;border-left:0;border-top:1px solid var(--line)}
+.mini:not([hidden]){display:flex}
+.s3d.fs{grid-template-rows:58% 42%}
+.s3d.fs .side{overflow:auto}
+.seg button{padding:0 9px;font-size:13px;min-height:36px}
+.hint{top:auto;bottom:auto;top:132px;right:10px;font-size:12px;max-width:none}
+.lbl{font-size:10px;padding:2px 5px}.lbl.big{font-size:11px}.lbl small{font-size:9px}
+.crow input[type=range]{width:96px}
+.legend3d{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#F4F6FA}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end;padding-block:34px 26px}
+.brand{display:flex;align-items:center;gap:12px;font:800 22px/1 'Baloo 2',sans-serif;color:var(--sun);margin:0 0 14px}
+.hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;color:#fff}
+.hero p.lead{margin:12px 0 0;color:#c8d2e0;max-width:660px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.figs div{background:#22375f;border-radius:12px;padding:12px 14px}
+.figs dt{font-size:13px;color:#b9c6d8}.figs dd{margin:2px 0 0;font:800 26px/1.1 'Baloo 2',sans-serif;color:#fff}
+.figs dd small{font:500 13px 'Be Vietnam Pro',sans-serif;color:#b9c6d8}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div>
+<p class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#FFC531"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="#17284A" stroke-width="2.2" transform="rotate(-28 20 20)"/><circle cx="20" cy="20" r="5" fill="#17284A"/></svg>EVO Preschool</p>
+<h1>Nhà 5 tầng – trường mầm non Khoa học, Công nghệ &amp; Tiếng Anh</h1>
+<p class="lead">Thôn Phú Trạch, xã Mễ Sở, Hưng Yên. Phương án ý tưởng V1.1 (23/12/2026) để chủ đầu tư và kiến trúc sư thống nhất công năng trước khi lập hồ sơ thiết kế. Tầng 1–2 là trường, tầng 3 là sàn đa năng, tầng 4–5 là nhà ở và sân thượng BBQ.</p>
+</div>
+<dl class="figs">
+<div><dt>Đất (theo sổ)</dt><dd>225 m² <small>10,6 × 20,75 m</small></dd></div>
+<div><dt>Xây dựng</dt><dd>~154 m² <small>nhà sâu 14,5 m</small></dd></div>
+<div><dt>Sàn có mái</dt><dd>~730 m² <small>+ sân thượng ~32 m²</small></dd></div>
+<div><dt>Trường</dt><dd>3 lớp <small>~44 trẻ (nới WC → ~59)</small></dd></div>
+</dl>
+</div>
+</header>
+
+<style>
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:4px;padding-block:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 11px;border-radius:8px;white-space:nowrap}
+.toc a:hover{background:var(--card)}
+@media(max-width:900px){.toc{position:static}}
+</style>
+<nav class="toc" aria-label="Mục lục"><div class="wrap">
+<a href="#mo-hinh">Mô hình 3D</a><a href="#mat-tien">Mặt tiền</a><a href="#san">Sân &amp; đón trả</a><a href="#mat-bang">Mặt bằng</a><a href="#mat-cat">Mặt cắt</a><a href="#dien">Điện</a><a href="#nuoc">Nước</a><a href="#ket-cau">Kết cấu</a><a href="#pccc">PCCC</a><a href="#vat-tu">Vật tư theo khu</a><a href="#gop-y">Góp ý</a><a href="#hoi-kts">Cho KTS</a>
+</div></nav>
+
+
+<section id="mo-hinh" class="s3d" aria-label="Mô hình 3D">
+<div class="stage" id="stage">
+<div id="c3d"></div>
+<div class="bar">
+<div class="seg modes" role="group" aria-label="Chế độ xem">
+<button data-m="out" aria-pressed="true">Ngoài nhà</button><button data-m="fl" aria-pressed="false">Bên trong từng tầng</button><button data-m="ex" aria-pressed="false">Tách tầng</button><button data-m="mep" aria-pressed="false">Điện nước</button><button data-m="str" aria-pressed="false">Kết cấu</button>
+</div>
+<div class="seg tools" role="group" aria-label="Công cụ">
+<button id="tMeas" aria-pressed="false" title="Bấm 2 điểm bất kỳ để đo khoảng cách">Đo</button><button id="tDim" aria-pressed="false">Kích thước</button><button id="tSec" aria-pressed="false" title="Cắt dọc ngôi nhà để xem mặt cắt">Cắt dọc</button><button id="tLbl" aria-pressed="true">Nhãn</button><button id="tFs" aria-pressed="false">Toàn màn hình</button>
+</div>
+</div>
+<div class="hint" id="hint">Bấm vào bất cứ thứ gì – phòng, tường, cửa, đồ đạc, ống, cột – để xem kích thước, diện tích, vật liệu và chỉ số. Chọn <b>Bên trong từng tầng</b> để vào trong nhà.<button id="hintX" aria-label="Đóng gợi ý">×</button></div>
+<div class="legend3d" id="leg3d" hidden></div>
+<div class="ctx" id="ctx">
+<div class="mini" id="mini" hidden></div>
+<div class="crow" id="cFl" hidden><span class="cl">Tầng</span><span class="fbtn" id="flBtns"></span><label class="cut">Cắt ở <input type="range" id="cut" min="0.3" max="3.6" step="0.05" value="1.6" aria-label="Độ cao mặt cắt ngang"><output id="cutV">1,60 m</output></label><select id="t3sel3d" aria-label="Tầng 3 dùng làm" hidden><option value="open">T3: để trống</option><option value="gym">T3: gym kids</option><option value="office">T3: văn phòng</option><option value="meet">T3: hội thảo</option></select></div>
+<div class="crow" id="cSec" hidden><span class="cl">Cắt dọc tại</span><input type="range" id="secx" min="0.5" max="10.1" step="0.05" value="5.3" aria-label="Vị trí mặt cắt dọc"><output id="secV">5,30 m từ tường trái</output></div>
+<div class="crow" id="cMeas" hidden><span class="cl" id="measHint">Đo: bấm điểm thứ nhất</span><button id="measClr">Xóa đo</button></div>
+<div class="crow"><span class="cl">Góc nhìn</span><button data-v="front">Mặt tiền</button><button data-v="34">3/4</button><button data-v="top">Từ trên</button><button data-v="side">Bên hông</button><span class="sep" id="gSep"></span><button id="bGate" aria-pressed="true">Cổng mở</button><button id="bVom" aria-pressed="true">Mái vòm</button></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+</div>
+<aside class="side" id="side" aria-label="Thông tin">
+<div class="tabs" role="tablist"><button role="tab" data-tab="info" aria-selected="false">Đang chọn</button><button role="tab" data-tab="sum" aria-selected="true">Chỉ số</button><button role="tab" data-tab="rooms" aria-selected="false">Phòng</button><button role="tab" data-tab="notes" aria-selected="false">Ghi chú</button></div>
+<div class="pane" id="pInfo" hidden></div>
+<div class="pane" id="pSum"></div>
+<div class="pane" id="pRooms" hidden></div>
+<div class="pane" id="pNotes" hidden></div>
+</aside>
+</section>
+
+<style>
+section.sec{padding-block:48px 20px}
+.sec>.wrap>h2{font-size:clamp(30px,4vw,42px);font-weight:800}
+.sec .intro{color:var(--mute);max-width:760px;margin:8px 0 22px}
+.paper{background:#fff;color:#17202b;border:1px solid var(--line);border-radius:14px;padding:10px}
+.paper svg{display:block;width:100%;height:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.notes h3{font-size:22px;margin:4px 0 8px}
+.notes ul{margin:0 0 14px;padding-left:20px}.notes li{margin:4px 0}
+.pal{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.pal span{display:flex;align-items:center;gap:8px;font-size:14px}
+.pal i{width:28px;height:28px;border-radius:8px;border:1px solid #0002}
+</style>
+<section id="mat-tien" class="sec"><div class="wrap">
+<h2>Mặt tiền: khối trắng, lam màu, mái vòm sáng</h2>
+<p class="intro">Từ đường làng nhìn vào phải thấy ngay đây là một trường học về khoa học và công nghệ: tòa nhà trắng sạch, lam đứng màu xanh navy – vàng – xanh ngọc chạy uốn như một dải sóng, mái vòm sáng che toàn bộ sân, cây xanh phủ từ sân lên tới ban công.</p>
+<div class="two">
+<div class="paper" id="elev"></div>
+<div class="notes">
+<h3>Ý tưởng thiết kế</h3>
+<ul>
+<li><b>Lam đứng hình sóng</b> phủ mặt trước tầng 3–5: che nắng hướng Nam, che bớt phần nhà ở khỏi tầm nhìn từ đường, đỉnh lam lượn như sóng âm – gợi khoa học, vật lý.</li>
+<li><b>Huy hiệu EVO</b> hình quỹ đạo nguyên tử ở góc trên bên phải, có đèn LED; chữ nổi <b>EVO PRESCHOOL</b> trên dàn thép mái vòm, nhìn rõ từ đầu đường.</li>
+<li><b>Tầng 1 toàn kính xếp</b> mở ra sân: phụ huynh đứng ngoài nhìn thấy lớp học, sảnh, màn hình năng lượng mặt trời.</li>
+<li><b>Khu vui chơi thông tầng</b> bên phải: tường kính cao 2 tầng, lưới leo và ống trượt màu tím – vàng, buổi tối bật đèn thành điểm nhấn.</li>
+<li><b>Xanh từ dưới lên trên:</b> bồn cây ở sân, dây leo rau quả trên cột mái vòm, bồn cây ở mọi ban công, giàn cây ở sân thượng.</li>
+<li><b>Cổng 6,2 m không cột giữa</b>, nan đứng màu navy, cửa ngách nhận diện khuôn mặt.</li>
+</ul>
+<h3>Bảng màu</h3>
+<div class="pal"><span><i style="background:#17284A"></i>Navy EVO</span><span><i style="background:#FFC531"></i>Vàng nắng</span><span><i style="background:#12A39A"></i>Xanh ngọc</span><span><i style="background:#6DBE45"></i>Xanh lá</span><span><i style="background:#F7F5F0"></i>Trắng ngà</span></div>
+<h3>Vật liệu mặt ngoài</h3>
+<ul>
+<li>Sơn ngoại thất trắng ngà chống bám bẩn; chân tường ốp đá xám 0,6 m.</li>
+<li>Lam nhôm sơn tĩnh điện 3 màu, tiết diện ~100 × 400 mm.</li>
+<li>Kính cường lực dán an toàn, khung nhôm hệ màu navy.</li>
+<li>Mái vòm khung thép mạ kẽm, tấm polycarbonate trắng sữa chống UV.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--sun);color:#17284A;font:800 17px/34px 'Baloo 2',sans-serif;text-align:center}
+.rule{background:var(--card);border-radius:12px;padding:14px 16px}
+.rule b{color:var(--warn)}
+</style>
+<section id="san" class="sec"><div class="wrap">
+<h2>Sân trước: đón trả bằng ô tô, xe máy và một khu vườn</h2>
+<p class="intro">Nhà đẩy về sát ranh sau nên sân trước sâu 6,25 m. Sân chia ba dải: làn xe sát cổng, một hàng bồn cây làm rào mềm, rồi sân chờ – vườn STEAM sát sảnh. Toàn bộ nằm dưới mái vòm.</p>
+<div class="two">
+<div class="paper" id="site"></div>
+<div class="notes">
+<h3>Đón trả trẻ diễn ra thế nào</h3>
+<ol class="steps">
+<li><span>Camera đọc biển số xe phụ huynh đã đăng ký, cổng mở hết 6,2 m. Màn hình trong sảnh báo “Xe đón bé … đã tới”.</span></li>
+<li><span>Ô tô tạt vào làn xe theo chiều đi, dừng sát bồn cây. Cửa bên phải xe quay về phía bồn cây.</span></li>
+<li><span>Cô dắt trẻ qua khe bồn cây (rộng 1,2 m) lên xe; trẻ không bao giờ đứng trong làn xe.</span></li>
+<li><span>Xe đi thẳng ra phía bên phải, <b>không phải lùi</b> ra đường. Xe máy phụ huynh dừng trong làn xe như ô tô.</span></li>
+<li><span>Ngoài giờ đón trả, đóng cổng: làn xe thành sân chạy xe đạp, sân lễ khai giảng.</span></li>
+</ol>
+<div class="rule"><p style="margin:0 0 6px"><b>Quy định nên áp dụng</b></p>
+<ul style="margin:0;padding-left:18px">
+<li>Mỗi lượt 1 ô tô; xe sau chờ ngoài đường theo hàng.</li>
+<li>Tắt máy khi dừng – khói xe ngay cạnh vườn và trẻ.</li>
+<li>Giờ cao điểm chia khung: nhà trẻ 7:00–7:20, mẫu giáo 7:20–7:45.</li>
+<li>Xe máy giáo viên đỗ ô bên phải (5 xe), vào trước 6:50.</li>
+</ul></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ptabs button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:42px;font-weight:600}
+.ptabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.layers{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.layers label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;min-height:40px;cursor:pointer}
+.layers input{width:18px;height:18px;accent-color:#17284A}
+.layers select{border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px;background:var(--bg)}
+.pwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.pwrap{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;border:1px solid #0003;display:inline-block}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:13px;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+.fnote{font-size:14px;color:var(--mute);margin:10px 0 0}
+.floorinfo h3{font-size:24px;margin-bottom:6px}
+.floorinfo p{margin:0 0 10px}
+</style>
+<section id="mat-bang" class="sec"><div class="wrap">
+<h2>Mặt bằng từng tầng</h2>
+<p class="intro">Chọn tầng, bật lớp điện, nước, kết cấu hoặc PCCC để xem chồng lên mặt bằng. Kích thước theo sổ đỏ, phòng ghi diện tích gần đúng; kiến trúc sư chỉnh theo bản đo đạc.</p>
+<div class="ptabs" id="ptabs" role="group" aria-label="Chọn tầng"></div>
+<div class="layers" id="layers">
+<label><input type="checkbox" data-l="e">Điện</label>
+<label><input type="checkbox" data-l="w">Cấp thoát nước</label>
+<label><input type="checkbox" data-l="s">Kết cấu</label>
+<label><input type="checkbox" data-l="p">PCCC – thoát nạn</label>
+<label id="t3wrap" hidden>Tầng 3 dùng làm
+<select id="t3sel"><option value="open">Tạm để trống</option><option value="gym">Gym kids</option><option value="office">Văn phòng cho thuê</option><option value="meet">Phòng họp – hội thảo</option></select></label>
+</div>
+<div class="pwrap">
+<div><div class="paper" id="plan"></div><div class="legend" id="plegend"></div></div>
+<div class="floorinfo"><div id="pinfo"></div>
+<table class="t stack" id="ptable"><thead><tr><th>Phòng</th><th class="num">Diện tích</th></tr></thead><tbody></tbody></table>
+<p class="fnote">Diện tích tính theo tim tường, chưa trừ tường; sai số khoảng ±5%.</p>
+</div>
+</div>
+</div></section>
+
+<section id="mat-cat" class="sec"><div class="wrap">
+<h2>Mặt cắt dọc A–A</h2>
+<p class="intro">Cắt dọc qua phần lớp học (trục giữa nhà), từ đường làng tới ranh ruộng phía sau. Cốt ±0,00 là mặt sàn tầng 1; nên đặt cao hơn mặt đường khoảng 0,45 m vì phía sau là ruộng trũng.</p>
+<div class="two">
+<div class="paper" id="sect"></div>
+<div class="notes">
+<h3>Chiều cao tầng</h3>
+<table class="t"><thead><tr><th>Tầng</th><th class="num">Cao tầng</th><th>Lý do</th></tr></thead><tbody>
+<tr><td>Tầng 1</td><td class="num">3,9 m</td><td>Lớp nhà trẻ, sảnh sự kiện, quạt trần, ống gió</td></tr>
+<tr><td>Tầng 2</td><td class="num">3,6 m</td><td>Lớp học, phòng STEAM</td></tr>
+<tr><td>Tầng 3</td><td class="num">3,6 m</td><td>Gym kids, văn phòng – cần trần cao, ống gió điều hòa</td></tr>
+<tr><td>Tầng 4</td><td class="num">3,3 m</td><td>Phòng ngủ</td></tr>
+<tr><td>Tầng 5</td><td class="num">3,3 m</td><td>Phòng thờ, phòng gia đình, sân thượng</td></tr>
+<tr><td>Tường chắn mái</td><td class="num">0,9 m</td><td>Lan can sân thượng 1,4 m</td></tr>
+</tbody></table>
+<p class="fnote">Tổng chiều cao tới đỉnh tường chắn mái khoảng 18,6 m (chưa tính bồn nước, mái thang máy).</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.diag{margin-bottom:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--card);border-radius:14px;padding:18px}
+.box h3{font-size:21px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+</style>
+<section id="dien" class="sec"><div class="wrap">
+<h2>Điện, mạng và điện mặt trời</h2>
+<p class="intro">Nguyên tắc: mỗi tầng một tủ điện riêng đặt trong hộp kỹ thuật góc sau phải, mọi mạch ở khu trẻ có thiết bị chống giật 30 mA, ổ cắm khu trẻ đặt cao từ 1,5 m. Điện mặt trời hòa lưới vào tủ tổng.</p>
+<div class="paper diag" id="edia"></div>
+<div class="grid2">
+<div class="box"><h3>An toàn cho trẻ</h3><ul>
+<li>Aptomat chống giật (RCBO) 30 mA cho từng mạch ổ cắm và chiếu sáng khu trẻ.</li>
+<li>Ổ cắm khu trẻ cao ≥ 1,5 m, loại có nắp che; ổ ở phòng STEAM gắn trên bàn có nắp lật.</li>
+<li>Không dây nổi trong tầm với của trẻ; đi âm tường, âm trần trong ống luồn.</li>
+<li>Điều hòa, quạt trần lắp lồng bảo vệ; công tắc khu trẻ đặt cao 1,4 m.</li>
+<li>Tiếp địa an toàn cho toàn nhà + kim thu sét trên mái; kỹ sư điện tính điện trở tiếp địa.</li>
+</ul></div>
+<div class="box"><h3>Mạch dự kiến theo tầng</h3><ul>
+<li><b>Tầng 1:</b> chiếu sáng sảnh, lớp A, bếp; ổ cắm từng phòng; điều hòa 2–3 máy; bếp từ công nghiệp (mạch riêng 3 pha); hút mùi; tủ lạnh, tủ đông; cổng tự động; chiếu sáng + quạt sân.</li>
+<li><b>Tầng 2:</b> chiếu sáng lớp B, C, STEAM; ổ cắm; điều hòa 3 máy; ổ bàn STEAM.</li>
+<li><b>Tầng 3:</b> chiếu sáng, ổ cắm sàn chờ, điều hòa chờ 3 máy, tủ mạng + UPS.</li>
+<li><b>Tầng 4–5:</b> chiếu sáng, ổ cắm, điều hòa, bình nóng lạnh, ổ ngoài trời chống nước cho BBQ.</li>
+<li><b>Riêng:</b> thang máy, bơm nước, bơm nhiệt nước nóng, tủ báo cháy (nguồn ưu tiên + ắc quy).</li>
+</ul></div>
+<div class="box"><h3>Mạng và thông minh</h3><ul>
+<li>Tủ mạng ở góc trước phải tầng 3; cáp mạng tới mọi phòng, wifi mỗi tầng.</li>
+<li>Camera cổng, sân, sảnh, hành lang, sảnh thang máy (không đặt trong WC).</li>
+<li>Nhận diện khuôn mặt cửa ngách, camera biển số, màn hình gọi tên trẻ ở sảnh.</li>
+<li>Cảm biến CO₂ – nhiệt độ – độ ẩm mỗi lớp, màn hình xanh/vàng/đỏ ở cửa lớp.</li>
+<li>Màn hình năng lượng ở sảnh hiển thị số điện mặt trời trong ngày.</li>
+</ul></div>
+<div class="box"><h3>Thông số sơ bộ (kỹ sư điện tính lại)</h3><ul>
+<li>Nguồn 3 pha; cáp tổng tạm tính Cu/XLPE 4 × 25 mm².</li>
+<li>Điện mặt trời hòa lưới ~8–10 kWp (16–19 tấm) trên mái tầng 5.</li>
+<li>Độ rọi lớp học, phòng STEAM ≥ 300 lux, đèn LED chống chói.</li>
+<li>Đèn sự cố + đèn EXIT có ắc quy ở mọi lối đi, cầu thang.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="nuoc" class="sec"><div class="wrap">
+<h2>Cấp nước, thoát nước và nước mưa</h2>
+<p class="intro">Toàn bộ WC xếp chồng trên 2 trục sát tường trái; bếp và đường cấp nước đi trong hộp kỹ thuật góc sau phải. Không có ống thoát nào chạy ngang qua trần lớp học.</p>
+<div class="paper diag" id="wdia"></div>
+<div class="grid2">
+<div class="box"><h3>Cấp nước</h3><ul>
+<li>Nước máy → đồng hồ ở trụ cổng phải → bơm tăng áp + lọc tổng → bồn mái 2 × 1,5 m³ → xuống các tầng.</li>
+<li>Nước nóng: bơm nhiệt (heat pump) trên mái; đường tới WC trẻ qua <b>van trộn ổn nhiệt ≤ 40 °C</b> chống bỏng.</li>
+<li>Ống PPR: trục D32, nhánh D25/D20; ống nóng loại PN20, bọc cách nhiệt.</li>
+<li>Thử áp lực toàn tuyến trước khi trát, chụp ảnh lưu vị trí ống.</li>
+</ul></div>
+<div class="box"><h3>Thoát nước</h3><ul>
+<li>2 trục thoát WC uPVC Φ110 sát tường trái + ống thông hơi Φ60 lên mái.</li>
+<li>Bể phốt 3 ngăn dưới làn xe, nắp chịu tải xe, xe hút đỗ ngoài đường (~6–8 m³).</li>
+<li>Bếp: bể tách mỡ inox dưới chậu rửa → ống Φ90 → cống chung.</li>
+<li>Thoát sàn, lavabo Φ60; ống qua trần tầng dưới bọc cách âm.</li>
+<li>Sàn WC, sân thượng chống thấm 2 lớp, ngâm nước thử 24–48 giờ.</li>
+</ul></div>
+<div class="box"><h3>Nước mưa – bài học STEAM</h3><ul>
+<li>Mái vòm + mái nhà → máng → ống Φ90–110 → bể nước mưa ngầm ~8 m³ dưới sân chờ.</li>
+<li>Bơm nhỏ + hẹn giờ tưới nhỏ giọt vườn sân trước và sân thượng.</li>
+<li>Một đoạn ống trong suốt và đồng hồ đo mực nước để trẻ quan sát.</li>
+<li>Bể có ống tràn ra cống chung khi đầy.</li>
+</ul></div>
+<div class="box"><h3>Lưu ý vì nhà sát ranh sau</h3><ul>
+<li>Không còn sân sau: bình gas (nếu dùng) không có chỗ đặt ngoài nhà → nên dùng bếp từ công nghiệp.</li>
+<li>Máy nóng lạnh, cục nóng điều hòa đặt trên mái hoặc ban công, không treo ra phía ruộng.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.proc{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.proc li{counter-increment:p;background:var(--card);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+.proc li::before{content:counter(p);position:absolute;left:12px;top:11px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:700 14px/28px 'Be Vietnam Pro';text-align:center}
+</style>
+<section id="ket-cau" class="sec"><div class="wrap">
+<h2>Kết cấu, sắt thép và cốp pha</h2>
+<p class="intro">Khung bê tông cốt thép, cột chỉ đặt ở hai tường bên và đường ranh dải kỹ thuật, nên phần rộng 7,8 m của mỗi tầng <b>không có cột giữa</b> – điều kiện để tầng 1–3 chia lại phòng tùy ý. Các kích thước dưới đây là sơ bộ để ước khối lượng; kỹ sư kết cấu bắt buộc tính lại.</p>
+<div class="two">
+<div>
+<table class="t stack"><thead><tr><th>Cấu kiện</th><th>Kích thước sơ bộ</th><th>Thép sơ bộ</th></tr></thead><tbody>
+<tr><td>Cọc</td><td>Ép BTCT 250×250 hoặc ly tâm D300; dài theo khoan địa chất</td><td>4Φ16, đai Φ6</td></tr>
+<tr><td>Đài cọc</td><td>~1,0 × 1,0 × 0,7 m (2 cọc/cột)</td><td>Φ16 a150, 2 lớp</td></tr>
+<tr><td>Giằng móng</td><td>300 × 500</td><td>3Φ18 trên, 3Φ18 dưới, đai Φ8 a150</td></tr>
+<tr><td>Cột tầng 1–2</td><td>250 × 400</td><td>8Φ18, đai Φ8 a100/200</td></tr>
+<tr><td>Cột tầng 3–5</td><td>220 × 300</td><td>6Φ16, đai Φ8 a100/200</td></tr>
+<tr><td>Dầm chính nhịp 7,8 m</td><td>250 × 600 (hoặc dầm bẹt + sàn dày)</td><td>4Φ20 dưới, 3Φ18 trên</td></tr>
+<tr><td>Dầm phụ 2,8–3,6 m</td><td>220 × 400</td><td>3Φ16 dưới, 2Φ16 trên</td></tr>
+<tr><td>Sàn phòng</td><td>120 mm</td><td>Φ8 a150, 2 lớp</td></tr>
+<tr><td>Sàn WC, sân thượng</td><td>150 mm, hạ cốt 50 mm</td><td>Φ8 a150, 2 lớp</td></tr>
+<tr><td>Sàn làn xe sân trước</td><td>180 mm trên nền đầm chặt</td><td>Φ10 a200, 2 lớp</td></tr>
+<tr><td>Mái vòm</td><td>Dàn thép mặt trước vượt 10,6 m, cột 2 góc</td><td>Thép hình mạ kẽm, KS tính gió</td></tr>
+</tbody></table>
+<p class="fnote">Vật liệu: bê tông thương phẩm mác 300 (B22,5) cho móng, cột, dầm, sàn; thép CB400-V cho thanh chủ Φ ≥ 12, CB240-T cho đai và thép sàn Φ6–Φ8. Lớp bê tông bảo vệ: móng 50 mm, cột – dầm 25 mm, sàn 15–20 mm.</p>
+</div>
+<div class="notes">
+<h3>Trình tự đổ một tầng</h3>
+<ol class="proc">
+<li>Lắp cốp pha cột, đổ cột; tháo cốp pha thành cột sau 1–2 ngày.</li>
+<li>Lắp cốp pha dầm, sàn (ván phủ phim 18 mm hoặc thép định hình), cây chống thép, kiểm tra cao độ, độ phẳng.</li>
+<li>Đặt thép dầm, sàn, con kê; đi sẵn ống điện, ống chờ nước, lỗ kỹ thuật.</li>
+<li><b>Nghiệm thu cốp pha + thép, chụp ảnh lưu hồ sơ</b> rồi mới đổ bê tông, đầm dùi kỹ.</li>
+<li>Bảo dưỡng tưới ẩm liên tục ít nhất 7 ngày; lấy mẫu bê tông nén thử.</li>
+<li>Tháo cốp pha đáy dầm, sàn khi bê tông đạt cường độ yêu cầu (nhịp tới 8 m: ~70%); giữ cây chống lại khi đổ tầng trên. Kỹ sư quyết định ngày tháo.</li>
+</ol>
+<h3 style="margin-top:16px">Kiểm tra thép trước khi đổ</h3>
+<ul>
+<li>Đúng đường kính, số thanh, khoảng cách theo bản vẽ.</li>
+<li>Nối chồng, neo đúng chiều dài kỹ sư ghi; không nối tại giữa nhịp dầm (thép dưới).</li>
+<li>Đủ con kê, thép không chạm cốp pha; sạch bùn, gỉ.</li>
+<li>Thép chờ cột, ống chờ đúng vị trí.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="pccc" class="sec"><div class="wrap">
+<h2>Phòng cháy và thoát nạn</h2>
+<p class="intro">Phần nhà trẻ cần hỏi Công an PCCC từ bước thiết kế. Phương án V1 có hai đường thoát cho tầng 2 và mọi lối thoát đều cố định, dùng được bất cứ lúc nào.</p>
+<div class="grid2">
+<div class="box"><h3>Đường thoát</h3><ul>
+<li><b>Tầng 1:</b> mọi phòng thoát ra sảnh, cửa kính xếp mở ra sân.</li>
+<li><b>Tầng 2:</b> lối 1 là thang chính; lối 2 là ban công chạy ngang mặt tiền ra <b>thang xoắn thép cố định</b> ở góc phải sân.</li>
+<li><b>Tầng 3:</b> nếu làm gym kids có trẻ, kéo thang xoắn lên tới ban công tầng 3.</li>
+<li>Cửa thoát mở ra ngoài, có thanh đẩy; cửa chống cháy ở đầu thang chính mỗi tầng.</li>
+</ul></div>
+<div class="box"><h3>Thiết bị</h3><ul>
+<li>Báo cháy tự động có truyền tin; đầu báo khói mọi phòng và trần ô thông tầng.</li>
+<li>Bình chữa cháy ở chiếu nghỉ mỗi tầng, bếp, sảnh, sân thượng BBQ; chăn chữa cháy ở bếp.</li>
+<li>Đèn sự cố, đèn EXIT có ắc quy; tủ báo cháy đặt ở sảnh tầng 1.</li>
+<li>Ô thông tầng khu vui chơi: hỏi PCCC về rèm/cửa ngăn khói ở tầng 2.</li>
+<li>Diễn tập thoát nạn với trẻ mỗi học kỳ.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cards details{background:var(--card);border-radius:14px;padding:0 16px}
+.cards summary{cursor:pointer;list-style:none;padding:14px 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cards summary::-webkit-details-marker{display:none}
+.cards summary b{font:700 19px/1.2 'Baloo 2',sans-serif}
+.cards summary span{font-size:13px;color:var(--mute);text-align:right}
+.cards h4{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.cards ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+</style>
+<section id="vat-tu" class="sec"><div class="wrap">
+<h2>Cần làm gì, mua gì cho từng khu</h2>
+<p class="intro">Danh sách để chủ đầu tư, kiến trúc sư và nhà thầu cùng dùng khi lập dự toán và xin báo giá. Ghi chủng loại, chưa ghi giá.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.fb{display:grid;gap:12px}
+.fb article{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:12px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;height:fit-content;text-align:center}
+.tag.fix{background:#fde2dc;color:#8a2a17}.tag.think{background:#fff1c2;color:#6b4b00}.tag.done{background:#d8f1e5;color:#0d5a3a}.tag.law{background:#dde6f7;color:#1e3a72}
+.fb h3{font:700 19px/1.25 'Baloo 2',sans-serif;margin:0 0 4px}
+.fb p{margin:0}
+@media(max-width:600px){.fb article{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="gop-y" class="sec"><div class="wrap">
+<h2>Góp ý của tôi cho phiên bản này</h2>
+<p class="intro">Những điểm tôi đã sửa so với ý ban đầu, và những điểm chủ đầu tư nên cân nhắc trước khi chốt.</p>
+<div class="fb" id="fb"></div>
+</div></section>
+
+<style>
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:820px){.qa{grid-template-columns:1fr}}
+.qa ol{margin:0;padding-left:22px}.qa li{margin:6px 0}
+footer{background:var(--navy);color:#c8d2e0;margin-top:40px}
+footer .wrap{padding-block:26px;font-size:14px}
+</style>
+<section id="hoi-kts" class="sec"><div class="wrap">
+<h2>Gửi kiến trúc sư</h2>
+<div class="qa">
+<div><h3 style="font-size:22px;margin-bottom:8px">Nhờ kiến trúc sư kiểm tra và xác nhận</h3>
+<ol>
+<li>Quỹ đạo xe 7 chỗ với cổng 6,2 m và làn xe 3 m: tạt vào – đi tiếp có thực hiện được không? Nếu không, đổi sang ô đỗ tiến đầu vào.</li>
+<li>Thang chính đạt tiêu chuẩn trường mầm non (vế ≥ 1,2 m, bậc ≤ 120 mm) trong dải 2,8 × 6,3 m có đủ không?</li>
+<li>Tường sau sát ranh ruộng: được mở loại cửa sổ nào; cách lấy sáng, thông gió cho bếp và phòng STEAM.</li>
+<li>Kết cấu nhịp 7,8 m không cột giữa: dầm cao hay dầm bẹt, ảnh hưởng chiều cao thông thủy.</li>
+<li>Mái vòm sát ranh trước và cổng 6,2 m có phù hợp chỉ giới xây dựng, mật độ xây dựng tại xã không.</li>
+<li>Yêu cầu ngăn khói cho ô thông tầng khu vui chơi; thang xoắn thoát hiểm có được chấp nhận cho nhà trẻ không.</li>
+<li>Lối riêng lên tầng 3 nếu cho thuê văn phòng trong giờ học.</li>
+<li>Kiểm tra lại số trẻ theo diện tích phòng học và quy chế cơ sở giáo dục mầm non độc lập.</li>
+</ol></div>
+<div><h3 style="font-size:22px;margin-bottom:8px">Thay đổi trong V1 so với trao đổi trước</h3>
+<ol>
+<li>Nhà đẩy về sát ranh sau, sân trước sâu 6,25 m.</li>
+<li>Cổng 6,2 m không cột giữa; làn xe ô tô và xe máy vào hẳn dưới mái vòm.</li>
+<li>Sân trước có bồn cây, vườn STEAM, cây ăn quả trong chậu, dây leo trên cột.</li>
+<li>Tầng 3 thành sàn trống đa năng cao 3,6 m, chờ sẵn cho gym kids, văn phòng, phòng họp.</li>
+<li>Tầng 5 thêm sân thượng BBQ và góc suy nghĩ nhìn ra ruộng; bỏ tum, lên mái bằng thang thép.</li>
+<li>Thang thoát hiểm chuyển ra góc phải sân trước, cố định.</li>
+<li>V1.1: mô hình 3D có đủ tường, cửa, nội thất từng tầng; bấm vào bất cứ thứ gì để xem kích thước, diện tích, vật liệu, khối lượng; có đo khoảng cách, cắt dọc, ghi chú.</li>
+<li>V1.1: sửa lối vào tầng 4 (thang mở thẳng vào sinh hoạt chung) và lối đi tới phòng phía sau tầng 3.</li>
+</ol>
+<p class="fnote">File 3D có cả nội thất (.glb cho trình xem và Blender, .dae nhập vào SketchUp) chủ đầu tư gửi kèm cùng đường link này. Cách dùng nhanh khi họp: chọn “Bên trong từng tầng”, bấm T1–T5, bấm vào phòng để xem chỉ số, gõ ghi chú, cuối buổi vào thẻ “Ghi chú” bấm “Sao chép tất cả”.</p>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">EVO Preschool · Phương án ý tưởng V1.1 · 23/12/2026. Bản vẽ ở mức phác thảo để thống nhất công năng; kích thước, kết cấu, điện nước, PCCC phải do kiến trúc sư và kỹ sư có chứng chỉ tính toán, ký hồ sơ trước khi xin phép và thi công.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script>
+{
+/* ================= DATA ================= */
+const W=10.6,YD=6.25,BD=14.5,LD=20.75,H=[0,3.9,7.5,11.1,14.4,17.7];
+const FN=["Tầng 1","Tầng 2","Tầng 3","Tầng 4","Tầng 5","Mái"];
+const r=(a,b,x0,x1,k,n,z,g)=>({a,b,x0,x1,k,n,z,g});
+const LIFT=r(4.2,5.8,7.8,10.6,'lift','Thang máy','thangmay'),STAIR=r(7,13.3,7.8,10.6,'core','Thang chính','thang'),KT=r(13.3,14.5,7.8,10.6,'svc','Kỹ thuật','dien'),LOBBY=r(5.8,7,7.8,10.6,'hall','Sảnh thang','thangmay');
+const F1=[r(0,7.2,0,7.8,'event','Sảnh đa năng','sanh'),r(7.2,10,0,2.4,'school','','lop','A'),r(7.2,12.5,2.4,6.6,'school','Lớp A · nhà trẻ','lop','A'),r(10,12.5,0,2.4,'wet','WC lớp A','wc'),r(7.2,12.5,6.6,7.8,'hall','Lối đi','bep'),r(12.5,14.5,0,7.8,'svc','Bếp một chiều','bep'),r(0,4.2,7.8,10.6,'play','Vui chơi thông tầng','vuichoi'),LIFT,r(5.8,7,7.8,10.6,'wet','WC GV','wc'),STAIR,KT];
+const F2=[r(0,1.2,0,10.6,'out','Ban công','bancong'),r(1.2,3.6,0,2.4,'school','','lop','B'),r(1.2,6,2.4,7.8,'school','Lớp B · 4–6 tuổi','lop','B'),r(3.6,6,0,2.4,'wet','WC lớp B','wc'),r(6,7.2,0,7.8,'hall','Hành lang','thang'),r(7.2,10,0,2.4,'school','','lop','C'),r(7.2,12.5,2.4,6.6,'school','Lớp C · 3–4 tuổi','lop','C'),r(10,12.5,0,2.4,'wet','WC lớp C','wc'),r(7.2,12.5,6.6,7.8,'hall','Lối đi','steam'),r(12.5,14.5,0,7.8,'steam','Phòng STEAM','steam'),r(1.2,4.2,7.8,10.6,'void','Ô thông tầng','vuichoi'),LIFT,LOBBY,STAIR,KT];
+const F3C=[r(0,1.2,0,10.6,'out','Ban công','tang3'),r(10,12.5,0,2.4,'wet','WC nam/nữ','wc'),r(1.2,4.2,7.8,10.6,'svc','Tủ mạng · kho','dien'),LIFT,LOBBY,STAIR,KT];
+const T3V={open:[r(1.2,10,0,7.8,'office','Sàn trống đa năng','tang3','O'),r(10,12.5,2.4,7.8,'office','','tang3','O'),r(12.5,14.5,0,7.8,'office','','tang3','O')],
+gym:[r(1.2,9,0,7.8,'play','Gym kids · sàn đệm','tang3'),r(9,10,0,7.8,'hall','Tủ đồ · thay giày','tang3'),r(10,12.5,2.4,6.6,'svc','Kho dụng cụ','tang3'),r(10,12.5,6.6,7.8,'hall','Lối đi','tang3'),r(12.5,14.5,0,7.8,'event','Phụ huynh chờ','tang3')],
+office:[r(1.2,8,0,7.8,'office','Văn phòng mở ~14 chỗ','tang3'),r(8,10,0,7.8,'hall','Lối đi · tủ','tang3'),r(10,12.5,2.4,6.6,'svc','Pantry','tang3'),r(10,12.5,6.6,7.8,'hall','Lối đi','tang3'),r(12.5,14.5,0,7.8,'office','Phòng họp 8 người','tang3')],
+meet:[r(1.2,10,0,7.8,'event','Hội trường ~40 ghế','tang3'),r(10,12.5,2.4,6.6,'svc','Kho bàn ghế','tang3'),r(10,12.5,6.6,7.8,'hall','Lối đi','tang3'),r(12.5,14.5,0,7.8,'office','Phòng chờ · trà','tang3')]};
+const F4=[r(0,1.2,0,10.6,'out','Ban công','tang4'),r(1.2,3.6,0,2.4,'home','','tang4','M'),r(1.2,5.8,2.4,7.8,'home','Ngủ vợ chồng','tang4','M'),r(3.6,5.8,0,2.4,'wet','WC vợ chồng','wc'),r(5.8,7,0,2.4,'svc','Tủ âm · kho','tang4'),r(5.8,7,2.4,7.8,'home','','tang4','S'),r(7,9.5,0,7.8,'home','Sinh hoạt chung','tang4','S'),r(9.5,12.5,0,2.4,'wet','WC chung','wc'),r(9.5,12.5,2.4,3.9,'home','','tang4','K'),r(12.5,14.5,0,3.9,'home','Phòng con 1','tang4','K'),r(9.5,14.5,3.9,7.8,'home','Phòng con 2','tang4'),r(1.2,4.2,7.8,10.6,'svc','Tủ áo · kho','tang4'),LIFT,LOBBY,STAIR,KT];
+const F5=[r(0,1.2,0,10.6,'out','Sân trước phòng thờ','tang5'),r(1.2,5,0,7.8,'home','Phòng thờ','tang5'),r(5,9.5,0,7.8,'home','Phòng gia đình · bếp phụ','tang5'),r(9.5,12.5,0,2.4,'wet','WC · giặt sấy','wc'),r(9.5,12.5,2.4,7.8,'terrace','Bàn ăn dưới giàn','tang5'),r(12.5,14.5,0,4.4,'garden','Góc suy nghĩ','tang5'),r(12.5,14.5,4.4,7.8,'terrace','Quầy BBQ','tang5'),r(1.2,4.2,7.8,10.6,'svc','Tủ đồ thờ','tang5'),LIFT,LOBBY,STAIR,KT];
+let t3='open';
+const rooms=f=>f===0?F1:f===1?F2:f===2?F3C.concat(T3V[t3]):f===3?F4:f===4?F5:[];
+const KC={event:'#F6C29B',school:'#A7DDD2',wet:'#B3CBEE',svc:'#E2DACB',core:'#F4D29E',lift:'#FFFFFF',home:'#F8E1C0',out:'#CFE9BC',play:'#D3C2F6',steam:'#C9B8F4',hall:'#F1F1EE',office:'#CFE0F2',terrace:'#EBD7AE',garden:'#BEE09F',void:'#FFFFFF'};
+const KN={event:'Sảnh, sự kiện',school:'Lớp học',wet:'WC, khu ướt',svc:'Bếp, kho, kỹ thuật',core:'Cầu thang',home:'Nhà ở',out:'Ban công',play:'Vui chơi, vận động',steam:'STEAM',hall:'Lối đi',office:'Đa năng, văn phòng',terrace:'Sân thượng',garden:'Góc xanh'};
+function groups(f){const rs=rooms(f),m=new Map();rs.forEach((x,i)=>{const key=x.g?x.g+'@'+x.z:'i'+i;const A=(x.b-x.a)*(x.x1-x.x0);if(!m.has(key))m.set(key,{rects:[],area:0,lab:null});const o=m.get(key);o.rects.push(x);o.area+=A;if(x.n)o.lab=x});return [...m.values()].filter(o=>o.lab)}
+const fmtA=a=>a<10?a.toFixed(1).replace('.',','):Math.round(a)+'';
+
+/* ================= ZONE SPECS ================= */
+const Z={
+cong:{t:"Cổng 6,2 m không cột giữa",w:"Mặt tiền 10,6 m · cánh cổng xếp gọn vào 2 đoạn tường rào",how:["Cổng trượt 2 cánh, mỗi cánh 2 tấm lồng nhau, mở từ giữa sang hai bên: mở hết là lối vào 6,2 m thông thoáng, không cột, không cánh nào chắn giữa","Cánh trái có cửa ngách đi bộ, khóa từ + nhận diện khuôn mặt; giờ học chỉ dùng cửa ngách","Nan đứng, khe ≤ 10 cm, không thanh ngang để trẻ không trèo; cao 1,8–2 m, sơn navy","Camera đọc biển số xe phụ huynh đã đăng ký → cổng tự mở, màn hình sảnh báo ‘Xe đón bé … đã tới’","Cảm biến hồng ngoại dừng cổng khi vướng; bộ lưu điện cho motor; mở tay khi mất điện","Công tơ điện ở trụ cổng trái, đồng hồ nước ở trụ phải: đọc số không cần vào sân"],buy:["2 bộ motor cổng trượt + ray (hoặc loại treo không ray dưới đất)","Cánh cổng nhôm đúc hoặc thép mạ kẽm sơn tĩnh điện","Khóa từ, máy nhận diện khuôn mặt, chuông hình","Camera đọc biển số + phần mềm quản lý xe ra vào","Đèn trụ cổng, 2 gương cầu lồi, biển tên trường"]},
+san:{t:"Sân trước: đón trả + vườn",w:"10,6 × 6,25 m, toàn bộ dưới mái vòm",how:["Ba dải: làn xe 3 m sát cổng – bồn cây 0,8 m làm rào mềm – sân chờ và vườn 2,45 m sát sảnh","Ô tô tạt vào, dừng song song bồn cây, trẻ lên ở cửa bên phải xe, xe đi thẳng ra: không lùi","Bồn cây có 2 khe rộng 1,2 m là điểm lên xe; cô dắt trẻ qua khe","Xe máy phụ huynh dừng trong làn xe; xe máy giáo viên đỗ ô bên phải (5 xe)","Làn xe bê tông chịu tải; nắp bể phốt, bể nước mưa loại chịu tải","Sân chờ: bồn cát + bàn chơi nước (nước sâu ≤ 0,3 m), ghế băng, cây ăn quả trong chậu lớn, dây leo rau quả trên cột mái vòm"],buy:["Bê tông hoặc gạch tự chèn chịu tải, sơn vạch làn","Bồn cây bê tông cao 0,6 m, mép bo tròn; đất trồng, phân hữu cơ","Hệ tưới nhỏ giọt hẹn giờ lấy nước từ bể nước mưa","Cây: rau thơm, rau ăn lá, đậu biếc, mướp, ổi lùn, khế (tránh cây có gai, cây độc)","Bồn cát, bàn chơi nước, ghế băng gỗ nhựa, giá để xe máy"]},
+vom:{t:"Mái vòm sân trước",w:"Cao ~7,5 m, ngang mái tầng 2",how:["Phủ toàn bộ sân, sát ranh đất trước, không vươn ra đường","Không cột giữa: dàn thép mặt trước vượt nhịp 10,6 m, cột ở 2 góc, móng cột riêng; kỹ sư kết cấu tính tải gió","Tấm polycarbonate chống UV trắng sữa hoặc trong để cây và lớp tầng 2 đủ sáng","Khe thoát nhiệt 20–30 cm giữa mái và tường; hở 2 đầu; rèm chắn mưa tạt ở 2 đầu","Chữ nổi EVO PRESCHOOL có đèn trên dàn mặt trước","Máng xối → ống đứng ở cột → bể nước mưa ngầm"],buy:["Khung thép mạ kẽm, tấm polycarbonate, máng inox","1–2 quạt trần cánh lớn tốc độ chậm","Đèn treo, loa, chữ nổi LED"]},
+sanh:{t:"Sảnh đa năng",w:"Tầng 1, ~56 m²",how:["Mặt trước là cửa kính xếp mở hết ra sân","Ngay cửa: tủ giày + ghế thấp để trẻ thay dép","Quầy lễ tân thấp, góc y tế có rèm, tủ điện tổng và tủ báo cháy khóa ở góc phải","Màn hình năng lượng mặt trời, chất lượng không khí, gọi tên trẻ khi xe tới","Ngày thường: đón trả, vận động; ngày lễ: nối với sân thành ~110 m²"],buy:["Cửa kính xếp nhôm hệ + kính cường lực dán an toàn","Sàn gạch chống trơn hoặc vinyl dày","Tủ giày, ghế băng, quầy lễ tân, góc y tế (giường, tủ thuốc, bộ sơ cứu)","Màn hình hiển thị, máy chấm công giáo viên","Điều hòa âm trần, quạt trần, đèn LED nhiều mạch"]},
+vach:{t:"Vách kính xếp sảnh – lớp A",w:"Tầng 1, giữa sảnh và lớp nhà trẻ",how:["Ray treo trên trần, không có ray dưới sàn","Phần dưới 1,0–1,2 m kính mờ hoặc decal để trẻ không phân tâm","Gioăng kín trên dưới giảm ồn giờ ngủ; rèm phía trong lớp","Chốt cao > 1,5 m, gioăng chống kẹp tay; dải băng màu ngang tầm mắt","Mở hết: sảnh + lớp A thành phòng ~85 m²"],buy:["Bộ vách kính xếp ray treo (kính dán an toàn hoặc kính hộp)","Rèm cuốn cản sáng","Gioăng chống kẹp tay, chốt an toàn"]},
+vuichoi:{t:"Khu vui chơi thông tầng",w:"Góc trước phải, ~12 m², cao 2 tầng",how:["Lưới leo nối tầng 1 với tầng 2, ống trượt từ tầng 2 xuống","Sàn đệm cao su dày dưới toàn khu","Mép ô thông tầng ở tầng 2: lan can kính hoặc lưới cao ≥ 1,1 m","Đầu báo khói trên trần ô thông tầng; hỏi PCCC về ngăn khói","Thuê đơn vị chuyên làm khu chơi trẻ em có chứng nhận an toàn"],buy:["Lưới leo + ống trượt trọn gói theo kích thước ô","Thảm cao su EPDM, đệm an toàn","Lan can kính, lưới an toàn, đầu báo khói"]},
+lop:{t:"Lớp học A, B, C",w:"Lớp A tầng 1 (nhà trẻ), B – C tầng 2",how:["Mỗi phòng ≥ 1,5 m²/trẻ và ≥ 24 m²; mỗi lớp có WC riêng","Học theo góc: khoa học, xây dựng, nghệ thuật, đọc tiếng Anh","Ngủ trưa tại lớp: đệm cất tủ, rèm cản sáng","Ổ điện cao ≥ 1,5 m có nắp; cạnh bàn, góc tường bo tròn","Mỗi lớp một mảng tường trưng bày sản phẩm của trẻ"],buy:["Sàn vinyl hoặc gỗ kỹ thuật","Kệ thấp di động, bàn ghế theo chiều cao từng độ tuổi","Đệm ngủ, tủ chăn gối, rèm cản sáng","Bảng từ, bảng ghim, giá trưng bày, góc sách tiếng Anh","Điều hòa + quạt trần, bồn rửa tay thấp"]},
+wc:{t:"WC của trẻ",w:"2 trục sát tường trái, tầng trên chồng tầng dưới",how:["Ống thoát đi thẳng đứng trong hộp kỹ thuật sát tường trái xuống bể phốt","Tường trái giáp hàng xóm nên không có cửa sổ: quạt hút + ống gió lên mái","Chống thấm sàn 2 lớp, ngâm nước 24–48 giờ trước khi lát","Nước nóng qua van trộn ổn nhiệt ≤ 40 °C","Vách ngăn thấp để cô quan sát; mẫu giáo chia khu trai – gái"],buy:["Bồn cầu trẻ em (cao 30–35 cm), chậu rửa thấp","Vòi cảm ứng hoặc vòi giới hạn nhiệt, van trộn ổn nhiệt","Gạch chống trơn, quạt hút, vách ngăn thấp"]},
+bep:{t:"Bếp một chiều",w:"Tầng 1 phía sau, cạnh hộp kỹ thuật",how:["Một chiều: nhận hàng → sơ chế → nấu → chia → rửa","Không WC nào mở cửa vào bếp","Tường sau sát ranh nên hút mùi bằng ống inox lên mái trong hộp kỹ thuật, cấp gió tươi bằng quạt","Dùng bếp từ công nghiệp (không còn sân sau để đặt bình gas)","Bể tách mỡ dưới chậu rửa; tủ lưu mẫu thức ăn theo quy định"],buy:["Bàn inox, bồn rửa inox 2–3 ngăn, bể tách mỡ","Bếp từ công nghiệp, máy hút mùi, ống gió inox","Tủ lạnh, tủ đông, tủ lưu mẫu, tủ sấy bát","Kệ kho khô, chăn và bình chữa cháy"]},
+thang:{t:"Thang chính",w:"Dải phải, tầng 1 → tầng 5",how:["Vế ≥ 1,2 m, bậc cao ≤ 120 mm, độ dốc 22–24° theo tiêu chuẩn trường mầm non","Tay vịn 2 tầng: người lớn và 0,5–0,6 m cho trẻ","Lan can ≥ 0,9 m, thanh đứng cách ≤ 10 cm","Cổng chặn đầu – chân thang; cửa khóa ở chiếu nghỉ tầng 2–3","Cửa chống cháy ở đầu thang mỗi tầng; đèn sự cố dọc thang"],buy:["Lan can, tay vịn 2 tầng","Cổng chặn cầu thang trẻ em","Nẹp mũi bậc chống trơn, cửa chống cháy, đèn sự cố"]},
+thangmay:{t:"Thang máy",w:"Dải phải, 5 điểm dừng",how:["Cabin 2 cửa vuông góc: tầng 1 mở ra sảnh, tầng 2–5 mở ra sảnh thang phía sau","Thẻ từ phân quyền: trẻ không tự đi; trường dùng tầng 1–2; khách thuê tầng 3 chỉ tới tầng 3","Bộ cứu hộ tự động khi mất điện","Kiểm định an toàn trước khi sử dụng"],buy:["Thang máy gia đình 5 điểm dừng","Bộ thẻ từ, bộ cứu hộ mất điện","Hợp đồng bảo trì định kỳ"]},
+steam:{t:"Phòng STEAM",w:"Tầng 2 phía sau",how:["Nhóm 8–10 trẻ; bàn có bánh xe đổi bố cục","Bồn rửa, sàn dễ lau, ổ điện trên bàn có nắp","Tủ khóa dụng cụ, góc robot – lập trình không màn hình","Tường sau sát ranh: cửa sổ cao lấy sáng, đèn đủ sáng"],buy:["Bàn ghế bánh xe, tủ khóa, bồn rửa","Màn hình tương tác hoặc máy chiếu","Bộ lắp ghép, nam châm, kính lúp, kính hiển vi trẻ em","Bàn sáng, robot lập trình dạng nút bấm, trạm thời tiết mini"]},
+bancong:{t:"Ban công tầng 2",w:"Chạy ngang mặt tiền, nối thang xoắn",how:["Lan can ≥ 1,1 m kính hoặc thanh đứng, thêm lưới an toàn","Là lối thoát thứ 2 của tầng 2: luôn để trống, không kê đồ","Cửa ra ban công có thanh đẩy thoát hiểm, chốt cao"],buy:["Lan can kính, lưới an toàn","Sàn gạch chống trơn, đèn EXIT"]},
+thoathiem:{t:"Thang thoát hiểm xoắn",w:"Góc phải sân trước, cố định",how:["Thang xoắn thép đường kính 1,5 m từ ban công tầng 2 xuống sân","Lắp cố định, luôn dùng được; không phải loại thả xuống khi kiểm tra","Nếu tầng 3 làm gym kids có trẻ: kéo lên tới ban công tầng 3","Sơn màu sáng, quấn đèn LED, hòa vào khu vui chơi","Hỏi Công an PCCC chấp thuận kích thước"],buy:["Thang xoắn thép, bậc chống trơn, lan can","Cửa thoát + thanh đẩy khẩn cấp","Đèn EXIT, đèn sự cố"]},
+tang3:{t:"Tầng 3: sàn trống đa năng",w:"~98 m² không cột giữa, cao 3,6 m",how:["Giai đoạn 1: chỉ hoàn thiện sàn, trần, điện chờ, 2 WC nam/nữ ở trục sau","Sau này chia bằng vách nhẹ: gym kids, văn phòng cho thuê, phòng họp – hội thảo","Gym kids: sàn nổi cách âm để không ồn xuống lớp tầng 2; kéo thang thoát hiểm lên tầng 3","Văn phòng cho thuê: nên cho thuê ngoài giờ học, hoặc làm lối riêng vì người lạ qua sảnh trường","Tủ mạng của cả nhà đặt ở góc trước phải tầng 3"],buy:["Sàn vinyl, trần thạch cao chờ, đèn panel","Ống chờ điều hòa 3 máy, ổ điện sàn","2 bộ WC, cáp mạng, tủ mạng + UPS"]},
+tang4:{t:"Tầng 4: phòng ngủ",w:"Nhà ở gia đình",how:["Phòng vợ chồng phía trước có WC riêng","2 phòng con phía sau, WC chung","Sinh hoạt chung ở giữa, góc học bài","Sàn có lớp cách âm"],buy:["Cửa gỗ, sàn gỗ, rèm","Tủ âm tường","Điều hòa, bình nóng lạnh"]},
+tang5:{t:"Tầng 5: phòng thờ + sân thượng BBQ",w:"Phòng thờ phía trước, sân thượng phía sau nhìn ra ruộng",how:["Phòng thờ phía trước, yên tĩnh, có sân trước","Phòng gia đình + bếp phụ (bồn rửa, tủ lạnh) để chuẩn bị đồ nướng","Sân thượng không mái: bàn ăn dưới giàn lam + dây leo, mái bạt kéo che mưa","Quầy BBQ góc sau phải sát hộp kỹ thuật; bếp nướng điện hoặc gas có van an toàn; không đặt dưới tấm pin","Góc suy nghĩ góc sau trái: ghế lười, cây, đèn ấm, nhìn ruộng lúc hoàng hôn","Lan can ≥ 1,4 m, phần trên bằng kính; sàn chống thấm 2 lớp + gạch chống nóng"],buy:["Giàn lam gỗ nhựa, mái bạt kéo","Quầy bếp ngoài trời, bếp nướng, bồn rửa","Bàn ghế ngoài trời, ghế lười, chậu cây lớn, đèn dây","Bình chữa cháy, ổ điện ngoài trời chống nước"]},
+mai:{t:"Mái",w:"Trên tầng 5",how:["Điện mặt trời ~8–10 kWp phủ mái phía trước","2 bồn nước 1,5 m³, bơm, lọc tổng, bơm nhiệt nước nóng trên dải phải","Chống nóng + chống thấm mái; kim thu sét","Lên mái bằng thang thép cố định từ sân thượng"],buy:["Tấm pin + inverter hòa lưới","Bồn inox, máy bơm, lọc tổng, bơm nhiệt","Hệ chống sét, vật liệu chống nóng, thang thép"]},
+dien:{t:"Điện – mạng – kỹ thuật",w:"Hộp kỹ thuật góc sau phải mỗi tầng",how:["Tủ tổng ở sảnh tầng 1; mỗi tầng một tủ điện trong hộp kỹ thuật","RCBO 30 mA cho mạch khu trẻ; ổ cắm cao ≥ 1,5 m","Trục cáp, ống cấp nước, ống hút mùi bếp đi chung hộp kỹ thuật","Tủ mạng tầng 3; camera, wifi, cảm biến không khí"],buy:["Tủ điện tổng, tủ điện tầng, RCBO","Cáp điện, cáp mạng, ống luồn","Camera, đầu ghi, wifi, cảm biến"]},
+ketcau:{t:"Kết cấu",w:"Khung BTCT, móng cọc",how:["Cột ở 2 tường bên và ranh dải phải; phần rộng 7,8 m không cột giữa","Móng cọc theo khoan địa chất (đất ruộng yếu)","Dầm chính nhịp 7,8 m; sàn 120–150 mm","Xem mục Kết cấu để biết kích thước sơ bộ và quy trình cốp pha"],buy:["Cọc, bê tông thương phẩm mác 300","Thép CB400-V, CB240-T","Cốp pha phủ phim, cây chống thép"]}
+};
+const ZO=["cong","san","vom","sanh","vach","vuichoi","lop","wc","bep","thang","thangmay","steam","bancong","thoathiem","tang3","tang4","tang5","mai","dien","ketcau"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+/* ================= PANEL: chỉ số, phòng, ghi chú ================= */
+const fmt=(v,d=1)=>(+v).toFixed(d).replace('.',',');
+const fmtN=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const FIN={event:'Gạch granite 600×600 mờ chống trơn (hoặc terrazzo)',school:'Vinyl giả gỗ kháng khuẩn dán keo (hoặc sàn gỗ kỹ thuật) – êm, ấm, dễ lau',wet:'Gạch chống trơn R11 300×600, dốc 1% về phễu thu',svc:'Gạch chống trơn; chân tường bo inox (bếp)',hall:'Gạch granite chống trơn',core:'Đá granite bậc + mũi bậc chống trơn',home:'Sàn gỗ công nghiệp chống ẩm (WC lát gạch)',out:'Gạch chống trơn ngoài trời trên lớp chống thấm',play:'Sàn cao su EPDM dày 30–50 mm',steam:'Vinyl chịu hóa chất nhẹ, dễ lau',office:'Giai đoạn 1: láng vữa phẳng; sau này thảm tấm hoặc vinyl',terrace:'Sàn gỗ nhựa ngoài trời trên lớp chống thấm 2 lớp',garden:'Cỏ (thật hoặc nhân tạo) trên lớp chống thấm + thoát nước'};
+const WALLF={school:'Sơn kháng khuẩn màu nhạt; ốp chân tường cao 1,2 m; góc tường bo tròn',wet:'Ốp gạch cao 2,4 m, keo chà ron chống nấm',svc:'Ốp gạch/inox cao 1,8 m (bếp)',event:'Sơn nội thất; mảng tường nhận diện EVO',hall:'Sơn chống bẩn, tay vịn trẻ cao 0,6 m',home:'Sơn nội thất',play:'Ốp đệm mềm cao 1,5 m',steam:'Sơn + bảng từ/ bảng ghim',office:'Sơn; vách kính khi chia phòng'};
+const CEIL={school:'Thạch cao khung chìm, tấm tiêu âm',wet:'Nhựa hoặc thạch cao chịu ẩm',svc:'Thạch cao chịu ẩm (bếp: trần nhôm)',home:'Thạch cao',office:'Để trần mộc sơn tối hoặc trần thả 600×600',event:'Thạch cao giật cấp, đèn âm trần',hall:'Thạch cao',play:'Thông tầng, lưới an toàn phía trên',steam:'Thạch cao tiêu âm',terrace:'Giàn lam gỗ + mái bạt kéo',garden:'Ngoài trời'};
+const LUX={school:350,event:300,steam:400,office:400,home:150,wet:150,hall:100,svc:300,play:300,core:100};
+const OPEN=['out','terrace','garden'];
+function roomsOf(i){const m=new Map();rooms(i).forEach((x,j)=>{const key=x.g?x.g+'@'+x.z:'r'+j;if(!m.has(key))m.set(key,{key,f:i,rects:[],area:0,lab:null});const o=m.get(key);o.rects.push(x);o.area+=(x.b-x.a)*(x.x1-x.x0);if(x.n)o.lab=x});return [...m.values()].filter(o=>o.lab).map(o=>Object.assign(o,{kind:o.lab.k,name:o.lab.n}))}
+function perimOf(rects){const s=10,set=new Set();rects.forEach(r=>{for(let x=Math.round(r.x0*s);x<Math.round(r.x1*s);x++)for(let y=Math.round(r.a*s);y<Math.round(r.b*s);y++)set.add(x*100000+y)});let e=0;set.forEach(k=>{const x=Math.floor(k/100000),y=k%100000;if(!set.has((x+1)*100000+y))e++;if(!set.has((x-1)*100000+y))e++;if(!set.has(x*100000+y+1))e++;if(!set.has(x*100000+y-1))e++});return e/s}
+function acPick(btu){const U=[9000,12000,18000,24000];for(const u of U)if(btu<=u*1.05)return '1 máy '+fmtN(u)+' BTU';const n=Math.ceil(btu/24000),per=btu/n,u=U.find(u=>u*1.05>=per)||24000;return n+' máy × '+fmtN(u)+' BTU'}
+function classCap(){const out=[];[[0,'A'],[1,'B'],[1,'C']].forEach(([f,g])=>{const rs=roomsOf(f);const c=rs.find(r=>r.kind==='school'&&r.rects.some(x=>x.g===g));const w=rs.find(r=>r.name==='WC lớp '+g);if(!c)return;const c1=Math.floor(c.area/1.5),c2=w?Math.floor(w.area/0.4):c1;out.push({g,f,name:c.name,key:c.key,area:c.area,wc:w?w.area:0,c1,c2,cap:Math.min(c1,c2)})});return out}
+function roomView(f,key){const o=roomsOf(f).find(r=>r.key===key);if(!o)return null;
+ const k=o.kind,A=o.area,xs=o.rects.flatMap(r=>[r.x0,r.x1]),bs=o.rects.flatMap(r=>[r.a,r.b]),x0=Math.min(...xs),x1=Math.max(...xs),b0=Math.min(...bs),b1=Math.max(...bs);
+ const fh=H[f+1]-H[f],clr=fh-0.22,ceil=['out','terrace','garden','play','void','core','lift'].includes(k)?clr:clr-0.3,P=perimOf(o.rects);
+ const gen=k==='hall'||k==='core'||k==='lift'||k==='svc'&&!/Bếp/.test(o.name);const v={id:'room:'+f+':'+key,ref:{type:'room',f,key},t:o.name,cat:(KN[k]||'Không gian')+' · '+FN[f],w:gen?'':(Z[o.lab.z]||{}).w,z:(k==='hall')?null:o.lab.z,k:[],rows:[]};
+ v.k.push([fmt(A,1)+' m²','Diện tích'],[fmt(x1-x0,2)+' × '+fmt(b1-b0,2)+' m','Kích thước bao']);
+ if(!OPEN.includes(k)&&k!=='void')v.k.push([fmt(ceil,2)+' m','Cao tới trần']);
+ if(k==='school'){const cc=classCap().find(c=>c.key===key&&c.f===f);if(cc){v.k.push([cc.cap+' trẻ','Sĩ số đề xuất']);v.rows.push(['Sức chứa theo phòng',cc.c1+' trẻ (1,5 m²/trẻ) · '+(A>=24?'đạt':'chưa đạt')+' tối thiểu 24 m²/phòng']);if(cc.wc)v.rows.push(['Sức chứa theo WC',cc.c2+' trẻ (WC '+fmt(cc.wc,1)+' m², 0,4 m²/trẻ)']);if(cc.c2<cc.c1)v.warn='WC của lớp đang giới hạn sĩ số: muốn nhận '+cc.c1+' trẻ thì WC cần ≥ '+fmt(cc.c1*0.4,1)+' m² (hiện '+fmt(cc.wc,1)+' m²).';v.rows.push(['Giáo viên','≥ 2 cô/lớp'])}}
+ if(k==='wet'){const kids=/lớp/.test(o.name);v.rows.push(['Thiết bị',kids?'3 bệt trẻ em (cao 28–30 cm) có vách ngăn thấp, 3 chậu rửa thấp (mặt cao 50–55 cm), 1 vòi sen, 2 phễu thu sàn':(/giặt/.test(o.name)?'Bệt, lavabo, sen tắm, máy giặt + máy sấy chồng, phễu thu sàn':'Bệt, lavabo, sen tắm, phễu thu sàn')]);if(kids)v.k.push([Math.floor(A/0.4)+' trẻ','Đủ cho (0,4 m²/trẻ)']);v.rows.push(['Thông gió','Quạt hút âm trần + ống gió lên mái'],['Chống thấm','2 lớp, ngâm nước thử 24–48 giờ trước khi lát'])}
+ v.rows.push(['Vị trí','Cách tường trái '+fmt(x0,2)+'–'+fmt(x1,2)+' m · sâu '+fmt(b0,2)+'–'+fmt(b1,2)+' m từ mép trước nhà'],['Cao độ sàn','+'+fmt(H[f],2)+' m · tầng cao '+fmt(fh,2)+' m']);
+ if(o.rects.length>1)v.rows.push(['Hình dạng','Chữ L, ghép '+o.rects.length+' phần']);
+ if(FIN[k])v.rows.push(['Sàn',FIN[k]]);if(WALLF[k])v.rows.push(['Tường',WALLF[k]]);if(CEIL[k])v.rows.push(['Trần',CEIL[k]]);
+ const lux=LUX[k];if(lux&&A>1.5)v.rows.push(['Chiếu sáng',Math.max(1,Math.ceil(A*lux/2400))+' đèn LED panel 600×600 (~'+lux+' lux)']);
+ if(['school','event','steam','office','home'].includes(k)&&A>6){const btu=A*(ceil>3.2?700:600);v.rows.push(['Điều hòa','~'+fmtN(btu)+' BTU → '+acPick(btu)])}
+ if(['school','event','steam','play'].includes(k))v.rows.push(['Quạt trần',Math.max(1,Math.round(A/18))+' quạt có lồng bảo vệ']);
+ const sk={school:4,event:5,steam:2.5,office:2.5,home:3,svc:2.5,play:6};if(sk[k]&&A>2)v.rows.push(['Ổ cắm',Math.max(2,Math.ceil(P/sk[k]))+' ổ'+(['school','play','event','steam'].includes(k)?', cao ≥ 1,5 m có nắp che':'')]);
+ if(!['out','terrace','garden','void','lift','core'].includes(k))v.rows.push(['Báo cháy',Math.max(1,Math.ceil(A/50))+(/Bếp/.test(o.name)?' đầu báo nhiệt':' đầu báo khói')]);
+ if(['school','event','steam','play','hall','office'].includes(k)&&A>8)v.rows.push(['Camera',(A>40?2:1)+' camera']);
+ if(FIN[k]&&A>2)v.rows.push(['Khối lượng hoàn thiện','Lát sàn ~'+fmt(A*1.05,1)+' m² (đã cộng 5% hao hụt)'+(!OPEN.includes(k)?' · sơn/ốp tường ~'+fmt(P*ceil,0)+' m²':'')]);
+ v.rows.push(['Chu vi',fmt(P,1)+' m']);
+ return v}
+function zoneView(z){const s=Z[z];if(!s)return null;return {id:'zone:'+z,ref:{type:'zone',z},t:s.t,cat:'Hạng mục',w:s.w,z,k:[],rows:[],acts:[['fly','Tìm trong mô hình']]}}
+/* notes */
+const NK='evo-preschool-v1-notes';let NOTES={};try{NOTES=JSON.parse(localStorage.getItem(NK)||'{}')||{}}catch(e){NOTES={}}
+const saveNotes=()=>{try{localStorage.setItem(NK,JSON.stringify(NOTES))}catch(e){}};
+let CUR=null;
+function setTab(t){document.querySelectorAll('#side .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));[['info','pInfo'],['sum','pSum'],['rooms','pRooms'],['notes','pNotes']].forEach(([k,id])=>$(id).hidden=k!==t);if(t==='notes')renderNotes();if(t==='rooms')renderRooms()}
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,1800)}
+function renderView(v){if(!v)return;CUR=v;const n=(NOTES[v.id]||{}).text||'';
+ $("pInfo").innerHTML=`<p class="cat">${esc(v.cat||'')}</p><h2>${esc(v.t)}</h2>${v.w?`<p class="where">${esc(v.w)}</p>`:''}${v.k&&v.k.length?`<div class="kpis">${v.k.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}${v.warn?`<p class="warn">${esc(v.warn)}</p>`:''}${v.rows&&v.rows.length?`<table class="kv"><tbody>${v.rows.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`:''}<div class="acts">${(v.acts||[]).map(([a,l])=>`<button data-act="${a}">${esc(l)}</button>`).join('')}<button data-act="copy">Sao chép thông tin</button></div>${v.z&&Z[v.z]?`<details class="zs"><summary>Làm thế nào · cần mua – ${esc(Z[v.z].t)}</summary><h3>Làm thế nào</h3><ul>${Z[v.z].how.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Cần mua / đặt làm</h3><ul>${Z[v.z].buy.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}<label class="note">Ghi chú để trao đổi với kiến trúc sư <small>(lưu trên máy này)</small><textarea id="noteTA" rows="3" placeholder="Ví dụ: muốn cửa này rộng 1,2 m">${esc(n)}</textarea></label>`;
+ setTab('info');$("pInfo").scrollTop=0;$("side").scrollTop=0;
+ const mi=$("mini");mi.innerHTML=`<div><b>${esc(v.t)}</b><span>${esc((v.k||[]).slice(0,2).map(x=>x[0]).join(' · ')||v.cat||'')}</span></div><button data-act="detail">Chi tiết</button><button class="x" data-act="close" aria-label="Đóng">×</button>`;mi.hidden=false;$("hint").hidden=true}
+function viewText(v){const L=[v.t,v.cat];(v.k||[]).forEach(([a,b])=>L.push(b+': '+a));(v.rows||[]).forEach(([a,b])=>L.push(a+': '+b));if(v.warn)L.push('Lưu ý: '+v.warn);const n=(NOTES[v.id]||{}).text;if(n)L.push('Ghi chú: '+n);return L.filter(Boolean).join('\n')}
+function copyText(t){const ok=()=>toast('Đã sao chép');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>fb());else fb();function fb(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Không sao chép được')}ta.remove()}}
+function floorArea(i){const rs=roomsOf(i).filter(o=>o.kind!=='void');const tot=rs.reduce((s,o)=>s+o.area,0),open=rs.filter(o=>['terrace','garden'].includes(o.kind)).reduce((s,o)=>s+o.area,0);return {tot,open,cov:tot-open}}
+function renderSum(){const fa=[0,1,2,3,4].map(floorArea),cov=fa.reduce((s,o)=>s+o.cov,0),open=fa.reduce((s,o)=>s+o.open,0),cc=classCap(),cap=cc.reduce((s,c)=>s+c.cap,0),capR=cc.reduce((s,c)=>s+c.c1,0),fp=W*BD;
+ const use=['Trường: sảnh, lớp A, bếp, vui chơi','Trường: lớp B, C, STEAM','Đa năng: '+({open:'để trống',gym:'gym kids',office:'văn phòng',meet:'hội thảo'}[t3]),'Nhà ở: 3 phòng ngủ','Phòng thờ, gia đình, BBQ'];
+ $("pSum").innerHTML=`<p class="cat">Phương án V1.1 · số liệu tự tính từ mặt bằng</p><h2>Chỉ số chính</h2>
+<div class="kpis"><div><b>225 m²</b><span>Đất (10,6 × ~20,75 m)</span></div><div><b>${fmt(fp,1)} m²</b><span>Xây dựng · mật độ ${Math.round(fp/225*100)}%</span></div><div><b>~${fmtN(cov)} m²</b><span>Sàn có mái (5 tầng)</span></div><div><b>~${fmtN(open)} m²</b><span>Sân thượng hở</span></div><div><b>+18,60 m</b><span>Đỉnh tường mái</span></div><div><b>${cap} trẻ</b><span>Sĩ số đề xuất 3 lớp</span></div></div>
+<h3>Từng tầng – bấm để vào xem</h3><table class="tbl"><thead><tr><th>Tầng</th><th class="n">Cao</th><th class="n">Sàn</th><th>Công năng</th></tr></thead><tbody>${fa.map((o,i)=>`<tr data-floor="${i}"><td><b>${FN[i]}</b></td><td class="n">${fmt(H[i+1]-H[i],1)} m</td><td class="n">${fmt(o.tot,1)} m²</td><td>${use[i]}</td></tr>`).join('')}<tr data-floor="5"><td><b>Mái</b></td><td class="n">+${fmt(H[5],2)}</td><td class="n">–</td><td>Pin mặt trời, bồn nước, bơm nhiệt</td></tr></tbody></table>
+<h3>Lớp học và sĩ số</h3><table class="tbl"><thead><tr><th>Lớp</th><th class="n">Phòng</th><th class="n">WC</th><th class="n">Theo phòng</th><th class="n">Theo WC</th></tr></thead><tbody>${cc.map(c=>`<tr data-room="${c.f}|${c.key}"><td>${esc(c.name.split(' · ')[0])}</td><td class="n">${fmt(c.area,1)} m²</td><td class="n">${fmt(c.wc,1)} m²</td><td class="n">${c.c1}</td><td class="n"><b>${c.c2}</b></td></tr>`).join('')}</tbody></table>
+${cap<capR?`<p class="warn">Sĩ số đang bị giới hạn bởi diện tích WC (0,4 m²/trẻ): ${cap} trẻ. Nới mỗi WC lên ~8 m² thì nhận được ${capR} trẻ theo diện tích phòng (1,5 m²/trẻ).</p>`:''}
+<h3>Hạ tầng</h3><table class="tbl"><tbody>
+<tr><td>Điện mặt trời</td><td class="n">24 tấm · ~9,6 kWp</td></tr><tr><td>Bồn nước mái</td><td class="n">2 × 1,5 m³</td></tr><tr><td>Bể nước mưa ngầm</td><td class="n">~8 m³</td></tr><tr><td>Bể phốt 3 ngăn</td><td class="n">~7–8 m³</td></tr><tr><td>Thang máy</td><td class="n">1 · 5 điểm dừng</td></tr><tr><td>Thang bộ + thoát hiểm</td><td class="n">1 thang chữ U + 1 thang xoắn</td></tr><tr><td>Đón trả</td><td class="n">1 làn ô tô + 5 xe máy GV</td></tr><tr><td>Cổng</td><td class="n">6,2 m, không cột giữa</td></tr></tbody></table>
+<h3>Kết cấu – khối lượng ước rất sơ bộ</h3><table class="tbl"><tbody><tr><td>Cột · cọc</td><td class="n">15 cột · 30 cọc</td></tr><tr><td>Bê tông (móng, cột, dầm, sàn)</td><td class="n">~180–200 m³</td></tr><tr><td>Thép</td><td class="n">~19–23 tấn</td></tr><tr><td>Cốp pha</td><td class="n">~1.300–1.500 m²</td></tr></tbody></table><p class="empty">Ước theo tỷ lệ thường gặp cho nhà khung BTCT 5 tầng; kỹ sư kết cấu phải tính lại.</p>
+<h3>Hạng mục – cách làm, cần mua</h3><div class="chipz">${ZO.map(k=>`<button data-z="${k}">${esc(Z[k].t)}</button>`).join('')}</div>`}
+function renderRooms(){let s='<p class="cat">Bấm một phòng để vào đúng tầng và xem chỉ số</p><h2>Danh sách phòng</h2>';for(let i=0;i<5;i++){const rs=roomsOf(i).filter(o=>!['void'].includes(o.kind));const fa=floorArea(i);s+=`<h3>${FN[i]} · ${fmt(fa.tot,1)} m²</h3><ul class="rl">${rs.map(o=>`<li><button data-room="${i}|${o.key}"><span>${esc(o.name)}</span><b>${fmt(o.area,1)} m²</b></button></li>`).join('')}</ul>`}$("pRooms").innerHTML=s}
+function renderNotes(){const ks=Object.keys(NOTES).sort((a,b)=>NOTES[a].ts-NOTES[b].ts);$("pNotes").innerHTML=`<p class="cat">Ghi chú lưu trên trình duyệt của máy này</p><h2>Ghi chú buổi làm việc</h2>${ks.length?`<p><button class="btn" data-nact="copyall">Sao chép tất cả</button><button class="btn" data-nact="clear">Xóa hết</button></p><div class="nl">${ks.map(k=>{const n=NOTES[k];return `<article><h4>${esc(n.t)}</h4><span class="cat">${esc(n.cat||'')}</span><p>${esc(n.text)}</p><button data-nact="go" data-k="${esc(k)}">Xem trong mô hình</button><button data-nact="del" data-k="${esc(k)}">Xóa</button></article>`}).join('')}</div>`:`<p class="empty">Chưa có ghi chú. Bấm vào một phòng hay một vật trong mô hình 3D rồi gõ ghi chú ở cuối thẻ thông tin – ví dụ “cửa này muốn rộng 1,2 m”. Khi họp với kiến trúc sư, bấm “Sao chép tất cả” để gửi qua Zalo.</p>`}`}
+const V3H={};
+function openRef(ref){if(!ref)return;if(ref.type==='room'){if(V3H.room)V3H.room(ref.f,ref.key);else renderView(roomView(ref.f,ref.key))}else if(ref.type==='zone'){if(V3H.zone)V3H.zone(ref.z);else renderView(zoneView(ref.z))}else if(ref.type==='obj'&&V3H.obj)V3H.obj(ref.id)}
+$("side").addEventListener("click",e=>{const t=e.target.closest('button,tr');if(!t)return;
+ if(t.dataset.tab){setTab(t.dataset.tab);return}
+ if(t.dataset.act){const a=t.dataset.act;if(a==='copy'&&CUR)copyText(viewText(CUR));else if(V3H.act)V3H.act(a);else if(a==='fly'&&CUR)toast('Mô hình 3D chưa tải được');return}
+ if(t.dataset.z){openRef({type:'zone',z:t.dataset.z});return}
+ if(t.dataset.room){const [f,key]=t.dataset.room.split('|');openRef({type:'room',f:+f,key});return}
+ if(t.dataset.floor!=null&&V3H.floor){V3H.floor(+t.dataset.floor);return}
+ if(t.dataset.nact){const a=t.dataset.nact,k=t.dataset.k;if(a==='copyall')copyText(Object.values(NOTES).map(n=>'• '+n.t+' ('+(n.cat||'')+'): '+n.text).join('\n'));else if(a==='clear'){if(confirm('Xóa hết ghi chú trên máy này?')){NOTES={};saveNotes();renderNotes()}}else if(a==='del'){delete NOTES[k];saveNotes();renderNotes()}else if(a==='go'&&NOTES[k])openRef(NOTES[k].ref);return}});
+$("side").addEventListener("input",e=>{if(e.target.id!=='noteTA'||!CUR)return;const t=e.target.value.trim();if(t)NOTES[CUR.id]={t:CUR.t,cat:CUR.cat,text:e.target.value,ts:(NOTES[CUR.id]||{}).ts||Date.now(),ref:CUR.ref};else delete NOTES[CUR.id];saveNotes()});
+$("mini").addEventListener("click",e=>{const a=e.target.closest('button')?.dataset.act;if(a==='close')$("mini").hidden=true;if(a==='detail'){$("side").scrollIntoView({behavior:'smooth',block:'start'})}});
+$("hintX").onclick=()=>$("hint").hidden=true;
+renderSum();
+$("cards").innerHTML=ZO.map(k=>{const z=Z[k];return `<details><summary><b>${esc(z.t)}</b><span>${esc(z.w)}</span></summary><h4>Làm thế nào</h4><ul>${z.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Cần mua / đặt làm</h4><ul>${z.buy.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`}).join("");
+
+/* ================= FEEDBACK ================= */
+const FB=[
+['done','Đã sửa','Tầng 4: lối từ thang vào nhà','Bản trước phòng ngủ vợ chồng chắn giữa sảnh thang và sinh hoạt chung. V1.1 thu phòng ngủ về sâu 1,2–5,8 m; thang máy và thang bộ mở thẳng vào sinh hoạt chung; WC chung mở cửa ra sinh hoạt chung.'],
+['done','Đã sửa','Tầng 3: phòng phía sau luôn có lối đi','Khi chia gym, văn phòng hay hội thảo, kho/pantry ở giữa không còn chắn phòng phía sau: chừa lối đi 1,2 m dọc dải thang.'],
+['fix','An toàn','Lớp C muốn ra ban công thoát nạn phải đi qua lớp B','Ban công tầng 2 (nối thang xoắn) hiện chỉ ra được từ lớp B. Nhờ KTS xem: mở lối từ hành lang ra ban công (lấy góc đọc của lớp B làm lối đi 1,2 m) hoặc bố trí lối thoát thứ 2 khác cho lớp C.'],
+['think','Cân nhắc','Diện tích WC đang giới hạn sĩ số','Mỗi lớp đủ chỗ cho 19–21 trẻ (1,5 m²/trẻ) nhưng WC mỗi lớp chỉ 5,8–6,0 m² → 14–15 trẻ (0,4 m²/trẻ), cả trường ~44 trẻ. Muốn nhận ~56–59 trẻ cần nới mỗi WC lên ~8 m².'],
+['done','Đã sửa','Thang thoát hiểm phải cố định','Thang chỉ thả xuống khi có đoàn kiểm tra sẽ không dùng được lúc cháy thật. V1 dùng thang xoắn thép cố định ở góc phải sân, nối ban công tầng 2 – gọn, chỉ chiếm ~2 m², và thành một phần khu vui chơi.'],
+['think','Cân nhắc','Nhà sát ranh sau thì mất cửa sổ phía ruộng','Sân trước rộng thêm 1,25 m (đủ cho làn ô tô + vườn). Đổi lại, tường sau nằm đúng ranh: cửa sổ nhìn sang đất người khác thường bị hạn chế. Bếp, phòng STEAM, phòng con phải lấy sáng bằng cửa sổ cao, kính mờ cố định hoặc quạt cấp gió. Nhờ KTS kiểm tra quy định; nếu vướng, lùi lại 1 m.'],
+['think','Cân nhắc','Cổng 6,2 m không cột giữa sẽ đắt hơn','Cần cổng trượt 2 cánh lồng nhau và dàn thép mái vòm vượt nhịp 10,6 m. Đổi lại sân thoáng, xe vào – ra không phải lùi. Phương án rẻ hơn: một cánh trượt 4 m + cửa đi bộ riêng.'],
+['fix','An toàn','Xe trong sân phải có quy tắc','Mỗi lượt 1 ô tô, tắt máy khi dừng, trẻ chỉ ra làn xe khi cô dắt, chia khung giờ đón trả. Bồn cây phải bằng bê tông chắc, cao 0,6 m để thật sự chặn được xe.'],
+['think','Cân nhắc','Tầng 3: gym kids và văn phòng cho thuê kéo theo yêu cầu riêng','Gym kids đưa trẻ lên tầng 3: cần sàn nổi cách âm để không ồn xuống lớp tầng 2 và kéo thang thoát hiểm lên tầng 3. Văn phòng cho thuê trong giờ học thì người lạ đi qua sảnh trường – chỉ nên cho thuê ngoài giờ, hoặc nhờ KTS nghiên cứu lối lên riêng.'],
+['done','Đã sửa','Tầng 3 tăng lên 3,6 m','Gym và văn phòng cần trần cao, chỗ cho ống gió điều hòa. Tầng 3 cũng để sẵn 2 WC nam/nữ, ổ điện sàn và ống chờ điều hòa.'],
+['fix','An toàn','BBQ chỉ trên sân thượng thoáng','Không nướng dưới mái hay trong phòng. Dùng bếp nướng điện hoặc gas có van an toàn, đặt xa tấm pin mặt trời, có bình chữa cháy; lan can sân thượng ≥ 1,4 m vì nhà có trẻ nhỏ.'],
+['think','Cân nhắc','Tầng 5 không còn khu giặt phơi lớn','Dùng máy giặt sấy trong phòng WC – giặt; phơi đồ nhỏ ở góc sân thượng. Bỏ tum cầu thang; lên mái bảo trì pin, bồn nước bằng thang thép cố định từ sân thượng.'],
+['think','Cân nhắc','Cây dưới mái vòm cần ánh sáng và nước','Tấm lợp trong hoặc trắng sữa, không dùng màu tối. Chỉ trồng cây chậu và dây leo, tránh cây có gai, cây độc. Tưới nhỏ giọt từ bể nước mưa.'],
+['law','Pháp lý','Giấy phép và PCCC','Sàn ~730 m² vượt ngưỡng 500 m² được miễn phép → phải xin giấy phép xây dựng. Phần nhà trẻ cần hỏi PCCC từ khi thiết kế. Mái vòm, cổng sát ranh trước cần hỏi xã về chỉ giới. Nếu dùng chung thương hiệu EVO, nên đăng ký bảo hộ nhãn hiệu cho cả hệ thống.']
+];
+$("fb").innerHTML=FB.map(([c,tag,h,p])=>`<article><span class="tag ${c}">${tag}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></article>`).join("");
+
+/* ================= SVG HELPERS ================= */
+const f1=v=>(+v).toFixed(1);
+const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444"/></marker><marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#139a55"/></marker><marker id="arN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17284A"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#b9c2cc" stroke-width="1.2"/></pattern></defs>`;
+
+/* ---------- PLAN ---------- */
+const K=34,ML=64,MT=66,MB=96,VW=ML+11.4*K+40,VH=MT+LD*K+MB;
+const px=x=>ML+x*K,py=z=>MT+(LD-z)*K;
+const zb=b=>YD+b;
+const R=(x0,z0,x1,z1,a)=>`<rect x="${f1(px(x0))}" y="${f1(py(z1))}" width="${f1((x1-x0)*K)}" height="${f1((z1-z0)*K)}" ${a||''}/>`;
+const L=(x0,z0,x1,z1,a)=>`<line x1="${f1(px(x0))}" y1="${f1(py(z0))}" x2="${f1(px(x1))}" y2="${f1(py(z1))}" ${a||''}/>`;
+const T=(x,z,s,size,a)=>`<text x="${f1(px(x))}" y="${f1(py(z))}" font-size="${size||11}" text-anchor="middle" dominant-baseline="middle" ${a||''}>${s}</text>`;
+const C=(x,z,rad,a)=>`<circle cx="${f1(px(x))}" cy="${f1(py(z))}" r="${rad}" ${a||''}/>`;
+const PL=(pts,a)=>`<polyline points="${pts.map(p=>f1(px(p[0]))+','+f1(py(p[1]))).join(' ')}" fill="none" ${a||''}/>`;
+const FONT=`font-family="Be Vietnam Pro, sans-serif"`;
+
+function yardBase(){let s='';
+ s+=R(0,0,8,3,'fill="#d6d3cc"')+R(8,0,10.6,4.4,'fill="#dcd9d2"');
+ s+=R(0,3.8,9,YD,'fill="#f4ead6"');
+ [[0.3,2.6],[3.8,5.4],[6.6,8]].forEach(([a,b])=>{s+=R(a,3,b,3.8,'fill="#9fce7f" stroke="#5a8f3a" stroke-width="1.2" rx="4"');for(let x=a+0.35;x<b-0.1;x+=0.55)s+=C(x,3.4,4,'fill="#5DAE3B"')});
+ s+=R(0.3,4.1,2.2,6,'fill="#f2dfae" stroke="#b9934a" rx="4"')+T(1.25,5.05,'Cát','9',FONT+' fill="#7a5a1c"');
+ s+=R(2.4,5.4,3.0,6,'fill="#bfe3f5" stroke="#5b9fc4"');
+ s+=R(3.4,5.65,6,6.05,'fill="#d8b98a"');
+ [[2.95,4.45],[7.6,4.5]].forEach(([x,z])=>{s+=C(x,z,13,'fill="#7cc45a" stroke="#3f7d26" stroke-width="1.5"')});
+ for(let i=0;i<5;i++){const z=0.75+i*0.75;s+=R(8.35,z-0.17,10.2,z+0.17,'fill="#8a96a5" rx="4"')}
+ s+=T(9.3,4.15,'Xe máy GV','9',FONT+' fill="#333"');
+ s+=C(9.8,5.45,0.75*K,'fill="#fff" stroke="#17284A" stroke-width="1.5"');
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=L(9.8,5.45,9.8+0.75*Math.cos(a),5.45+0.75*Math.sin(a),'stroke="#17284A" stroke-width=".8"')}
+ s+=T(9.8,5.45,'TX','9',FONT+' font-weight="700" fill="#17284A"');
+ s+=R(0,-0.06,1.8,0.06,'fill="#17284A"')+R(8,-0.06,10.6,0.06,'fill="#17284A"');
+ [0,1.8,8,10.6].forEach(x=>{s+=R(x-0.12,-0.12,x+0.12,0.12,'fill="#17284A"')});
+ s+=L(1.8,-0.35,8,-0.35,'stroke="#17284A" stroke-width="1" marker-start="url(#arN)" marker-end="url(#arN)"')+T(4.9,-0.62,'Cổng 6,2 m · không cột giữa','10',FONT+' font-weight="700" fill="#17284A"');
+ s+=R(0,0,W,YD,'fill="none" stroke="#7d93a8" stroke-dasharray="6 4" stroke-width="1"');
+ s+=T(4.6,2.75,'Làn đón trả','9.5',FONT+' fill="#444"');
+ s+=T(4.7,5.25,'Sân chờ · vườn STEAM','10',FONT+' fill="#6b5222"');
+ s+=T(1.45,3.4,'','9');
+ return s}
+function stairSym(x0,x1,a,b){let s='';const xm=(x0+x1)/2;s+=L(xm,zb(a+0.6),xm,zb(b-0.2),'stroke="#7a6232" stroke-width="1"');for(let z=a+0.6;z<b-0.2;z+=0.3){s+=L(x0+0.1,zb(z),xm,zb(z),'stroke="#b0915a" stroke-width=".7"')+L(xm,zb(z),x1-0.1,zb(z),'stroke="#b0915a" stroke-width=".7"')}s+=L(x0+0.7,zb(a+0.7),x0+0.7,zb(b-0.6),'stroke="#7a6232" stroke-width="1.4" marker-end="url(#ar)"');return s}
+function plan(f,Ly){
+ const rs=rooms(f);let s=`<svg viewBox="0 0 ${f1(VW)} ${f1(VH)}" role="img" aria-label="Mặt bằng ${FN[f]}" ${FONT}>`+DEFS+`<rect width="100%" height="100%" fill="#fff"/>`;
+ s+=R(-0.6,-1.4,W+0.5,-0.9,'fill="#cfd3d8"')+T(W/2,-1.15,'ĐƯỜNG NHỰA 6–8 m','10','fill="#333" letter-spacing="1"');
+ s+=R(-0.6,LD+0.15,W+0.8,LD+0.75,'fill="#e1eed0"')+T(W/2,LD+0.45,'RUỘNG','10','fill="#55753a" letter-spacing="1"');
+ s+=`<polygon points="${[[0,0],[W,0],[11.1,LD],[0,LD]].map(p=>f1(px(p[0]))+','+f1(py(p[1]))).join(' ')}" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="8 4"/>`;
+ if(f===0)s+=yardBase();
+ else{s+=R(0,0,W,YD,'fill="url(#hatch)" stroke="#b6c2ce" stroke-dasharray="5 4"');s+=T(W/2,YD/2,f===1?'Mái vòm (đỉnh ngang mái tầng 2)':'Mái vòm sân trước – bên dưới','11','fill="#5f6f80"');if(f===1){s+=C(9.8,5.45,0.75*K,'fill="#fff" stroke="#17284A" stroke-width="1.5"')+T(9.8,5.45,'TX','9','font-weight="700" fill="#17284A"')}}
+ if(f===5){
+  s+=R(0,zb(0),7.8,zb(9.5),'fill="#eef2f6" stroke="#17284A" stroke-width="3"')+R(7.8,zb(0),W,zb(BD),'fill="#eef2f6" stroke="#17284A" stroke-width="3"');
+  s+=R(0,zb(9.5),7.8,zb(BD),'fill="#f7efdd" stroke="#9aa5b1" stroke-dasharray="5 4"')+T(3.9,zb(12),'Sân thượng tầng 5 (bên dưới)','11','fill="#6b5222"');
+  for(let x=0.6;x<7.2;x+=1.15)for(let b=1.4;b<8.9;b+=1.95)s+=R(x,zb(b),x+1.05,zb(b+1.85),'fill="#22406e" stroke="#fff" stroke-width=".8"');
+  s+=T(3.9,zb(5.2),'Pin mặt trời ~8–10 kWp','11','fill="#fff" font-weight="700"');
+  s+=C(8.6,zb(2.6),0.6*K,'fill="#dfe7ee" stroke="#5c6f82"')+C(9.9,zb(2.6),0.6*K,'fill="#dfe7ee" stroke="#5c6f82"')+T(9.25,zb(3.6),'2 bồn 1,5 m³','9');
+  s+=R(8.1,zb(4.2),10.1,zb(5.8),'fill="#fff" stroke="#333"')+T(9.1,zb(5),'Đỉnh thang máy','9');
+  s+=R(8.2,zb(7.6),10.2,zb(8.8),'fill="#e6f2ff" stroke="#4a78a8"')+T(9.2,zb(8.2),'Bơm nhiệt','9');
+  s+=R(8.2,zb(9.4),10.2,zb(10.4),'fill="#fff6d6" stroke="#b58b00"')+T(9.2,zb(9.9),'Inverter','9');
+  s+=R(7.8,zb(13.3),W,zb(BD),'fill="#e2dacb" stroke="#333"')+T(9.2,zb(13.9),'Ống thông hơi, hút mùi','8.5');
+  s+=L(6.6,zb(9.6),6.6,zb(9.1),'stroke="#c0392b" stroke-width="2.5"')+T(5.6,zb(9.0),'Thang thép lên mái','9','fill="#c0392b"');
+ }else{
+  rs.forEach(x=>{const fill=x.k==='void'?'#fff':KC[x.k];s+=R(x.x0,zb(x.a),x.x1,zb(x.b),`fill="${fill}" stroke="#4a5a6b" stroke-width="1"`);
+   if(x.k==='void'){s+=L(x.x0,zb(x.a),x.x1,zb(x.b),'stroke="#8b5cf6" stroke-dasharray="5 4"')+L(x.x0,zb(x.b),x.x1,zb(x.a),'stroke="#8b5cf6" stroke-dasharray="5 4"')}
+   if(x.k==='lift'){s+=L(x.x0+0.2,zb(x.a+0.15),x.x1-0.2,zb(x.b-0.15),'stroke="#333" stroke-width=".8"')+L(x.x0+0.2,zb(x.b-0.15),x.x1-0.2,zb(x.a+0.15),'stroke="#333" stroke-width=".8"')}
+   if(x.k==='core')s+=stairSym(x.x0,x.x1,x.a,x.b)});
+  s+=R(0,zb(0),W,zb(BD),'fill="none" stroke="#17284A" stroke-width="3.5"');
+  if(f===0){s+=L(0.1,zb(0),7.8,zb(0),'stroke="#2b8bd6" stroke-width="4"')+L(0,zb(7.2),6.6,zb(7.2),'stroke="#2b8bd6" stroke-width="4"')+L(7.8,zb(0),W,zb(0),'stroke="#8b5cf6" stroke-width="4"')}
+  groups(f).forEach(o=>{const x=o.lab,w=(x.x1-x.x0)*K,h=(x.b-x.a)*K,cx=(x.x0+x.x1)/2,cz=zb((x.a+x.b)/2);const small=w<70||h<34,lines=x.n.split(' · ');const fs=small?8.5:(w<120?10:11.5);
+   if(x.k==='core'){s+=T(cx,zb(x.b-0.35),'Thang chính','9','font-weight="700" fill="#5a4316"');return}
+   const showA=h>=30&&w>=58&&o.area>=3.5&&x.k!=='lift';const n=lines.length+(showA?1:0);const lh=fs*1.2;let y0=py(cz)-(n-1)*lh/2;
+   s+=`<text text-anchor="middle" font-size="${fs}" fill="#1b2430">`+lines.map((t,i)=>`<tspan x="${f1(px(cx))}" y="${f1(y0+i*lh)}" dominant-baseline="middle" font-weight="${i===0?700:500}">${esc(t)}</tspan>`).join('')+(showA?`<tspan x="${f1(px(cx))}" y="${f1(y0+lines.length*lh)}" dominant-baseline="middle" fill="#4a5a6b">${fmtA(o.area)} m²</tspan>`:'')+`</text>`});
+ }
+ if(Ly.s)s+=strL(f);if(Ly.w)s+=watL(f);if(Ly.e)s+=eleL(f);if(Ly.p)s+=fireL(f);
+ // dims
+ const yb=py(0)+0;const d1=py(-1.4)+18,d2=d1+20;
+ s+=`<g stroke="#333" stroke-width=".8">`+[[0,W,d2,'10,60 m'],[0,7.8,d1,'7,80'],[7.8,W,d1,'2,80']].map(([a,b,y,t])=>`<line x1="${f1(px(a))}" y1="${f1(y)}" x2="${f1(px(b))}" y2="${f1(y)}"/><line x1="${f1(px(a))}" y1="${f1(y-5)}" x2="${f1(px(a))}" y2="${f1(y+5)}"/><line x1="${f1(px(b))}" y1="${f1(y-5)}" x2="${f1(px(b))}" y2="${f1(y+5)}"/><text x="${f1((px(a)+px(b))/2)}" y="${f1(y-5)}" font-size="10" text-anchor="middle" stroke="none" fill="#222">${t}</text>`).join('')+`</g>`;
+ const xl1=px(0)-20,xl2=px(0)-42;
+ s+=`<g stroke="#333" stroke-width=".8">`+[[0,YD,xl1,'6,25'],[YD,LD,xl1,'14,50'],[0,LD,xl2,'20,75 m']].map(([a,b,x,t])=>`<line x1="${f1(x)}" y1="${f1(py(a))}" x2="${f1(x)}" y2="${f1(py(b))}"/><line x1="${f1(x-5)}" y1="${f1(py(a))}" x2="${f1(x+5)}" y2="${f1(py(a))}"/><line x1="${f1(x-5)}" y1="${f1(py(b))}" x2="${f1(x+5)}" y2="${f1(py(b))}"/><text x="${f1(x-4)}" y="${f1((py(a)+py(b))/2)}" font-size="10" text-anchor="middle" stroke="none" fill="#222" transform="rotate(-90 ${f1(x-4)} ${f1((py(a)+py(b))/2)})">${t}</text>`).join('')+`</g>`;
+ s+=`<g transform="translate(${f1(VW-30)},${f1(MT+4)}) rotate(-15)"><path d="M0 -16 L7 10 L0 5 L-7 10Z" fill="#17284A"/><text y="24" font-size="10" text-anchor="middle" fill="#17284A" font-weight="700">B</text></g>`;
+ s+=`<text x="${ML}" y="20" font-size="15" font-weight="700" fill="#17284A">${FN[f]}${f===0?' + sân trước':''}</text>`;
+ return s+`</svg>`}
+
+/* layers */
+function strL(f){let s='';const AX=[[0.12,'A'],[7.8,'B'],[10.48,'C']],AY=[[0.2,'1'],[3.6,'2'],[7.2,'3'],[10.8,'4'],[14.3,'5']];
+ AX.forEach(([x,n])=>{s+=L(x,zb(-0.3),x,zb(BD+0.3),'stroke="#c0392b" stroke-width=".7" stroke-dasharray="10 3 2 3"')+C(x,zb(BD+0.75),9,'fill="#fff" stroke="#c0392b"')+T(x,zb(BD+0.75),n,'10','fill="#c0392b" font-weight="700"')});
+ AY.forEach(([b,n])=>{s+=L(-0.2,zb(b),W+0.2,zb(b),'stroke="#c0392b" stroke-width=".7" stroke-dasharray="10 3 2 3"')+C(W+0.6,zb(b),9,'fill="#fff" stroke="#c0392b"')+T(W+0.6,zb(b),n,'10','fill="#c0392b" font-weight="700"')});
+ const cw=f<2?0.25:0.22,cd=f<2?0.4:0.3;AX.forEach(([x])=>AY.forEach(([b])=>{if(f===5&&x<8&&b>9.6)return;s+=R(Math.min(Math.max(x-cw/2,0),W-cw),zb(b-cd/2),Math.min(Math.max(x-cw/2,0),W-cw)+cw,zb(b+cd/2),'fill="#2b2f36"')}));
+ s+=T(3.9,zb(-0.2)-0,'','9');
+ s+=`<text x="${f1(px(3.9))}" y="${f1(py(zb(0))+14)}" font-size="9.5" text-anchor="middle" fill="#c0392b">Nhịp A–B 7,8 m không cột giữa · cột ${f<2?'250×400':'220×300'}</text>`;
+ if(f===0){s+=R(0.05,0.2,0.3,0.45,'fill="#2b2f36"')+R(10.3,0.2,10.55,0.45,'fill="#2b2f36"')+L(0.15,0.33,10.45,0.33,'stroke="#2b2f36" stroke-width="3" stroke-dasharray="6 3"')+T(5.3,0.62,'Dàn thép mái vòm 10,6 m','9','fill="#2b2f36"');AX.forEach(([x])=>AY.forEach(([b])=>{s+=C(x,zb(b)-0.25,3,'fill="none" stroke="#c0392b"')+C(x,zb(b)+0.25,3,'fill="none" stroke="#c0392b"')}));s+=T(3.9,zb(13.8),'○ cọc (2 cọc/đài) – theo khảo sát địa chất','9','fill="#c0392b"')}
+ return s}
+function watL(f){let s='';const riser=(x,b,c,lab)=>C(x,zb(b),6,`fill="${c}" stroke="#fff" stroke-width="1.5"`)+`<text x="${f1(px(x)+9)}" y="${f1(py(zb(b))+3)}" font-size="8.5" fill="${c}" font-weight="700">${lab}</text>`;
+ if(f<5){s+=riser(0.35,5.7,'#7a4b1e','Trục WC 1')+riser(0.35,12.2,'#7a4b1e','Trục WC 2')}
+ s+=C(10.05,zb(13.75),5,'fill="#1f78d1"')+C(10.35,zb(13.75),5,'fill="#d1341f"')+C(10.2,zb(14.2),5,'fill="#6b7280"');
+ if(f<5){const y=13.55;s+=PL([[10.05,zb(13.75)],[10.05,zb(y)],[0.75,zb(y)],[0.75,zb(1.4)]],'stroke="#1f78d1" stroke-width="1.6" stroke-dasharray="5 3"');if(f!==2)s+=PL([[10.35,zb(13.75)],[10.35,zb(y-0.2)],[0.95,zb(y-0.2)],[0.95,zb(1.6)]],'stroke="#d1341f" stroke-width="1.3" stroke-dasharray="5 3"')}
+ rooms(f).forEach(x=>{if(x.k==='wet'){const kids=/lớp/i.test(x.n);const n=kids?3:1;for(let i=0;i<n;i++){const b=x.a+0.35+i*0.8;if(b+0.5>x.b)break;s+=R(x.x0+0.12,zb(b),x.x0+0.55,zb(b+0.55),'fill="#fff" stroke="#1f78d1" rx="3"')+C(x.x1-0.35,zb(b+0.27),4.5,'fill="#fff" stroke="#1f78d1"')}s+=R((x.x0+x.x1)/2-0.12,zb((x.a+x.b)/2)-0.12,(x.x0+x.x1)/2+0.12,zb((x.a+x.b)/2)+0.12,'fill="none" stroke="#1f78d1"')}
+  if(x.k==='out'||x.k==='terrace'||x.k==='garden')s+=R(x.x1-0.5,zb(x.a+0.2),x.x1-0.26,zb(x.a+0.44),'fill="none" stroke="#1f78d1"')});
+ if(f===0){s+=R(6.6,zb(12.8),7.6,zb(13.4),'fill="#d1d5db" stroke="#555"')+T(7.1,zb(13.1),'Tách mỡ','7.5');
+  s+=R(0.3,0.4,2.6,2.6,'fill="#f3e3d3" stroke="#7a4b1e" stroke-dasharray="4 3"')+T(1.45,1.5,'Bể phốt','9','fill="#7a4b1e" font-weight="700"');
+  s+=R(3.5,4,7.5,6,'fill="#dcebfa" fill-opacity=".7" stroke="#1f78d1" stroke-dasharray="4 3"')+T(5.5,4.4,'Bể nước mưa ~8 m³','9','fill="#1f5ea8" font-weight="700"');
+  s+=PL([[0.35,zb(12.2)],[0.35,zb(5.7)],[0.35,2.6],[1.0,2.4]],'stroke="#7a4b1e" stroke-width="2"')+PL([[9.2,zb(6.4)],[9.2,zb(0.3)],[2.6,2.4]],'stroke="#7a4b1e" stroke-width="1.6" stroke-dasharray="6 3"')+PL([[1.45,0.4],[1.45,-0.8]],'stroke="#7a4b1e" stroke-width="2"');
+  s+=PL([[7.6,zb(13.1)],[10.2,zb(13.1)],[10.2,-0.8]],'stroke="#6b7280" stroke-width="1.8" stroke-dasharray="7 3"')+T(10.15,-0.6,'','8');
+  s+=PL([[10.35,-0.8],[10.35,0.25],[9.95,0.25],[9.95,zb(13.75)]],'stroke="#1f78d1" stroke-width="1.6"')+R(10.15,0.05,10.55,0.35,'fill="#1f78d1"')+T(9.0,-0.55,'Đồng hồ nước','8.5','fill="#1f5ea8"');
+  s+=PL([[0.15,0.35],[0.15,3.4],[3.5,4.6]],'stroke="#38a3d1" stroke-width="1.3" stroke-dasharray="3 3"')+PL([[10.45,0.35],[10.45,0.6],[7.5,4.6]],'stroke="#38a3d1" stroke-width="1.3" stroke-dasharray="3 3"');}
+ return s}
+function eleL(f){let s='';const sk=['school','event','steam','office','home','play','svc','garden','terrace'];
+ rooms(f).forEach(x=>{if(['void','core','lift'].includes(x.k))return;const w=x.x1-x.x0,h=x.b-x.a,A=w*h;if(A<1.5)return;const n=Math.max(1,Math.round(A/8)),cols=Math.max(1,Math.round(Math.sqrt(n*w/h))),rows=Math.ceil(n/cols);
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){if(i+j*cols>=n)continue;const cx=x.x0+w*(i+0.5)/cols,cb=x.a+h*(j+0.5)/rows;s+=C(cx,zb(cb),4.5,'fill="#fff2b8" stroke="#b07d00" stroke-width="1"')+L(cx-0.1,zb(cb)-0.1,cx+0.1,zb(cb)+0.1,'stroke="#b07d00" stroke-width=".8"')}
+  if(sk.includes(x.k)&&A>=5){s+=R(x.x0+0.05,zb((x.a+x.b)/2)-0.1,x.x0+0.25,zb((x.a+x.b)/2)+0.1,'fill="#e85d04"')+R(x.x1-0.25,zb((x.a+x.b)/2)-0.1,x.x1-0.05,zb((x.a+x.b)/2)+0.1,'fill="#e85d04"')}
+  if(['school','event','steam','office','home','play'].includes(x.k)&&A>=12)s+=R((x.x0+x.x1)/2-0.5,zb(x.b-0.25),(x.x0+x.x1)/2+0.5,zb(x.b-0.08),'fill="#4aa3df"')});
+ if(f<5)s+=R(10.0,zb(13.4),10.5,zb(13.65),'fill="#f5b400" stroke="#333"')+`<text x="${f1(px(9.95))}" y="${f1(py(zb(13.52))+3)}" font-size="8" text-anchor="end" fill="#8a5a00" font-weight="700">TĐ-T${f+1}</text>`;
+ if(f===0){s+=R(6.7,zb(0.25),7.65,zb(0.55),'fill="#f5b400" stroke="#333"')+T(7.15,zb(0.95),'Tủ tổng','8.5','fill="#8a5a00" font-weight="700"')+R(0.3,zb(0.25),0.8,zb(0.5),'fill="#c0392b"')+T(1.25,zb(0.75),'Tủ báo cháy','8','fill="#c0392b"');
+  s+=R(0.0,-0.05,0.5,0.25,'fill="#f5b400" stroke="#333"')+T(0.9,-0.55,'Công tơ','8.5','fill="#8a5a00"');
+  s+=PL([[0.25,0.25],[0.25,2.9],[7.15,zb(0.25)]],'stroke="#e0a100" stroke-width="1.6" stroke-dasharray="6 3"');
+  [[0.4,0.4],[10.2,0.5],[0.5,zb(6.8)],[7.4,zb(6.8)]].forEach(([x,z])=>{s+=`<path d="M${f1(px(x))} ${f1(py(z))} l9 -5 l0 10z" fill="#333"/>`})}
+ if(f===1||f===3||f===4)s+=`<path d="M${f1(px(8.0))} ${f1(py(zb(6.6)))} l9 -5 l0 10z" fill="#333"/>`;
+ if(f===2)s+=T(9.2,zb(3.3),'▣ Tủ mạng + UPS','8.5','fill="#5a2d82" font-weight="700"');
+ if(f<5)s+=PL([[10.25,zb(13.65)],[10.25,zb(13.0)],[6.8,zb(13.0)]],'stroke="#e0a100" stroke-width="1.2"');
+ return s}
+function fireL(f){let s='';const ar=(pts)=>PL(pts,'stroke="#139a55" stroke-width="2.2" marker-end="url(#arG)"');
+ if(f===0){s+=ar([[4.5,zb(10.5)],[4.5,zb(5)],[4.5,zb(0.4)],[4.5,-0.4]])+ar([[3.5,zb(13.5)],[7.2,zb(13.5)],[7.2,zb(7.8)],[6,zb(3)],[6,-0.4]])+ar([[9.2,zb(7.4)],[7.4,zb(5)]]);
+  s+=T(4.5,-0.85,'','9')}
+ if(f===1){s+=ar([[3.5,zb(10)],[3.5,zb(6.6)],[7.6,zb(6.6)],[8.4,zb(7.3)]])+ar([[4,zb(3.5)],[4,zb(0.6)],[9.2,zb(0.6)],[9.6,zb(-0.2)]])+T(5,zb(-0.45),'Lối thoát 2 → thang xoắn','9','fill="#139a55" font-weight="700"')}
+ if(f>=2&&f<=4)s+=ar([[4,zb(10)],[4,zb(6.4)],[7.6,zb(6.4)],[8.4,zb(7.3)]]);
+ if(f<5){s+=L(7.8,zb(7.0),W,zb(7.0),'stroke="#e67e22" stroke-width="4"');[[8.1,7.6],[1,7.6],[6.9,13.8]].forEach(([x,b])=>{s+=C(x,zb(b),5,'fill="#e11d48" stroke="#fff" stroke-width="1"')});
+  rooms(f).forEach(x=>{const A=(x.x1-x.x0)*(x.b-x.a);if(A>=6&&!['void','out','terrace','garden','core'].includes(x.k))s+=C(x.x0+0.45,zb(x.b-0.45),3.5,'fill="#fff" stroke="#e11d48" stroke-width="1.2"')})}
+ return s}
+
+/* ---------- plan UI ---------- */
+let pf=0;const PLY={e:false,w:false,s:false,p:false};
+$("ptabs").innerHTML=FN.map((n,i)=>`<button data-f="${i}" aria-pressed="${i===0}">${n}</button>`).join("");
+const PINFO=["Trường: sảnh đa năng nối lớp nhà trẻ bằng vách kính xếp, bếp một chiều phía sau, khu vui chơi thông tầng góc trước phải. Nhà sát ranh sau, sân trước 6,25 m.","Trường: 2 lớp mẫu giáo, phòng STEAM phía sau, ban công chạy ngang mặt tiền nối thang thoát hiểm xoắn.","Sàn trống đa năng cao 3,6 m không cột giữa. Chọn công năng ở ô “Tầng 3 dùng làm” để xem cách chia.","Nhà ở: phòng vợ chồng phía trước có WC riêng; thang máy và thang bộ mở thẳng vào sinh hoạt chung ở giữa; WC chung và 2 phòng con phía sau.","Phòng thờ phía trước, phòng gia đình + bếp phụ ở giữa, sân thượng BBQ và góc suy nghĩ phía sau nhìn ra ruộng.","Mái: điện mặt trời, bồn nước, bơm nhiệt, đỉnh thang máy; lên bằng thang thép từ sân thượng."];
+function drawPlan(){ $("plan").innerHTML=plan(pf,PLY);$("t3wrap").hidden=pf!==2;
+ $("pinfo").innerHTML=`<h3>${FN[pf]}</h3><p>${esc(PINFO[pf])}</p>`;
+ const g=pf<5?groups(pf):[];let tot=0;$("ptable").querySelector("tbody").innerHTML=g.map(o=>{tot+=o.area;return `<tr><td>${esc(o.lab.n)}</td><td class="num">${fmtA(o.area)} m²</td></tr>`}).join("")+(g.length?`<tr><td><b>Tổng</b></td><td class="num"><b>${Math.round(tot)} m²</b></td></tr>`:'');
+ $("ptable").hidden=!g.length;
+ const kinds=[...new Set((pf<5?rooms(pf):[]).map(x=>x.k))].filter(k=>KN[k]);
+ let lg=kinds.map(k=>`<span><i style="background:${KC[k]}"></i>${KN[k]}</span>`).join('');
+ if(PLY.e)lg+=`<span><i style="background:#fff2b8;border-radius:50%"></i>Đèn</span><span><i style="background:#e85d04"></i>Ổ cắm (khu trẻ cao ≥1,5 m)</span><span><i style="background:#4aa3df"></i>Điều hòa</span><span><i style="background:#f5b400"></i>Tủ điện</span>`;
+ if(PLY.w)lg+=`<span><i style="background:#7a4b1e;border-radius:50%"></i>Trục thoát WC Φ110</span><span><i style="background:#1f78d1"></i>Nước lạnh</span><span><i style="background:#d1341f"></i>Nước nóng</span><span><i style="background:#6b7280"></i>Thoát bếp</span>`;
+ if(PLY.s)lg+=`<span><i style="background:#2b2f36"></i>Cột</span><span><i style="background:#fff;border-color:#c0392b"></i>Trục định vị</span>`;
+ if(PLY.p)lg+=`<span><i style="background:#139a55"></i>Đường thoát nạn</span><span><i style="background:#e11d48;border-radius:50%"></i>Bình chữa cháy</span><span><i style="background:#fff;border-color:#e11d48;border-radius:50%"></i>Đầu báo khói</span><span><i style="background:#e67e22"></i>Cửa chống cháy</span>`;
+ $("plegend").innerHTML=lg;}
+$("ptabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pf=+b.dataset.f;document.querySelectorAll("#ptabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawPlan()});
+$("layers").addEventListener("change",e=>{const l=e.target.dataset.l;if(l){PLY[l]=e.target.checked;drawPlan()}});
+$("t3sel").addEventListener("change",e=>{t3=e.target.value;drawPlan();if(window.__rebuildT3)window.__rebuildT3()});
+drawPlan();
+
+/* ---------- SITE (traffic) ---------- */
+(function(){let s=`<svg viewBox="0 0 ${f1(VW)} ${f1(py(-1.6)+20)}" role="img" aria-label="Mặt bằng sân trước và luồng xe" ${FONT}>`+DEFS+`<rect width="100%" height="100%" fill="#fff"/>`;
+ s=`<svg viewBox="0 ${f1(py(YD+5.1))} ${f1(VW)} ${f1(py(-1.9)-py(YD+5.1))}" role="img" aria-label="Mặt bằng sân trước và luồng xe" ${FONT}>`+DEFS+`<rect x="0" y="${f1(py(YD+5.1))}" width="100%" height="100%" fill="#fff"/>`;
+ s+=R(-0.6,-1.6,W+0.5,-0.9,'fill="#cfd3d8"')+T(W/2,-1.25,'ĐƯỜNG NHỰA 6–8 m','10','fill="#333" letter-spacing="1"');
+ s+=yardBase();
+ F1.filter(x=>x.a<4.2).forEach(x=>{s+=R(x.x0,zb(x.a),x.x1,zb(Math.min(x.b,4)),`fill="${KC[x.k]}" stroke="#4a5a6b"`)});
+ s+=L(0.1,zb(0),7.8,zb(0),'stroke="#2b8bd6" stroke-width="4"')+T(3.9,zb(2),'Sảnh đa năng','12','font-weight="700"')+T(9.2,zb(2),'Vui chơi','10','font-weight="700"');
+ s+=R(0,zb(0),W,zb(4),'fill="none" stroke="#17284A" stroke-width="3"');
+ s+=R(2.2,0.6,6.9,2.4,'fill="#e9edf2" stroke="#4b5563" stroke-width="1.5" rx="10"')+R(3.3,0.75,5.7,2.25,'fill="#9fb3c8" rx="6"')+T(4.55,1.5,'Ô tô','10','font-weight="700" fill="#17284A"');
+ s+=`<path d="M${f1(px(1.9))} ${f1(py(-0.9))} C ${f1(px(2.1))} ${f1(py(1.4))}, ${f1(px(2.4))} ${f1(py(1.5))}, ${f1(px(3))} ${f1(py(1.5))}" fill="none" stroke="#e85d04" stroke-width="3" stroke-dasharray="7 4"/>`;
+ s+=`<path d="M${f1(px(6.9))} ${f1(py(1.5))} C ${f1(px(7.6))} ${f1(py(1.5))}, ${f1(px(7.8))} ${f1(py(0.5))}, ${f1(px(7.8))} ${f1(py(-0.9))}" fill="none" stroke="#e85d04" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#ar)"/>`;
+ s+=T(1.2,-0.55,'VÀO','10','font-weight="800" fill="#e85d04"')+T(8.7,-0.55,'RA','10','font-weight="800" fill="#e85d04"');
+ [[3.2,2.45],[6.0,2.45]].forEach(([x,z])=>{s+=`<line x1="${f1(px(x))}" y1="${f1(py(z+2))}" x2="${f1(px(x))}" y2="${f1(py(z+0.1))}" stroke="#139a55" stroke-width="2.5" marker-end="url(#arG)"/>`});
+ s+=T(4.6,4.2,'← 2 khe lên xe →','9.5','fill="#139a55" font-weight="700" paint-order="stroke" stroke="#f6ecd9" stroke-width="3"');
+ s+=`<path d="M${f1(px(9.3))} ${f1(py(-0.9))} L${f1(px(9.3))} ${f1(py(0.4))}" stroke="#5b6b7c" stroke-width="2.5" marker-end="url(#ar)"/>`;
+ s+=T(1.45,3.4,'Bồn cây','8.5','fill="#2f5d1a" font-weight="700"');
+ s+=`<text x="${ML}" y="${f1(py(YD+5.1)+18)}" font-size="15" font-weight="700" fill="#17284A">Sân trước · luồng xe đón trả</text>`;
+ $("site").innerHTML=s+`</svg>`})();
+
+/* ---------- ELEVATION ---------- */
+(function(){const k=32,ml=40,mt=24,top=19.4,w=ml+W*k+86,h=mt+(top+1.2)*k;const X=x=>ml+x*k,Y=y=>mt+(top-y)*k;
+ const RE=(x0,y0,x1,y1,a)=>`<rect x="${f1(X(x0))}" y="${f1(Y(y1))}" width="${f1((x1-x0)*k)}" height="${f1((y1-y0)*k)}" ${a||''}/>`;
+ const LE=(x0,y0,x1,y1,a)=>`<line x1="${f1(X(x0))}" y1="${f1(Y(y0))}" x2="${f1(X(x1))}" y2="${f1(Y(y1))}" ${a||''}/>`;
+ let s=`<svg viewBox="0 0 ${f1(w)} ${f1(h)}" role="img" aria-label="Mặt đứng chính EVO Preschool nhìn từ đường" ${FONT}><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f6"/><stop offset="1" stop-color="#f1f7fb"/></linearGradient><linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ecfa"/><stop offset="1" stop-color="#fff0c7"/></linearGradient><pattern id="net" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#efe7fd"/><line x1="0" y1="0" x2="0" y2="10" stroke="#9b6cf0" stroke-width="1.3"/><line x1="0" y1="0" x2="10" y2="0" stroke="#f5b400" stroke-width="1"/></pattern></defs>`;
+ s+=`<rect width="100%" height="100%" fill="url(#sky)"/>`;
+ s+=RE(-1.5,-1.2,W+3,0,'fill="#9aa1a8"')+RE(-1.5,-0.08,W+3,0,'fill="#7c838a"');
+ s+=RE(-1.3,0,-0.05,8.5,'fill="#e3e6ea"')+RE(W+0.05,0,W+2.4,11.5,'fill="#e3e6ea"');
+ s+=RE(0,0,W,17.7,'fill="#f7f5f0"')+RE(0,17.7,W,18.6,'fill="#ece8e0"')+RE(0.4,18.6,7.4,18.85,'fill="#22406e"');
+ s+=RE(0,0,0.2,17.7,'fill="#e6e2d9"')+RE(W-0.2,0,W,17.7,'fill="#e6e2d9"')+RE(0,0,W,0.6,'fill="#9aa3ad"');
+ for(let i=2;i<=4;i++){const y0=H[i],y1=H[i+1];[[0.7,3.6],[4.3,7.2],[8.3,10.0]].forEach(([a,b])=>{s+=RE(a,y0+0.9,b,y1-0.45,'fill="#a9d3ee" stroke="#17284A" stroke-width="1.5"')+LE((a+b)/2,y0+0.9,(a+b)/2,y1-0.45,'stroke="#17284A" stroke-width="1"')});
+  s+=RE(0.2,y0,W-0.2,y0+0.5,'fill="#ffffff" stroke="#d8d3c9"')+RE(0.2,y0+0.5,W-0.2,y0+1.1,'fill="#d9eefa" fill-opacity=".75"')+LE(0.2,y0+1.1,W-0.2,y0+1.1,'stroke="#17284A" stroke-width="2"');
+  [0.9,1.7,2.5,4.9,5.7,6.5,8.6,9.4].forEach((x,j)=>{s+=`<ellipse cx="${f1(X(x))}" cy="${f1(Y(y0+1.2))}" rx="${f1(0.42*k)}" ry="${f1(0.28*k)}" fill="${j%2?'#4f9e33':'#6dbe45'}"/>`})}
+ const FC=['#17284A','#17284A','#12A39A','#17284A','#FFC531','#17284A','#6DBE45'];
+ for(let i=0;i<21;i++){const x=0.35+i*0.5,yb=7.7+1.3*(1+Math.sin(i*0.55))/2,yt=17.9+0.9*(1+Math.cos(i*0.42))/2;s+=RE(x-0.06,yb,x+0.06,yt,`fill="${FC[i%7]}"`)}
+ s+=`<g transform="translate(${f1(X(9.1))},${f1(Y(16.2))})"><circle r="${f1(1.1*k)}" fill="#17284A" stroke="#FFC531" stroke-width="3"/><ellipse rx="${f1(1.02*k)}" ry="${f1(0.38*k)}" fill="none" stroke="#FFC531" stroke-width="2.5" transform="rotate(-28)"/><text y="4" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2, sans-serif">EVO</text><text y="18" font-size="6.2" font-weight="700" fill="#FFC531" text-anchor="middle" letter-spacing=".4">PRESCHOOL</text></g>`;
+ s+=RE(0.2,3.9,7.8,7.4,'fill="#bfe0f5"');for(let x=0.2;x<=7.81;x+=1.3)s+=LE(x,3.9,x,7.4,'stroke="#17284A" stroke-width="1.5"');
+ [1.2,3.0,5.2,6.6].forEach((x,i)=>{s+=`<circle cx="${f1(X(x))}" cy="${f1(Y(6.1))}" r="${f1(0.38*k)}" fill="${['#FFC531','#12A39A','#e85d04','#6DBE45'][i]}" opacity=".85"/>`});
+ s+=RE(0.2,3.9,W-0.2,5.0,'fill="#d9eefa" fill-opacity=".8"')+LE(0.2,5.0,W-0.2,5.0,'stroke="#17284A" stroke-width="2.2"');
+ s+=RE(7.8,0.6,W-0.2,7.4,'fill="url(#net)" stroke="#8b5cf6" stroke-width="2"');
+ s+=`<path d="M${f1(X(8.2))} ${f1(Y(4.1))} C ${f1(X(10.4))} ${f1(Y(3.6))}, ${f1(X(8.0))} ${f1(Y(1.6))}, ${f1(X(10.0))} ${f1(Y(0.8))}" fill="none" stroke="#FFC531" stroke-width="9" stroke-linecap="round"/>`;
+ s+=RE(0.2,0.6,7.8,3.65,'fill="url(#warm)"');for(let x=0.2;x<=7.81;x+=0.95)s+=LE(x,0.6,x,3.65,'stroke="#17284A" stroke-width="1.6"');
+ s+=RE(0,3.65,W,3.9,'fill="#17284A"')+`<text x="${f1(X(3.9))}" y="${f1(Y(3.77)+3)}" font-size="7.5" fill="#FFC531" text-anchor="middle" font-weight="700" letter-spacing="1.2">SCIENCE · TECHNOLOGY · ENGLISH</text>`;
+ s+=RE(0,6.4,W,7.5,'fill="#ffffff" fill-opacity=".38" stroke="#9fb7c9"')+`<path d="M${f1(X(0))} ${f1(Y(6.4))} Q ${f1(X(W/2))} ${f1(Y(7.9))} ${f1(X(W))} ${f1(Y(6.4))}" fill="none" stroke="#9fb7c9" stroke-width="1.5"/>`;
+ s+=RE(0.05,0,0.27,6.5,'fill="#56606c"')+RE(W-0.27,0,W-0.05,6.5,'fill="#56606c"');
+ s+=RE(0,5.75,W,5.9,'fill="#3b4652"')+RE(0,6.35,W,6.5,'fill="#3b4652"');for(let x=0.25;x<W;x+=0.53)s+=LE(x,5.9,x+0.26,6.35,'stroke="#3b4652" stroke-width="1.5"');
+ s+=RE(2.2,5.8,8.4,6.45,'fill="#17284A" stroke="#FFC531" stroke-width="1.5" rx="4"')+`<text x="${f1(X(5.3))}" y="${f1(Y(6.12)+5)}" font-size="15" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="2" font-family="Baloo 2, sans-serif">EVO PRESCHOOL</text>`;
+ [0.16,W-0.16].forEach(x=>{let p=`M${f1(X(x))} ${f1(Y(0.3))}`;for(let y=0.3;y<5.2;y+=0.35)p+=` L${f1(X(x+(Math.round(y/0.35)%2?0.22:-0.22)))} ${f1(Y(y))}`;s+=`<path d="${p}" fill="none" stroke="#4f9e33" stroke-width="2"/>`;for(let y=0.6;y<5;y+=0.7)s+=`<circle cx="${f1(X(x+(y%1.4<0.7?0.25:-0.25)))}" cy="${f1(Y(y))}" r="4" fill="#6dbe45"/>`});
+ s+=RE(0.3,0,8,0.6,'fill="#b6bcc2"');for(let x=0.6;x<7.9;x+=0.5)s+=`<circle cx="${f1(X(x))}" cy="${f1(Y(0.72))}" r="${f1(0.28*k)}" fill="${x%1<0.5?'#5DAE3B':'#78c455'}"/>`;
+ [[2.95,'#6dbe45'],[7.6,'#5DAE3B']].forEach(([x,c])=>{s+=RE(x-0.35,0,x+0.35,0.55,'fill="#c96f3b"')+LE(x,0.55,x,1.7,'stroke="#7a4b1e" stroke-width="3"')+`<circle cx="${f1(X(x))}" cy="${f1(Y(2.1))}" r="${f1(0.75*k)}" fill="${c}"/><circle cx="${f1(X(x-0.3))}" cy="${f1(Y(2.25))}" r="3" fill="#FFC531"/><circle cx="${f1(X(x+0.25))}" cy="${f1(Y(1.9))}" r="3" fill="#FFC531"/>`});
+ s+=`<path d="M${f1(X(2.3))} ${f1(Y(0.25))} L${f1(X(2.4))} ${f1(Y(0.85))} L${f1(X(3.3))} ${f1(Y(1.0))} L${f1(X(3.8))} ${f1(Y(1.5))} L${f1(X(5.6))} ${f1(Y(1.5))} L${f1(X(6.3))} ${f1(Y(1.0))} L${f1(X(6.85))} ${f1(Y(0.9))} L${f1(X(6.9))} ${f1(Y(0.25))}Z" fill="#e4e8ec" stroke="#4b5563" stroke-width="1.5"/>`+RE(3.9,1.02,4.7,1.42,'fill="#8fa7bf"')+RE(4.8,1.02,5.5,1.42,'fill="#8fa7bf"')+[2.95,6.15].map(x=>`<circle cx="${f1(X(x))}" cy="${f1(Y(0.28))}" r="${f1(0.3*k)}" fill="#1f2937"/>`).join('');
+ s+=`<g stroke="#17284A" stroke-width="1.6" fill="none">`;s+=LE(9.8,0,9.8,4.6);for(let i=0;i<14;i++){const y=0.2+i*0.28,dx=0.72*Math.cos(i*0.42);s+=LE(9.8,y,9.8+dx,y)}let hp=`M${f1(X(9.8+0.75))} ${f1(Y(1.0))}`;for(let i=0;i<=40;i++){const a=i*0.42*14/40,y=1.0+i*0.28*14/40;hp+=` L${f1(X(9.8+0.75*Math.cos(a)))} ${f1(Y(y))}`}s+=`<path d="${hp}" stroke="#FFC531" stroke-width="1.8"/></g>`;
+ [[0.2,1.75],[8.05,9.6]].forEach(([a,b])=>{s+=RE(a,0,b,1.9,'fill="#17284A" fill-opacity=".14"');for(let x=a+0.05;x<b;x+=0.1)s+=LE(x,0,x,1.9,'stroke="#17284A" stroke-width="1.2"');s+=LE(a,1.9,b,1.9,'stroke="#17284A" stroke-width="2.5"')});
+ [0,1.8,8,W].forEach(x=>{s+=RE(x-0.12,0,x+0.12,2.25,'fill="#17284A"')+RE(x-0.15,2.25,x+0.15,2.4,'fill="#FFC531"')});
+ s+=LE(1.85,-0.35,7.95,-0.35,'stroke="#fff" stroke-width="1.5"')+LE(1.85,-0.15,1.85,-0.55,'stroke="#fff" stroke-width="1.5"')+LE(7.95,-0.15,7.95,-0.55,'stroke="#fff" stroke-width="1.5"')+`<text x="${f1(X(4.9))}" y="${f1(Y(-0.75))}" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">Cổng mở 6,2 m – không cột giữa</text>`;
+ const lv=[[0,'±0,00'],[3.9,'+3,90'],[7.5,'+7,50'],[11.1,'+11,10'],[14.4,'+14,40'],[17.7,'+17,70'],[18.6,'+18,60']];
+ s+=`<g font-size="9.5" fill="#333">`+lv.map(([y,t])=>`<line x1="${f1(X(W+0.15))}" y1="${f1(Y(y))}" x2="${f1(X(W+0.55))}" y2="${f1(Y(y))}" stroke="#333"/><path d="M${f1(X(W+0.55))} ${f1(Y(y))} l5 -5 l-10 0z" fill="#333"/><text x="${f1(X(W+0.75))}" y="${f1(Y(y)+3)}">${t}</text>`).join('')+`</g>`;
+ s+=`<text x="${f1(X(0))}" y="${f1(Y(-0.75))}" font-size="10" fill="#fff" font-weight="700">ĐƯỜNG NHỰA</text><text x="${ml}" y="16" font-size="13" font-weight="700" fill="#17284A">Mặt đứng chính · nhìn từ đường làng</text>`;
+ $("elev").innerHTML=s+`</svg>`})();
+
+/* ---------- SECTION ---------- */
+(function(){const k=21,ml=46,mt=26,zmin=-2.5,zmax=LD+2.5,ymin=-3.2,ymax=19.6;const w=ml+(zmax-zmin)*k+56,h=mt+(ymax-ymin)*k+10;const X=z=>ml+(z-zmin)*k,Y=y=>mt+(ymax-y)*k;
+ const RS=(z0,y0,z1,y1,a)=>`<rect x="${f1(X(z0))}" y="${f1(Y(y1))}" width="${f1((z1-z0)*k)}" height="${f1((y1-y0)*k)}" ${a||''}/>`;
+ const TS=(z,y,t,sz,a)=>`<text x="${f1(X(z))}" y="${f1(Y(y))}" font-size="${sz||10}" text-anchor="middle" ${a||''}>${t}</text>`;
+ let s=`<svg viewBox="0 0 ${f1(w)} ${f1(h)}" role="img" aria-label="Mặt cắt dọc A-A" ${FONT}><rect width="100%" height="100%" fill="#fff"/>`;
+ s+=RS(zmin,ymin,zmax,-0.45,'fill="#efe6d6"')+RS(zmin,-0.6,0,-0.45,'fill="#8e959c"')+RS(LD,-0.7,zmax,-0.45,'fill="#cfe3b6"');
+ s+=RS(0,-0.45,YD,-0.15,'fill="#bfbab0"')+TS(-1.2,0.0,'Đường','9','fill="#555"')+TS(LD+1.25,-1.3,'Ruộng','9','fill="#55753a"');
+ [0.2,3.6,7.2,10.8,14.3].forEach(b=>{const z=zb(b);s+=RS(z-0.5,-1.4,z+0.5,-0.7,'fill="#9aa3ad"')+RS(z-0.1,ymin,z+0.1,-1.4,'fill="#b8bfc6"')});
+ s+=TS(zb(7.2),-2.4,'Móng cọc theo khảo sát địa chất','9','fill="#555"');
+ s+=RS(zb(0),-0.15,LD,0,'fill="#5a6470"');
+ for(let i=1;i<=4;i++)s+=RS(zb(0),H[i]-0.22,LD,H[i],'fill="#5a6470"');
+ s+=RS(zb(0),H[5]-0.22,zb(9.5),H[5],'fill="#5a6470"')+RS(zb(0),H[5],zb(0)+0.15,H[5]+0.9,'fill="#5a6470"')+RS(zb(9.5)-0.15,H[5],zb(9.5),H[5]+0.9,'fill="#5a6470"');
+ s+=RS(LD-0.2,0,LD,H[4]+1.4,'fill="#8a939d"');
+ s+=RS(zb(1.2)-0.06,H[1],zb(1.2)+0.06,H[5]-0.22,'fill="#7fb8e0"')+RS(zb(0)-0.04,0,zb(0)+0.04,H[1]-0.22,'fill="#7fb8e0"');
+ [1,2,3,4].forEach(i=>{s+=RS(zb(0),H[i],zb(0)+0.06,H[i]+1.1,'fill="#17284A"')});
+ s+=RS(zb(7.2)-0.03,0,zb(7.2)+0.03,H[1]-0.22,'fill="#2b8bd6"');
+ for(let z=zb(9.6);z<LD-0.2;z+=0.4)s+=RS(z,H[4]+2.75,z+0.12,H[4]+2.9,'fill="#a7743a"');
+ s+=RS(zb(9.6),H[4],zb(9.6)+0.08,H[4]+2.9,'fill="#a7743a"')+RS(LD-0.35,H[4],LD-0.27,H[4]+2.9,'fill="#a7743a"');
+ for(let z=zb(0.5);z<zb(9.2);z+=1.6)s+=`<line x1="${f1(X(z))}" y1="${f1(Y(H[5]+0.55))}" x2="${f1(X(z+1.4))}" y2="${f1(Y(H[5]+0.8))}" stroke="#22406e" stroke-width="3"/>`;
+ s+=`<path d="M${f1(X(0.2))} ${f1(Y(6.5))} Q ${f1(X(3.2))} ${f1(Y(8.5))} ${f1(X(YD))} ${f1(Y(6.6))}" fill="none" stroke="#7a9bb6" stroke-width="2.5"/>`+RS(0.2,0,0.4,6.5,'fill="#56606c"');
+ s+=TS(3.2,7.95,'Mái vòm ~7,5 m','9','fill="#4b6b86"');
+ const lab=[[0,[[0,7.2,'Sảnh'],[7.2,12.5,'Lớp A'],[12.5,14.5,'Bếp']]],[1,[[1.2,6,'Lớp B'],[6,7.2,'HL'],[7.2,12.5,'Lớp C'],[12.5,14.5,'STEAM']]],[2,[[1.2,14.5,'Sàn đa năng – gym kids / văn phòng / hội thảo']]],[3,[[1.2,7,'Ngủ'],[7,9.5,'SH'],[9.5,14.5,'Phòng con']]],[4,[[1.2,5,'Thờ'],[5,9.5,'Gia đình'],[9.5,14.5,'Sân thượng BBQ']]]];
+ lab.forEach(([i,arr])=>arr.forEach(([a,b,t])=>{s+=TS(zb((a+b)/2),(H[i]+H[i+1])/2,esc(t),'10','fill="#1b2430" font-weight="600"')}));
+ s+=TS(3.1,1.3,'Làn xe · bồn cây · sân chờ','9','fill="#555"');
+ const lv=[0,3.9,7.5,11.1,14.4,17.7,18.6];s+=`<g font-size="9" fill="#333">`+lv.map(y=>`<line x1="${f1(X(LD+0.2))}" y1="${f1(Y(y))}" x2="${f1(X(LD+0.6))}" y2="${f1(Y(y))}" stroke="#333"/><text x="${f1(X(LD+0.7))}" y="${f1(Y(y)+3)}">${y===0?'±0,00':'+'+y.toFixed(2).replace('.',',')}</text>`).join('')+`</g>`;
+ s+=`<text x="${ml}" y="16" font-size="13" font-weight="700" fill="#17284A">Mặt cắt A–A · đường ← → ruộng</text>`;
+ $("sect").innerHTML=s+`</svg>`})();
+
+/* ---------- SCHEMATICS ---------- */
+function nodeBox(x,y,w,h,t,c,sub){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${c}" stroke="#17284A" stroke-width="1.2"/><text x="${x+w/2}" y="${y+(sub?h/2-6:h/2+4)}" font-size="12" font-weight="700" text-anchor="middle" fill="#17202b">${t}</text>${sub?`<text x="${x+w/2}" y="${y+h/2+10}" font-size="10" text-anchor="middle" fill="#4a5568">${sub}</text>`:''}`}
+const ARL=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c||'#17284A'}" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>`;
+(function(){let s=`<svg viewBox="0 0 900 410" role="img" aria-label="Sơ đồ nguyên lý điện" ${FONT}>${DEFS}<rect width="100%" height="100%" fill="#fff"/>`;
+ s+=nodeBox(20,40,150,48,'Lưới điện','#e9eef4','3 pha')+nodeBox(20,130,150,48,'Công tơ','#fff2b8','trụ cổng trái')+nodeBox(20,220,150,60,'Tủ tổng MSB','#f5b400','sảnh tầng 1, khóa')+nodeBox(20,320,150,48,'Inverter + pin mặt trời','#dce7f7','mái, ~8–10 kWp');
+ s+=ARL(95,88,95,128)+ARL(95,178,95,218)+ARL(95,318,95,282,'#1f5ea8');
+ const F=[['TĐ-T1','sảnh, lớp A, bếp từ, cổng, sân'],['TĐ-T2','lớp B, C, STEAM'],['TĐ-T3','sàn đa năng, tủ mạng + UPS'],['TĐ-T4','nhà ở'],['TĐ-T5','thờ, gia đình, BBQ ngoài trời']];
+ F.forEach(([t,sub],i)=>{const y=22+i*58;s+=nodeBox(300,y,300,48,t,'#fff6d6',sub)+`<path d="M170 250 C 230 250, 240 ${y+24}, 298 ${y+24}" stroke="#e0a100" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>`});
+ const S=[['Thang máy','3 pha, cứu hộ mất điện'],['Bơm nước + bơm nhiệt','mái'],['Tủ báo cháy','nguồn ưu tiên + ắc quy'],['Camera, cổng, mạng','qua UPS']];
+ s+=`<path d="M170 266 H 240 V 392 H 636 V 66" stroke="#64748b" stroke-width="1.6" fill="none"/>`;S.forEach(([t,sub],i)=>{const y=40+i*80;s+=nodeBox(660,y,220,52,t,i===2?'#fde2dc':'#eef2f6',sub)+`<path d="M636 ${y+26} H 658" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>`});
+ s+=`<text x="300" y="330" font-size="11" fill="#4a5568">Mỗi tủ tầng: MCB tổng + RCBO 30 mA cho từng mạch khu trẻ;</text><text x="300" y="346" font-size="11" fill="#4a5568">mạch đèn, ổ cắm, điều hòa tách riêng. Tủ tầng đặt trong hộp kỹ thuật.</text>`;
+ $("edia").innerHTML=s+`</svg>`})();
+(function(){let s=`<svg viewBox="0 0 900 380" role="img" aria-label="Sơ đồ nguyên lý cấp thoát nước" ${FONT}>${DEFS}<rect width="100%" height="100%" fill="#fff"/>`;
+ s+=`<text x="20" y="24" font-size="13" font-weight="700" fill="#1f5ea8">Cấp nước</text>`;
+ const a=[['Nước máy','đường làng'],['Đồng hồ','trụ cổng phải'],['Bơm + lọc tổng','tầng 1'],['Bồn mái','2 × 1,5 m³'],['Các tầng','qua hộp kỹ thuật']];
+ a.forEach(([t,sub],i)=>{const x=20+i*176;s+=nodeBox(x,36,150,50,t,'#dcebfa',sub);if(i)s+=ARL(x-26,61,x-2,61,'#1f78d1')});
+ s+=nodeBox(548,104,150,50,'Bơm nhiệt','#fde4df','nước nóng, mái')+nodeBox(724,104,150,50,'Van trộn ≤ 40°C','#fde4df','tới WC trẻ')+ARL(698,129,722,129,'#d1341f');
+ s+=`<text x="20" y="196" font-size="13" font-weight="700" fill="#7a4b1e">Thoát nước</text>`;
+ s+=nodeBox(20,208,190,50,'WC – 2 trục tường trái','#f3e3d3','Φ110 + thông hơi Φ60')+nodeBox(250,208,180,50,'Bể phốt 3 ngăn','#f3e3d3','dưới làn xe, nắp chịu tải')+nodeBox(470,208,150,50,'Cống chung','#e5e7eb','đường làng')+ARL(210,233,248,233,'#7a4b1e')+ARL(430,233,468,233,'#7a4b1e');
+ s+=nodeBox(20,272,190,46,'Bếp','#e5e7eb','chậu rửa')+nodeBox(250,272,180,46,'Bể tách mỡ','#e5e7eb','inox, dưới chậu')+ARL(210,295,248,295,'#6b7280')+`<path d="M430 295 C 450 295, 470 270, 540 260" stroke="#6b7280" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>`;
+ s+=nodeBox(660,208,220,50,'Nước mưa: mái + mái vòm','#dcebfa','máng → ống Φ90–110')+nodeBox(660,300,220,50,'Bể nước mưa ~8 m³','#dcebfa','tưới vườn, tràn ra cống')+ARL(770,258,770,298,'#1f78d1')+`<path d="M660 325 C 600 325, 600 258, 620 252" stroke="#1f78d1" stroke-width="1.4" stroke-dasharray="5 3" fill="none" marker-end="url(#ar)"/>`;
+ $("wdia").innerHTML=s+`</svg>`})();
+
+/* ================= 3D ================= */
+const host=$("c3d");
+if(!window.THREE||!THREE.OrbitControls||!THREE.CSS2DRenderer){host.innerHTML='<p style="padding:110px 20px;color:#17202b">Không tải được thư viện 3D. Bảng chỉ số, danh sách phòng và các bản vẽ bên dưới vẫn xem được đầy đủ.</p>'}
+else{(function(){
+const B=THREE,scene=new B.Scene();scene.background=new B.Color(0xdfeaf2);
+const cam=new B.PerspectiveCamera(42,1,0.05,800);
+const ren=new B.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.localClippingEnabled=true;host.appendChild(ren.domElement);
+const lr=new B.CSS2DRenderer();Object.assign(lr.domElement.style,{position:'absolute',top:'0',left:'0',pointerEvents:'none'});host.appendChild(lr.domElement);
+const ctl=new B.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.495;ctl.screenSpacePanning=true;ctl.minDistance=1.5;ctl.maxDistance=170;
+scene.add(new B.HemisphereLight(0xffffff,0x8a9aa8,0.8));const sun=new B.DirectionalLight(0xffffff,0.6);sun.position.set(-14,30,-20);scene.add(sun);
+/* clipping planes: PS = mặt ngoài, PF[i] = từng tầng, PV = cắt dọc */
+const BIG=1e4,PS=new B.Plane(new B.Vector3(0,-1,0),BIG),PV=new B.Plane(new B.Vector3(1,0,0),BIG),PF=[0,1,2,3,4].map(()=>new B.Plane(new B.Vector3(0,-1,0),BIG));
+const CL={ground:null,yard:[PV],shell:[PS,PV]};PF.forEach((p,i)=>CL['f'+i]=[p,PV]);
+const MC={};let DOM='ground';
+function M(d,c,o){const k=d+'|'+c+'|'+JSON.stringify(o||{});let m=MC[k];if(!m){m=new B.MeshLambertMaterial(Object.assign({color:c},o||{}));if(CL[d])m.clippingPlanes=CL[d];MC[k]=m}return m}
+const mat=(c,o)=>M(DOM,c,o);
+const glassO={transparent:true,opacity:.36,depthWrite:false,side:B.DoubleSide};
+const FX=x=>W-x,labels=[];let OID=0;
+const nfo=o=>Object.assign({id:'o'+(++OID)},o);
+const UB=new B.BoxGeometry(1,1,1),GC={},cg=(k,f)=>GC[k]||(GC[k]=f());
+function tagI(me,z){if(!z)return;if(typeof z==='string')me.userData.zone=z;else me.userData.info=z}
+function grpI(p,inf,name){const q=new B.Group();q.userData.info=inf;q.name=name||inf.t||'';p.add(q);return q}
+function box(g,x0,x1,y0,y1,z0,z1,m,z){const a=FX(x1),b=FX(x0);const me=new B.Mesh(UB,m);me.scale.set(Math.max(b-a,.005),Math.max(y1-y0,.005),Math.max(z1-z0,.005));me.position.set((a+b)/2,(y0+y1)/2,(z0+z1)/2);tagI(me,z);g.add(me);return me}
+function cyl(g,x,z,y0,y1,rad,m,zz,seg){const me=new B.Mesh(cg('c'+rad+'|'+(seg||16),()=>new B.CylinderGeometry(rad,rad,1,seg||16)),m);me.scale.y=Math.max(y1-y0,.005);me.position.set(FX(x),(y0+y1)/2,z);tagI(me,zz);g.add(me);return me}
+function sph(g,x,y,z,rad,m,zz){const me=new B.Mesh(cg('s'+rad,()=>new B.SphereGeometry(rad,12,9)),m);me.position.set(FX(x),y,z);tagI(me,zz);g.add(me);return me}
+function seg3(g,a,b,rad,m){const A=new B.Vector3(...a),E=new B.Vector3(...b),d=E.clone().sub(A),len=d.length();if(len<1e-3)return null;const me=new B.Mesh(cg('c'+rad+'|8',()=>new B.CylinderGeometry(rad,rad,1,8)),m);me.scale.y=len;me.position.copy(A).add(E).multiplyScalar(.5);me.quaternion.setFromUnitVectors(new B.Vector3(0,1,0),d.normalize());g.add(me);return me}
+function pipe(g,pts,c,rad,z){const q=new B.Group();tagI(q,z);if(z&&z.t)q.name=z.t;g.add(q);const m=mat(c);for(let i=1;i<pts.length;i++)seg3(q,[FX(pts[i-1][0]),pts[i-1][1],pts[i-1][2]],[FX(pts[i][0]),pts[i][1],pts[i][2]],rad,m);return q}
+function label(g,t,x,y,z,on,cls,cat){const d=document.createElement('div');d.className='lbl'+(cls?' '+cls:'');if(t.charAt(0)==='<')d.innerHTML=t;else d.textContent=t;const o=new B.CSS2DObject(d);o.position.set(FX(x),y,z);o.userData.cat=cat||'ext';o.userData.planes=CL[DOM]||null;if(DOM.charAt(0)==='f')o.userData.f=+DOM.slice(1);
+ if(on){d.addEventListener('pointerdown',e=>e.stopPropagation());d.addEventListener('click',e=>{e.stopPropagation();if(typeof on==='function')on();else if(typeof on==='string')selZone(on);else if(on.isObject3D)selObj(on);else{const t=findId(on.id);if(t)selObj(t)}})}else d.style.cursor='default';g.add(o);labels.push(o);return o}
+function sign(lines,w,h,bg){const c=document.createElement('canvas');c.width=w;c.height=h;const draw=()=>{const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.textAlign='center';x.textBaseline='middle';lines.forEach(([t,font,col,y])=>{x.font=font;x.fillStyle=col;x.fillText(t,w/2,y)})};draw();const tx=new B.CanvasTexture(c);if(document.fonts)document.fonts.ready.then(()=>{draw();tx.needsUpdate=true});return tx}
+function plane(g,x0,x1,y0,y1,z,tex,zz){const a=FX(x1),b=FX(x0);const mm=new B.MeshBasicMaterial({map:tex,transparent:true});if(CL[DOM])mm.clippingPlanes=CL[DOM];const me=new B.Mesh(new B.PlaneGeometry(b-a,y1-y0),mm);me.position.set((a+b)/2,(y0+y1)/2,z);me.rotation.y=Math.PI;tagI(me,zz);g.add(me);return me}
+const zf=YD,zr=YD+BD;
+const site=new B.Group(),ground=new B.Group(),yard=new B.Group(),shell=new B.Group(),vom=new B.Group(),mep=new B.Group(),str=new B.Group(),dims=new B.Group(),meas=new B.Group();
+site.name='Khu đất';ground.name='Đường, ruộng, nền sân';yard.name='Sân trước';shell.name='Mặt ngoài và mái';vom.name='Mái vòm sân trước';mep.name='Điện nước';str.name='Kết cấu';
+scene.add(site,yard,shell,vom,mep,str,dims,meas);site.add(ground);
+const PAL=[0xffc531,0x12a39a,0xe85d04,0x6dbe45,0x4f8fd6];
+/* ---------- site ---------- */
+DOM='ground';
+box(ground,-30,40,-0.5,-0.45,-14,0,mat(0x5b6066),nfo({t:'Đường làng (nhựa 6–8 m)',c:'Khu đất',n:'Cống cũ phía trước đã lấp. Cổng, mái vòm, tường rào phải nằm trong ranh đất – hỏi xã về chỉ giới xây dựng.'}));
+box(ground,-30,40,-0.55,-0.5,20.8,70,mat(0x9cc46b),nfo({t:'Ruộng phía sau',c:'Khu đất',n:'Đất trũng: cốt nền tầng 1 nên cao hơn mặt đường ~0,45 m; móng cọc theo khoan địa chất.'}));
+label(ground,'Đường nhựa 6–8 m',5.3,0.2,-5,null,'','yard');label(ground,'Ruộng',5.3,0.3,30,null,'','yard');
+const nb=[box(site,-12,-0.1,-0.45,8,0,21,mat(0xc3c9cf,{transparent:true,opacity:.4,depthWrite:false})),box(site,10.7,22,-0.45,11,0,21,mat(0xc3c9cf,{transparent:true,opacity:.4,depthWrite:false}))];
+box(ground,0,8,-0.45,-0.12,0,3,mat(0x8f939a),nfo({t:'Làn xe đón trả',c:'Sân trước',z:'san',n:'Bê tông chịu tải dày 180 mm, thép Φ10 a200 hai lớp; nắp bể phốt, bể nước mưa loại chịu tải; sơn vạch dừng xe',rows:[['Kích thước','8,0 × 3,0 m']]}));
+box(ground,8,10.6,-0.45,-0.12,0,4.4,mat(0xa2a6ad),nfo({t:'Bãi xe máy giáo viên',c:'Sân trước',z:'san',n:'5 chỗ, vạch sơn; giáo viên vào trước 6:50',rows:[['Kích thước','2,6 × 4,4 m']]}));
+box(ground,0,10.6,-0.45,-0.1,3,YD,mat(0xe9dfc8),nfo({t:'Sân chờ · vườn STEAM',c:'Sân trước',z:'san',n:'Lát gạch chống trơn/cỏ nhân tạo; bồn cát, bàn chơi nước, cây ăn quả trong chậu, ghế chờ',rows:[['Kích thước','10,6 × 3,25 m']]}));
+for(let x=1.2;x<7.5;x+=1.1)box(ground,x,x+0.6,-0.12,-0.1,1.45,1.55,mat(0xffffff));
+/* ---------- yard ---------- */
+DOM='yard';
+const planter=mat(0xb7bdc4),leaf=mat(0x5dae3b),leaf2=mat(0x78c455),wood=mat(0xb98b56),steel=mat(0x3b4652),navyM=mat(0x17284a),sunM=mat(0xffc531);
+{const q=grpI(yard,nfo({t:'Bồn cây – rào mềm',c:'Sân trước',z:'san',n:'Bê tông cao 0,6 m, rộng 0,8 m, mép bo tròn – đủ chắc chặn bánh xe. 2 khe 1,2 m là điểm cô dắt trẻ lên xe.',rows:[['Tổng dài','~5,1 m (3 đoạn)'],['Đất trồng','~2,4 m³'],['Tưới','Nhỏ giọt hẹn giờ từ bể nước mưa']]}));
+ [[0.3,2.6],[3.8,5.4],[6.6,8]].forEach(([a,b])=>{box(q,a,b,-0.1,0.6,3,3.8,planter);box(q,a+0.05,b-0.05,0.6,0.7,3.05,3.75,leaf);for(let x=a+0.3;x<b-0.1;x+=0.45)sph(q,x,0.85,3.4,0.24,(Math.round(x*10)%2?leaf:leaf2))})}
+box(yard,0.3,2.2,-0.1,0.25,4.1,6,mat(0xe9d29a),nfo({t:'Bồn cát',c:'Sân trước',z:'san',n:'Cát sạch hạt tròn, nắp đậy chống mèo, thoát nước đáy',rows:[['Kích thước','1,9 × 1,9 m']]}));
+box(yard,2.4,3.0,-0.1,0.7,5.4,6,mat(0x6fb6dc),nfo({t:'Bàn chơi nước',c:'Sân trước',z:'san',n:'Nước sâu ≤ 0,3 m, lấy từ bể nước mưa, lọc tuần hoàn'}));
+box(yard,3.4,6,-0.1,0.45,5.65,6.05,wood,nfo({t:'Ghế băng chờ đón',c:'Sân trước',z:'san',n:'Gỗ nhựa ngoài trời, dài 2,6 m'}));
+[[2.95,4.45],[7.6,4.5]].forEach(([x,z])=>{const q=grpI(yard,nfo({t:'Cây ăn quả trong chậu lớn',c:'Sân trước',z:'san',n:'Chậu Ø0,8 m; cây không gai, không độc (ổi, bưởi, chanh) – trẻ quan sát ra hoa, kết quả'}));cyl(q,x,z,-0.1,0.55,0.38,mat(0xc96f3b));cyl(q,x,z,0.55,1.6,0.07,mat(0x7a4b1e));sph(q,x,2.05,z,0.75,leaf);sph(q,x+0.3,2.2,z-0.3,0.09,sunM);sph(q,x-0.25,1.9,z-0.4,0.09,sunM)});
+{const q=grpI(yard,nfo({t:'Xe máy giáo viên (5 chỗ)',c:'Sân trước',z:'san',n:'Ô đỗ 0,75 × 1,9 m mỗi xe'}));for(let i=0;i<5;i++){const z=0.75+i*0.75;box(q,8.35,10.2,0.25,0.75,z-0.13,z+0.13,mat([0x334155,0xb91c1c,0x1d4ed8,0x0f766e,0x6b7280][i]));[8.6,9.95].forEach(x=>{const w=new B.Mesh(cg('wh',()=>new B.CylinderGeometry(0.27,0.27,0.1,14)),mat(0x111827));w.rotation.x=Math.PI/2;w.position.set(FX(x),0.27,z);q.add(w)})}}
+label(yard,'Xe máy giáo viên',9.3,1.3,2.2,'san','','yard');
+{const car=grpI(yard,nfo({t:'Ô tô đón trả (minh họa)',c:'Sân trước',z:'san',n:'Xe 4–7 chỗ dài ~4,7 m dừng song song bồn cây; trẻ lên ở cửa bên phải, xe đi thẳng ra, không lùi'}));box(car,2.2,6.9,0.25,1.0,0.6,2.4,mat(0xd9dee4));box(car,3.3,5.8,1.0,1.5,0.72,2.28,mat(0x5b7a99,{transparent:true,opacity:.85}));
+ [[2.95,0.58],[6.15,0.58],[2.95,2.42],[6.15,2.42]].forEach(([x,z])=>{const w=new B.Mesh(cg('cw',()=>new B.CylinderGeometry(0.32,0.32,0.22,16)),mat(0x111827));w.rotation.x=Math.PI/2;w.position.set(FX(x),0.32,z);car.add(w)})}
+label(yard,'Làn đón trả: tạt vào – đi tiếp',4.5,2.2,1.5,'san','','yard');label(yard,'Bồn cây – rào mềm',1.5,1.3,3.4,'san','','yard');label(yard,'Sân chờ · vườn STEAM',4.7,1.2,5.2,'san','','yard');
+const I_GATE=nfo({t:'Cổng trượt 2 cánh lồng – mở 6,2 m',c:'Cổng',z:'cong',n:'Mỗi bên 2 tấm lồng nhau trượt vào sau tường rào; mở hết không cột, không cánh nào chắn giữa. Mô-tơ trượt, cảm biến chống kẹp, camera đọc biển số.',rows:[['Lối vào','6,2 m thông thủy'],['Cao cánh','1,9 m'],['Tấm','4 tấm × ~1,55 m']]});
+{const q=grpI(yard,nfo({t:'Tường rào + trụ cổng',c:'Cổng',z:'cong',n:'Trụ thép hộp sơn navy, mũ vàng; song đứng cách ≤ 10 cm; cửa ngách đi bộ ở trụ trái'}));[0,1.8,8,W].forEach(x=>{box(q,Math.max(x-0.12,0),Math.min(x+0.12,W),-0.1,2.25,-0.12,0.12,navyM);box(q,Math.max(x-0.15,0),Math.min(x+0.15,W),2.25,2.4,-0.15,0.15,sunM)});
+ [[0.12,1.68],[8.12,10.48]].forEach(([a,b])=>{for(let x=a;x<b;x+=0.12)box(q,x,x+0.04,-0.1,1.9,-0.03,0.03,navyM);box(q,a,b,1.85,1.95,-0.05,0.05,navyM)})}
+const leaves=[];[[1.8,3.35,0.15,0.2],[3.35,4.9,0.27,0.2],[4.9,6.45,0.27,8.05],[6.45,8.0,0.15,8.05]].forEach(([a,b,z,oa])=>{const gl=grpI(yard,I_GATE,'Cánh cổng');for(let x=0.03;x<b-a;x+=0.11)box(gl,x,x+0.045,0,1.9,-0.025,0.025,navyM);box(gl,0,b-a,1.85,1.95,-0.04,0.04,navyM);box(gl,0,b-a,0,0.08,-0.04,0.04,navyM);gl.position.z=z;leaves.push({gl,c:a,o:oa,w:b-a})});
+let gateOpen=1,gateT=1;function placeGate(){leaves.forEach(L=>{const x=L.c+(L.o-L.c)*gateT;L.gl.position.x=FX(x+L.w)-FX(L.w)})}placeGate();
+label(yard,'Cổng 6,2 m không cột giữa',4.9,2.9,-0.3,I_GATE,'big','yard');
+box(yard,0.0,0.5,0.9,1.6,-0.25,-0.12,mat(0x9aa3ad),nfo({t:'Tủ công tơ điện',c:'Điện',z:'dien',n:'Công tơ 3 pha của điện lực, đặt trong trụ cổng trái'}));
+box(yard,10.1,10.55,0.2,0.7,-0.25,-0.12,mat(0x1f78d1),nfo({t:'Hộp đồng hồ nước',c:'Nước',z:'dien',n:'Đồng hồ nước máy, van tổng, ở trụ cổng phải'}));
+{const q=grpI(yard,nfo({t:'Thang thoát hiểm xoắn (cố định)',c:'Thoát nạn',z:'thoathiem',n:'Thang thép xoắn Ø1,5 m nối ban công tầng 2 xuống sân; lắp cố định, luôn dùng được – không phải loại chỉ thả xuống khi kiểm tra.',rows:[['Đường kính','1,5 m'],['Bậc','18 bậc, cao ~0,22 m'],['Lan can','Cao 1,1 m, song đứng ≤ 10 cm']]}));q.position.set(FX(9.8),0,5.45);
+ const pole=new B.Mesh(cg('pole',()=>new B.CylinderGeometry(0.06,0.06,4.6,10)),steel);pole.position.y=2.3;q.add(pole);for(let i=0;i<18;i++){const g=new B.Group();g.position.y=0.2+i*0.205;g.rotation.y=i*0.38;const st=new B.Mesh(UB,sunM);st.scale.set(0.72,0.05,0.26);st.position.x=0.38;g.add(st);const rl=new B.Mesh(cg('c0.02|6',()=>new B.CylinderGeometry(0.02,0.02,1,6)),steel);rl.position.set(0.72,0.5,0);g.add(rl);q.add(g)}
+ label(yard,'Thang thoát hiểm xoắn (cố định)',9.8,4.9,5.45,q.userData.info,'','yard')}
+/* ---------- shell extras (mặt ngoài, mái) ---------- */
+DOM='shell';
+{const q=grpI(shell,nfo({t:'Dầm viền mặt tiền tầng 1',c:'Mặt tiền',kind:'facade',n:'Ốp nhôm navy, chữ SCIENCE · TECHNOLOGY · ENGLISH'}));box(q,0,W,3.62,3.9,zf-.05,zf+.25,mat(0x17284a))}
+{const FCOL=[0x17284a,0x17284a,0x12a39a,0x17284a,0xffc531,0x17284a,0x6dbe45];let tot=0;const inf=nfo({t:'Lam đứng hình sóng (21 thanh)',c:'Mặt tiền',z:'tang3',kind:'facade',n:'Nhôm hộp 100 × 400 mm sơn tĩnh điện 4 màu; chân và đỉnh lượn như sóng âm. Che nắng hướng Nam, che bớt nhà khỏi tầm nhìn từ đường.'});const q=grpI(shell,inf);
+ for(let i=0;i<21;i++){const x=.35+i*.5,yb=7.7+1.3*(1+Math.sin(i*.55))/2,yt=17.9+.9*(1+Math.cos(i*.42))/2;tot+=yt-yb;box(q,x-.05,x+.05,yb,yt,zf-.45,zf-.1,mat(FCOL[i%7]))}
+ inf.rows=[['Số thanh','21, cách nhau 0,5 m'],['Cao mỗi thanh','~'+fmt(17.9-9,1)+'–'+fmt(18.8-7.7,1)+' m'],['Tổng chiều dài','~'+Math.round(tot)+' m nhôm hộp'],['Liên kết','Pát thép mạ kẽm vào dầm viền từng tầng']]}
+plane(shell,8.0,10.2,13.6,15.8,zf-.62,sign([['EVO',"800 150px 'Baloo 2', sans-serif",'#ffffff',150],['PRESCHOOL',"700 40px 'Be Vietnam Pro', sans-serif",'#FFC531',250]],256,300,'#17284A'),nfo({t:'Huy hiệu EVO có đèn LED',c:'Mặt tiền',n:'Hộp đèn mica 2,2 × 2,2 m gắn sau lam, bật buổi tối; nên đăng ký bảo hộ nhãn hiệu EVO',kind:'facade'}));
+{const q=grpI(shell,nfo({t:'Sàn mái BTCT + chống nóng',c:'Mái',z:'mai',kind:'slab',A:7.8*9.5+2.8*14.5+2.55*3,n:'Sàn mái 120 mm, chống thấm 2 lớp + gạch chống nóng; dốc 2% về phễu thu, ống thoát nước mưa xuống bể ngầm'}));const sm=mat(0xb8bfc8);box(q,0,7.8,H[5]-.22,H[5],zf,zb(9.5),sm);box(q,7.8,W,H[5]-.22,H[5],zf,zr,sm);box(q,0,2.55,H[5]-.22,H[5],zb(9.5),zb(12.5),sm)}
+{const q=grpI(shell,nfo({t:'Tường chắn mái cao 0,9 m',c:'Mái',z:'mai',kind:'rail',n:'Đỉnh tường mái +18,60 m'}));const wm=mat(0xf6f4ef);box(q,0,W,H[5],H[5]+.9,zf,zf+.15,wm);box(q,0,.2,H[5],H[5]+.9,zf,zb(9.5),wm);box(q,W-.2,W,H[5],H[5]+.9,zf,zr,wm);box(q,.2,7.8,H[5],H[5]+.9,zb(9.5)-.15,zb(9.5),wm);box(q,7.8,W-.2,H[5],H[5]+.9,zr-.15,zr,wm)}
+{const q=grpI(shell,nfo({t:'Điện mặt trời áp mái',c:'Mái',z:'mai',n:'Tấm ~400 Wp nghiêng ~10°, khung nhôm; inverter hòa lưới đặt trên mái, cách bếp BBQ',rows:[['Số tấm','24 tấm'],['Công suất','~9,6 kWp'],['Sản lượng ước','~900–1.100 kWh/tháng (trung bình miền Bắc)'],['Diện tích phủ','~45 m²']]}));
+ for(let x=.6;x<7.2;x+=1.15)for(let b=1.4;b<8.9;b+=1.95){const p=box(q,x,x+1.05,H[5]+.35,H[5]+.42,zb(b),zb(b+1.85),mat(0x1f3b63));p.rotation.x=-.17}}
+{const q=grpI(shell,nfo({t:'Bồn nước mái 2 × 1,5 m³',c:'Mái',z:'mai',n:'Inox, đặt trên bệ dầm; phao điện tự ngắt bơm; lọc tổng trước bồn'}));cyl(q,8.6,zb(2.6),H[5],H[5]+1.6,.6,mat(0xd0d6dc));cyl(q,9.9,zb(2.6),H[5],H[5]+1.6,.6,mat(0xd0d6dc))}
+box(shell,8.1,10.1,H[5],H[5]+1.4,zb(4.2),zb(5.8),mat(0xf6f4ef),nfo({t:'Đỉnh giếng thang máy',c:'Mái',z:'thangmay',n:'Phòng máy/ khoảng OH theo hãng thang; có móc treo tời, thông gió'}));
+box(shell,8.2,10.2,H[5],H[5]+.9,zb(7.6),zb(8.8),mat(0xdbe7f3),nfo({t:'Bơm nhiệt nước nóng',c:'Mái',z:'mai',n:'Heat pump ~200–300 L, cấp nước nóng các tầng; tới WC trẻ qua van trộn ≤ 40 °C'}));
+label(shell,'Mái: điện mặt trời, bồn nước',4.5,H[5]+1.6,zb(5),()=>V.floor(5),'big','ext');
+label(shell,'Sảnh đa năng · cửa kính xếp',4,2.1,zf-.3,()=>{V.floor(0);selRoomName(0,'Sảnh')},'','ext');label(shell,'Khu vui chơi thông tầng',9.1,5.6,zf-.3,()=>{V.floor(0);selRoomName(0,'Vui chơi')},'','ext');label(shell,'Lớp B · ban công tầng 2',4,6.3,zf-.4,()=>V.floor(1),'','ext');label(shell,'Tầng 3 sàn đa năng',4,9.3,zf-.6,()=>V.floor(2),'','ext');label(shell,'Tầng 4 · nhà ở',4,12.8,zf-.6,()=>V.floor(3),'','ext');label(shell,'Tầng 5 · phòng thờ',4,16.1,zf-.6,()=>V.floor(4),'','ext');label(shell,'Sân thượng BBQ · góc suy nghĩ',4.5,H[4]+3.4,zb(12),()=>{V.floor(4);selRoomName(4,'Quầy BBQ')},'big','ext');
+/* canopy */
+const I_VOM=nfo({t:'Mái vòm sân trước',c:'Mái vòm',z:'vom',n:'Khung thép mạ kẽm, tấm polycarbonate trắng sữa chống UV; dàn thép mặt trước vượt nhịp 10,6 m, chỉ có cột ở 2 góc – không cột giữa sân.',rows:[['Phủ','10,6 × 6,0 m ≈ 64 m²'],['Đỉnh vòm','+7,5 m (ngang mái tầng 2)'],['Bán kính','~5,1 m'],['Cột','2 cột thép góc, móng riêng']]});
+{const Rv=5.08,al=Math.asin(3.025/Rv);const g=new B.CylinderGeometry(Rv,Rv,W,40,1,true,Math.PI/2-al,2*al);const cmM=mat(0xf6fbff,{transparent:true,opacity:.33,side:B.DoubleSide,depthWrite:false});const cm=new B.Mesh(g,cmM);cm.rotation.z=Math.PI/2;cm.position.set(FX(W/2),7.5-Rv,(0.2+YD)/2);cm.userData.info=I_VOM;cm.userData.soft=true;cm.name='Tấm lợp mái vòm';vom.add(cm)}
+const steelS=mat(0x3b4652),leafS=mat(0x5dae3b);{const q=grpI(vom,nfo({t:'Khung thép mái vòm',c:'Mái vòm',z:'vom',n:'Cột thép hộp 2 góc + dàn mặt trước vượt 10,6 m; kỹ sư kết cấu tính tải gió; dây leo bám cột',rows:[['Cột','2 × thép hộp ~200 × 200'],['Dàn','Cao ~0,75 m, dài 10,6 m']]}));
+ [.15,10.45].forEach(x=>{box(q,x-.11,x+.11,-.1,6.5,.2,.42,steelS);for(let y=.4;y<5;y+=.45)sph(q,x+(Math.round(y/.45)%2?.18:-.18),y,.31,.16,leafS)});box(q,0,W,6.35,6.5,.22,.42,steelS);box(q,0,W,5.75,5.9,.22,.42,steelS);for(let x=.25;x<W;x+=.53)box(q,x,x+.05,5.9,6.35,.28,.36,steelS);box(q,0,W,6.45,6.6,YD-.15,YD,steelS)}
+plane(vom,2.2,8.4,5.8,6.45,.18,sign([['EVO PRESCHOOL',"800 82px 'Baloo 2', sans-serif",'#ffffff',58],['SCIENCE · TECHNOLOGY · ENGLISH',"700 22px 'Be Vietnam Pro', sans-serif",'#FFC531',112]],1024,128,'#17284A'),nfo({t:'Biển EVO PRESCHOOL trên dàn mái vòm',c:'Mặt tiền',z:'vom',n:'Chữ nổi mica/inox có đèn hắt, nhìn rõ từ đầu đường'}));
+label(vom,'Mái vòm cao ~7,5 m · không cột giữa',5.3,8.1,3.2,I_VOM,'big','ext');
+/* ---------- LEVELS: tầng 1–5 ---------- */
+const SL=0.22,LV=[];
+const WT={w:{t:.11,c:0xfbfaf7,nm:'Tường ngăn 110',n:'Gạch 110 trát 2 mặt (tầng 3–5 có thể dùng vách thạch cao chống ẩm cho nhẹ)',br:58},
+ W:{t:.2,c:0xf1efe9,nm:'Tường lồng thang 220',n:'Gạch đặc 220 bao lồng thang – ngăn cháy ≥ EI 60; không đục lỗ kỹ thuật xuyên qua',br:115},
+ s:{t:.2,c:0xd5d7d9,nm:'Vách giếng thang máy',n:'BTCT 200 hoặc gạch đặc 220 theo bản vẽ hãng thang; móc treo tời ở đỉnh giếng',br:115},
+ E:{t:.2,c:0xf6f4ef,nm:'Tường bao 220',n:'Gạch 220 bao che, trát ngoài chống thấm; tường biên giáp nhà bên không mở cửa sổ',br:115},
+ g:{t:.05,c:'g',nm:'Vách kính',n:'Kính cường lực dán an toàn 10–12 mm, khung nhôm; dán decal ngang tầm mắt trẻ'},
+ gp:{t:.05,c:'gp',nm:'Vách kính quanh ô thông tầng',n:'Kính an toàn cao suốt tầng: trẻ không trèo qua, vẫn nhìn xuống khu vui chơi'},
+ f:{t:.08,c:'f',nm:'Vách kính xếp sảnh – lớp A',n:'Ray treo trên trần, không ray sàn; mở hết để nhập sảnh và lớp A thành phòng sự kiện ~85 m²; phần dưới 1,0 m kính mờ',z:'vach'}};
+const OPK={d:{h:2.1,c:0xc89f6e,nm:'Cửa đi gỗ',n:'Gỗ công nghiệp phủ melamine, bản lề giảm chấn, chặn kẹp tay; cửa lớp có ô kính nhỏ để nhìn vào',sw:1},
+ dw:{h:2.0,c:0xdfe7ee,nm:'Cửa WC',n:'Nhựa composite chống nước, khe thoáng dưới; WC trẻ không có khóa trong',sw:1},
+ df:{h:2.1,c:0xa9adb3,nm:'Cửa chống cháy EI 60',n:'Cửa thép chống cháy, tay co tự đóng, thanh đẩy thoát hiểm, mở theo chiều thoát nạn',sw:1},
+ dk:{h:2.0,c:0x9aa3ad,nm:'Cửa hộp kỹ thuật',n:'Cửa thép EI 30 có khóa; trong có tủ điện tầng, trục cáp, ống cấp nước, ống hút mùi',sw:1},
+ dp:{h:1.4,y0:.4,c:0x9aa3ad,nm:'Cửa thăm hộp kỹ thuật',n:'Cửa thăm có khóa 0,8 × 1,4 m – chỉ mở khi bảo trì; tủ điện tầng 4 nên đặt ở sảnh thang'},
+ dg:{h:2.1,c:'g',nm:'Cửa kính',n:'Kính cường lực dán an toàn, tay nắm cao, decal ngang tầm mắt trẻ',sl:1},
+ dl:{h:2.1,c:0xb9c0c8,nm:'Cửa thang máy',n:'Cửa tự động mở từ giữa, rộng thông thủy ~0,8 m; tầng 1 mở ra sảnh, tầng 2–5 mở ra sảnh thang',lift:1},
+ sl:{h:2.4,c:'g',nm:'Cửa kính trượt ra ban công',n:'Nhôm hệ + kính cường lực; khu trẻ có chốt cao ≥ 1,5 m',sl:1},
+ win:{y0:.9,h:1.5,c:'g',nm:'Cửa sổ',n:'Nhôm hệ, kính hộp; phòng trẻ có chặn mở ≤ 10 cm',win:1},
+ hw:{y0:2.4,h:.62,c:'g',nm:'Cửa sổ cao lấy sáng',n:'Kính mờ cố định hoặc lật trên, đặt cao ≥ 2,4 m vì tường sau nằm sát ranh',win:1},
+ o:{h:2.4,nm:'Lối mở'}};
+function wallRun(L,i,ax,fx,s0,s1,type,ops,ya,yb){const y0=H[i],T=WT[type],t=T.t,gl=typeof T.c==='string';
+ const m=gl?M('f'+i,T.c==='gp'?0xc7b4f5:0x9fd0ef,glassO):M('f'+i,T.c,{side:B.DoubleSide});ya=ya==null?y0:ya;yb=yb==null?H[i+1]-SL:yb;
+ const O=(ops||[]).map(o=>{const k=OPK[o[2]];const oy0=y0+(k.y0||0);return {a:o[0],b:o[1],y0:oy0,y1:Math.min(oy0+k.h,yb),k:o[2],dir:o[3]||1}});
+ let area=(s1-s0)*(yb-ya);O.forEach(o=>area-=(o.b-o.a)*(o.y1-o.y0));
+ const q=grpI(L.parts,nfo({t:T.nm,kind:'wall',f:i,z:T.z,n:T.n,L:s1-s0,Hh:yb-ya,T:t,A:area,br:T.br,glass:gl,c:'Tường – vách'}));
+ const mk=(sa,sb,p0,p1)=>{if(sb-sa<.004||p1-p0<.004)return;if(ax==='x')box(q,sa,sb,p0,p1,zb(fx-t/2),zb(fx+t/2),m);else box(q,fx-t/2,fx+t/2,p0,p1,zb(sa),zb(sb),m)};
+ let c=s0;O.slice().sort((p,r)=>p.a-r.a).forEach(o=>{mk(c,o.a,ya,yb);if(o.y0>ya+.004)mk(o.a,o.b,ya,o.y0);if(o.y1<yb-.004)mk(o.a,o.b,o.y1,yb);c=o.b});mk(c,s1,ya,yb);
+ if(gl){const fm=M('f'+i,0x17284a),step=T.c==='f'?.8:1.2;for(let s=s0;s<=s1+1e-6;s+=step){const ss=Math.min(s,s1);if(O.some(o=>ss>o.a-.02&&ss<o.b+.02))continue;if(ax==='x')box(q,ss-.02,ss+.02,ya,yb,zb(fx-t/2-.01),zb(fx+t/2+.01),fm);else box(q,fx-t/2-.01,fx+t/2+.01,ya,yb,zb(ss-.02),zb(ss+.02),fm)}}
+ O.forEach(o=>opening(L,i,ax,fx,t,o));return q}
+function opening(L,i,ax,fx,t,o){const k=OPK[o.k];if(o.k==='o')return;const w=o.b-o.a,h=o.y1-o.y0;
+ const q=grpI(L.parts,nfo({t:k.nm,kind:'door',f:i,n:k.n,w,h,win:!!k.win,c:'Cửa'}));
+ const gm=M('f'+i,0x9fd0ef,glassO),fm=M('f'+i,0x17284a),lm=k.c==='g'?gm:M('f'+i,k.c);
+ const P=(sa,sb,p0,p1,off,th,m)=>ax==='x'?box(q,sa,sb,p0,p1,zb(fx+off-th/2),zb(fx+off+th/2),m):box(q,fx+off-th/2,fx+off+th/2,p0,p1,zb(sa),zb(sb),m);
+ P(o.a,o.b,o.y1-.04,o.y1,0,t+.02,fm);P(o.a,o.a+.04,o.y0,o.y1,0,t+.02,fm);P(o.b-.04,o.b,o.y0,o.y1,0,t+.02,fm);
+ if(k.win){P(o.a+.04,o.b-.04,o.y0,o.y1-.04,0,.02,gm);P(o.a,o.b,o.y0-.03,o.y0,0,t+.06,M('f'+i,0xe7e2d8));return}
+ if(k.sl){const hw=(w-.08)/2;P(o.a+.04,o.a+.04+hw+.03,o.y0,o.y1-.04,-.02,.025,gm);P(o.a+.04+hw*.55,o.a+.04+hw*1.55,o.y0,o.y1-.04,.02,.025,gm);P(o.a+.04+hw*1.55-.03,o.a+.04+hw*1.55,o.y0,o.y1-.04,.02,.035,fm);return}
+ if(k.lift){P(o.a+.04,o.b-.04,o.y0,o.y1-.04,0,.03,lm);P((o.a+o.b)/2-.006,(o.a+o.b)/2+.006,o.y0,o.y1-.04,0,.036,fm);return}
+ if(!k.sw){P(o.a+.04,o.b-.04,o.y0,o.y1,0,.03,lm);return}
+ const lw=w-.08,ang=70*Math.PI/180,dir=o.dir||1;let hx,hb,ex,eb;
+ if(ax==='x'){hx=o.a+.04;hb=fx;ex=hx+lw*Math.cos(ang);eb=hb+dir*lw*Math.sin(ang)}else{hx=fx;hb=o.a+.04;ex=hx+dir*lw*Math.sin(ang);eb=hb+lw*Math.cos(ang)}
+ const A=new B.Vector3(FX(hx),0,zb(hb)),E=new B.Vector3(FX(ex),0,zb(eb)),d=E.clone().sub(A);const me=new B.Mesh(UB,lm);me.scale.set(lw,h-.05,.04);me.position.set((A.x+E.x)/2,o.y0+(h-.05)/2,(A.z+E.z)/2);me.rotation.y=Math.atan2(-d.z,d.x);q.add(me)}
+function clearG(g){for(let k=g.children.length-1;k>=0;k--){const c=g.children[k];clearG(c);if(c.isCSS2DObject){const li=labels.indexOf(c);if(li>=0)labels.splice(li,1);c.element.remove()}g.remove(c)}}
+const AXN=[[.125,'A'],[7.8,'B'],[10.475,'C']],AYN=[[.2,'1'],[3.6,'2'],[7.2,'3'],[10.8,'4'],[14.3,'5']];
+const FC={event:0xeae4d8,school:0xe2c99f,wet:0xc9d6e3,svc:0xd3d3cd,core:0xd8cfc0,lift:0xcfd5db,home:0xd7b88d,out:0xcfa984,play:0xb9a2ef,steam:0xc5dbe9,hall:0xe6e3dc,office:0xc3ccd4,terrace:0xb58a5a,garden:0x8cc46a};
+/* tường ngăn từng tầng: [trục, toạ độ, từ, đến, loại, [cửa: từ, đến, loại, hướng mở]] */
+function PART(i){const P=[];
+ if(i===0)P.push(['x',4.2,7.8,10.4,'s',[]],['x',5.8,7.8,10.4,'s',[]],['b',7.8,4.2,5.8,'s',[[4.6,5.4,'dl']]],['b',7.8,5.8,7.0,'w',[[6.0,6.75,'dw',1]]],['x',7.0,7.8,10.4,'W',[]],['b',7.8,7.0,13.3,'W',[[7.15,8.35,'df',1]]],['x',13.3,7.8,10.4,'W',[]],['b',7.8,13.3,BD-.2,'W',[[13.45,14.2,'dk',1]]],['b',7.8,0,4.2,'g',[[2.0,3.0,'dg']]],
+  ['x',7.2,0,6.6,'f',[]],['b',6.6,7.2,12.5,'w',[[11.3,12.2,'d',-1]]],['x',12.5,0,7.8,'w',[[6.7,7.7,'d',1]]],['x',10,0,2.4,'w',[]],['b',2.4,10,12.5,'w',[[10.75,11.5,'dw',-1]]]);
+ else{P.push(['x',4.2,7.8,10.4,'s',[]],['x',5.8,7.8,10.4,'s',[[8.2,9.1,'dl']]],['b',7.8,4.2,5.8,'s',[]],['x',7.0,7.8,10.4,'W',[[7.95,9.1,'df',1]]],['b',7.8,7.0,13.3,'W',[]],['x',13.3,7.8,10.4,'W',[]],['b',7.8,13.3,BD-.2,'W',[[13.45,14.2,i===3?'dp':'dk',1]]]);
+  P.push(i===1?['b',7.8,1.2,4.2,'gp',[]]:['b',7.8,1.4,4.2,'w',[[2.3,3.1,'d',1]]])}
+ if(i===1)P.push(['x',3.6,0,2.4,'w',[]],['b',2.4,3.6,6.0,'w',[[4.4,5.15,'dw',-1]]],['x',6.0,0,7.8,'w',[[5.6,6.5,'d',-1]]],['x',7.2,0,6.6,'w',[[3.0,3.9,'d',1]]],['b',6.6,7.2,12.5,'w',[]],['x',10,0,2.4,'w',[]],['b',2.4,10,12.5,'w',[[10.75,11.5,'dw',-1]]],['x',12.5,0,7.8,'w',[[6.7,7.7,'d',1]]]);
+ if(i===2){P.push(['x',10,0,2.4,'w',[[.2,.95,'dw',1],[1.45,2.2,'dw',1]]],['b',1.2,10,12.5,'w',[]],['b',2.4,10,12.5,'w',[]],['x',12.5,0,2.4,'w',[]]);
+  if(t3!=='open')P.push(['x',10,2.4,6.6,'w',[[t3==='meet'?3.8:4.0,t3==='meet'?5.4:5.0,'d',1]]],['b',6.6,10,12.5,t3==='office'?'g':'w',[]],['x',12.5,2.4,7.8,'w',[[6.7,7.7,'dg']]])}
+ if(i===3)P.push(['x',3.6,0,2.4,'w',[]],['b',2.4,3.6,5.8,'w',[[4.5,5.25,'dw',-1]]],['x',5.8,0,7.8,'w',[[5.6,6.5,'d',-1]]],['b',2.4,5.8,7.0,'w',[[6.0,6.8,'d',-1]]],['x',7.0,0,2.4,'w',[]],['x',9.5,0,7.8,'w',[[.8,1.55,'dw',1],[2.7,3.55,'d',1],[4.3,5.15,'d',1]]],['b',2.4,9.5,12.5,'w',[]],['x',12.5,0,2.4,'w',[]],['b',3.9,9.5,BD-.2,'w',[]]);
+ if(i===4)P.push(['x',5.0,0,7.8,'w',[[6.1,7.2,'d',1]]],['x',9.5,0,2.4,'w',[[.8,1.55,'dw',1]]],['x',9.5,2.4,7.8,'g',[[4.2,6.2,'sl']]],['b',2.4,9.5,12.5,'w',[]],['x',12.5,0,2.4,'w',[]]);
+ return P}
+function slabOf(i,L){const y0=H[i],m=M('f'+i,0xb8bfc8,{side:B.DoubleSide});const pcs=i===0?[[0,W,0,BD]]:[[0,7.8,0,BD],[7.8,W,5.8,7.25],[7.8,W,13.3,BD],[7.8,W,0,i===1?1.2:4.2]];let A=0;pcs.forEach(([x0,x1,b0,b1])=>A+=(x1-x0)*(b1-b0));
+ const q=grpI(L.ext,nfo({t:i===0?'Nền tầng 1':'Sàn BTCT '+FN[i],kind:'slab',f:i,A,c:'Kết cấu',z:'ketcau',n:i===0?'Bê tông nền dày ~150 mm trên cát đầm chặt + lớp chống ẩm; cốt ±0,00 cao hơn mặt đường ~0,45 m':'Sàn BTCT 120 mm (WC, ban công 150 mm hạ cốt 50 mm); chừa giếng thang máy, lồng thang bộ'+(i===1?' và ô thông tầng 2,8 × 3,0 m':'')}));
+ pcs.forEach(([x0,x1,b0,b1])=>box(q,x0,x1,i===0?-.15:y0-SL,y0,zb(b0),zb(b1),m))}
+function colsOf(i,L){const m=M('f'+i,0x9aa1a9),cw=i<2?.25:.22,cd=i<2?.4:.3;AXN.forEach(([x,a])=>AYN.forEach(([b,n])=>{let top=H[i+1]-SL;if(i===4&&x<1&&b>12)top=H[4]+1.4;const xx=Math.min(Math.max(x,cw/2),W-cw/2);
+ box(L.ext,xx-cw/2,xx+cw/2,H[i],top,zb(b-cd/2),zb(b+cd/2),m,nfo({t:'Cột '+a+n+' · '+FN[i],kind:'col',f:i,sec:Math.round(cw*1000)+'×'+Math.round(cd*1000),cw,cd,h:top-H[i],c:'Kết cấu',z:'ketcau',n:'Trục '+a+'–'+n+'. Thép sơ bộ '+(i<2?'8Φ18':'6Φ16')+', đai Φ8 a100/200; kỹ sư kết cấu tính lại'}))}))}
+function extOf(i,L){const y0=H[i],yc=H[i+1]-SL,C=(c,o)=>M('f'+i,c,o),nv=C(0x17284a),gm=C(0x9fd0ef,glassO),gp=C(0xc7b4f5,glassO),rl=C(0xd6ecf8,{transparent:true,opacity:.55,depthWrite:false});
+ if(i===4){wallRun(L,i,'b',.1,0,12.5,'E',[]);wallRun(L,i,'b',.1,12.5,BD,'E',[],y0,y0+1.4)}else wallRun(L,i,'b',.1,0,BD,'E',[]);wallRun(L,i,'b',W-.1,0,BD,'E',[]);
+ if(i===4){wallRun(L,i,'x',BD-.1,.2,7.8,'E',[],y0,y0+.6);box(L.ext,.2,7.8,y0+.6,y0+1.4,zb(BD-.14),zb(BD-.06),gm,nfo({t:'Lan can sân thượng: tường 0,6 m + kính 0,8 m',kind:'rail',f:4,c:'Bao che',z:'tang5',n:'Tổng cao 1,4 m vì nhà có trẻ nhỏ; kính cường lực dán an toàn'}));wallRun(L,i,'x',BD-.1,7.8,W-.2,'E',[])}
+ else wallRun(L,i,'x',BD-.1,.2,W-.2,'E',[[1.0,6.8,'hw']]);
+ if(i===0){const q=grpI(L.ext,nfo({t:'Mặt tiền kính xếp tầng 1',kind:'facade',f:0,z:'sanh',c:'Mặt tiền',n:'Cửa kính xếp nhôm hệ mở hết ra sân; kính cường lực dán an toàn; thanh chắn ngang cao 0,9 m phía trong',rows:[['Dài','7,6 m sảnh + 2,6 m khu vui chơi (kính tím cố định)'],['Cao','3,5 m']]}));box(q,.2,7.8,.1,3.62,zf,zf+.06,gm);for(let x=.2;x<=7.81;x+=.95)box(q,x-.03,x+.03,.1,3.62,zf-.02,zf+.08,nv);box(q,7.8,10.4,.1,3.62,zf,zf+.06,gp)}
+ if(i===1){const q=grpI(L.ext,nfo({t:'Lan can kính ban công tầng 2',kind:'rail',f:1,z:'bancong',c:'Bao che',n:'Kính cường lực dán an toàn cao 1,1 m + lưới an toàn; ban công là lối thoát thứ 2 nối thang xoắn – luôn để trống'}));box(q,.2,9.05,y0,y0+1.05,zf,zf+.06,rl);box(q,0,9.05,y0+1.05,y0+1.12,zf-.02,zf+.08,nv);
+  const f2=grpI(L.ext,nfo({t:'Vách kính mặt tiền tầng 2',kind:'facade',f:1,z:'lop',c:'Mặt tiền',n:'Kính cường lực khung nhôm; 2 cửa kính trượt ra ban công (chốt cao ≥ 1,5 m); phần trước ô thông tầng kính tím cố định'}));box(f2,.2,7.8,y0,yc,zb(1.2),zb(1.2)+.06,gm);box(f2,7.8,10.4,y0,yc,zb(1.2),zb(1.2)+.06,gp);for(let x=.2;x<=10.41;x+=1.2)box(f2,x-.025,x+.025,y0,yc,zb(1.2)-.02,zb(1.2)+.08,nv);
+  [[3.0,4.4],[5.8,7.2]].forEach(([a,b])=>{box(f2,a,b,y0+2.35,y0+2.42,zb(1.2)-.03,zb(1.2)+.09,nv);box(f2,a-.03,a+.03,y0,y0+2.42,zb(1.2)-.03,zb(1.2)+.09,nv);box(f2,b-.03,b+.03,y0,y0+2.42,zb(1.2)-.03,zb(1.2)+.09,nv)});
+  [[1.2,0xffc531],[3.0,0x12a39a],[5.2,0xe85d04],[6.6,0x6dbe45]].forEach(([x,c])=>{const d=new B.Mesh(cg('circ',()=>new B.CircleGeometry(.38,24)),C(c,{side:B.DoubleSide}));d.position.set(FX(x),y0+2.75,zb(1.2)-.02);d.rotation.y=Math.PI;f2.add(d)})}
+ if(i>=2){const q=grpI(L.ext,nfo({t:'Lan can + bồn cây ban công '+FN[i],kind:'rail',f:i,z:'tang'+(i+1),c:'Bao che',n:'Tường thấp 0,5 m + kính 0,6 m (tổng 1,1 m); bồn cây liền lan can, cây bụi thấp không gai'}));box(q,.2,10.4,y0,y0+.5,zf,zf+.15,C(0xf6f4ef));box(q,.2,10.4,y0+.5,y0+1.1,zf,zf+.05,rl);box(q,.2,10.4,y0+1.08,y0+1.14,zf-.02,zf+.07,nv);
+  const pl=C(0xb7bdc4),lf=C(0x5dae3b),lf2=C(0x78c455);[[.5,3.2],[4.4,7.1],[8.2,9.9]].forEach(([a,b])=>{box(q,a,b,y0,y0+.45,zf+.18,zf+.55,pl);for(let x=a+.25;x<b;x+=.45)sph(q,x,y0+.6,zf+.37,.26,Math.round(x*10)%2?lf:lf2)});
+  wallRun(L,i,'x',1.3,.2,W-.2,'E',[[.7,3.6,'win'],[4.3,7.2,'sl'],[8.3,10.0,'win']])}}
+function platesOf(i,L){roomsOf(i).forEach(o=>{if(o.kind==='void'||o.kind==='lift')return;if(i>0&&o.kind==='core')return;
+ const q=new B.Group();q.userData.info={id:'room:'+i+':'+o.key,kind:'room',f:i,key:o.key};q.name=o.name;L.int.add(q);L.rooms[o.key]=q;const m=M('f'+i,FC[o.kind]||0xe6e3dc);
+ o.rects.forEach(r=>box(q,r.x0+.01,r.x1-.01,H[i],H[i]+.03,zb(r.a)+.01,zb(r.b)-.01,m));const lb=o.lab;if(lb.k==='core'||lb.n==='Kỹ thuật')return;
+ label(q,'<b>'+esc(lb.n.split(' · ')[0])+'</b><small>'+fmt(o.area,o.area<10?1:0)+' m²</small>',(lb.x0+lb.x1)/2,H[i]+.3,zb((lb.a+lb.b)/2),()=>selRoom(i,o.key),'room','room').userData.area=o.area});
+ label(L.int,'<b>'+FN[i]+'</b>',-1.7,H[i]+.6,zb(7),()=>V.floor(i),'big','floor')}
+function stairOf(i,L){const y0=H[i],fh=H[i+1]-H[i];let n=Math.round(fh/.12);if(n%2)n++;const rh=fh/n,n1=n/2,td=.28,bS=7.25,bL=bS+(n1-1)*td;
+ const q=grpI(L.int,nfo({t:'Cầu thang bộ '+FN[i]+' → '+FN[i+1],kind:'stair',f:i,z:'thang',c:'Giao thông',n,rh,td,bL,land:13.2-bL}));const C=c=>M('f'+i,c),ms=C(0xd9cdb8),mn=C(0x17284a);
+ for(let k=1;k<n1;k++){const top=y0+k*rh;box(q,9.2,10.4,top-.2,top,zb(bS+(k-1)*td),zb(bS+k*td),ms)}
+ const yl=y0+n1*rh;box(q,7.9,10.4,yl-.18,yl,zb(bL),zb(13.2),ms);
+ for(let k=1;k<n1;k++){const top=yl+k*rh;box(q,7.9,9.1,top-.2,top,zb(bL-k*td),zb(bL-(k-1)*td),ms)}
+ [[.9,.025],[.6,.02]].forEach(([hh,r])=>{seg3(q,[FX(9.15),y0+hh+rh,zb(bS)],[FX(9.15),yl+hh,zb(bL)],r,mn);seg3(q,[FX(9.15),yl+hh,zb(bL)],[FX(9.15),H[i+1]+hh,zb(bS)],r,mn)});
+ for(let k=0;k<=6;k++){const b=bS+(bL-bS)*k/6,ya=y0+(b-bS)/td*rh+rh,yb=yl+(bL-b)/td*rh;seg3(q,[FX(9.15),ya,zb(b)],[FX(9.15),ya+.9,zb(b)],.012,mn);seg3(q,[FX(9.15),yb,zb(b)],[FX(9.15),yb+.9,zb(b)],.012,mn)}}
+function coreOf(i,L){const C=(c,o)=>M('f'+i,c,o);if(i<=3)stairOf(i,L);else{const gm=C(0x9fd0ef,glassO);const q=grpI(L.int,nfo({t:'Lan can kính quanh lỗ thang tầng 5',kind:'rail',f:4,z:'thang',c:'Giao thông',n:'Cao 1,1 m, kính cường lực; thang bộ dừng ở tầng 5 (không lên mái)'}));box(q,9.15,10.4,H[4],H[4]+1.1,zb(7.25),zb(7.3),gm);box(q,9.12,9.17,H[4],H[4]+1.1,zb(7.3),zb(13.2),gm);box(q,7.9,9.15,H[4],H[4]+1.1,zb(10.86),zb(10.91),gm)}
+ if(i===0){const q=grpI(L.int,nfo({t:'Thang máy gia đình',kind:'lift',f:0,z:'thangmay',c:'Giao thông',n:'Cabin 2 cửa vuông góc: tầng 1 mở ra sảnh, tầng 2–5 mở ra sảnh thang; thẻ từ phân quyền',rows:[['Tải trọng','350–450 kg (5–6 người)'],['Cabin','~1,5 × 1,3 m'],['Điểm dừng','5 (tầng 1 → tầng 5)'],['Giếng','2,6 × 1,4 m thông thủy; hố PIT theo hãng'],['Nguồn','3 pha + bộ cứu hộ tự động ARD'],['Chi phí tham khảo','300–500 triệu (liên doanh)']]}));box(q,7.95,9.45,.05,2.35,zb(4.35),zb(5.65),C(0xe5e9ee));box(q,9.6,10.3,.05,2.6,zb(4.4),zb(4.7),C(0x8b95a1))}
+ box(L.int,9.6,10.3,H[i]+1.2,H[i]+1.9,zb(14.24),zb(14.3),C(0xff8f00),nfo({t:'Tủ điện '+['TĐ-T1','TĐ-T2','TĐ-T3','TĐ-T4','TĐ-T5'][i],kind:'mep',f:i,z:'dien',c:'Điện',n:'MCB tổng + RCBO 30 mA cho từng mạch khu trẻ; đặt trong hộp kỹ thuật, có khóa'}))}
+/* ---------- nội thất ---------- */
+function kit(i,L){const y0=H[i],C=(c,o)=>M('f'+i,c,o),cm=c=>typeof c==='object'?c:C(c);
+ const P=(q,x0,x1,b0,b1,h0,h1,c)=>box(q,x0,x1,y0+h0,y0+h1,zb(b0),zb(b1),cm(c));
+ const CY=(q,x,b,h0,h1,r,c,seg)=>cyl(q,x,zb(b),y0+h0,y0+h1,r,cm(c),null,seg);
+ const SP=(q,x,h,b,r,c)=>sph(q,x,y0+h,zb(b),r,cm(c));
+ const IT=(t,n,z,rows)=>grpI(L.int,nfo({t,n,z,rows,kind:'furn',f:i,c:'Nội thất – thiết bị'}));
+ const K={P,CY,SP,IT,C,y0,PAL};
+ K.ktable=(x,b,w,d,ch,t,n,z)=>{const q=IT(t||'Bàn ghế trẻ em',n||'Bàn cao 50 cm, ghế cao 28–30 cm; cạnh bo tròn, chân chống trượt; xếp gọn khi ngủ trưa',z||'lop',[['Bàn',fmt(w,1)+' × '+fmt(d,1)+' m'],['Số ghế',''+(2*ch)]]);P(q,x-w/2,x+w/2,b-d/2,b+d/2,.46,.5,0xf3dca8);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sb])=>P(q,x+sx*(w/2-.06)-.02,x+sx*(w/2-.06)+.02,b+sb*(d/2-.06)-.02,b+sb*(d/2-.06)+.02,0,.46,0xe0b26b));
+  for(let k=0;k<ch;k++){const cx=x-w/2+(k+.5)*w/ch;[[-1,b-d/2-.2],[1,b+d/2+.2]].forEach(([s,cb],j)=>{const col=PAL[(k*2+j+Math.round(x*3))%5];P(q,cx-.14,cx+.14,cb-.14,cb+.14,.26,.3,col);P(q,cx-.14,cx+.14,cb+s*.11,cb+s*.14,.3,.55,col)})}return q};
+ K.shelf=(x0,x1,b0,b1,h,t,n,z,c)=>{const q=IT(t,n,z,[['Kích thước',fmt(x1-x0,2)+' × '+fmt(b1-b0,2)+' × cao '+fmt(h,2)+' m']]);P(q,x0,x1,b0,b1,0,h,c||0xf3dca8);return q};
+ K.tall=(x0,x1,b0,b1,h,c,t,n,z)=>{const q=IT(t,n,z,[['Kích thước',fmt(x1-x0,2)+' × '+fmt(b1-b0,2)+' × cao '+fmt(h,2)+' m']]);P(q,x0,x1,b0,b1,0,h,c);return q};
+ K.rug=(x0,x1,b0,b1,c,t,n,z)=>{const q=IT(t,n,z,[['Kích thước',fmt(x1-x0,2)+' × '+fmt(b1-b0,2)+' m']]);P(q,x0,x1,b0,b1,.03,.05,c);return q};
+ K.tv=(x0,x1,b0,b1,h0,h1,t,n)=>{const q=IT(t||'Màn hình',n||'');P(q,x0,x1,b0,b1,h0,h1,0x1b1f24);return q};
+ K.bed=(x0,x1,b0,b1,head,t,n)=>{const q=IT(t,n||'',null,[['Kích thước',fmt(Math.min(x1-x0,b1-b0),1)+' × '+fmt(Math.max(x1-x0,b1-b0),1)+' m']]);P(q,x0,x1,b0,b1,0,.3,0xb98b56);P(q,x0+.04,x1-.04,b0+.04,b1-.04,.3,.52,0xf4f6f8);
+  const hb={b0:[x0,x1,b0,b0+.08],b1:[x0,x1,b1-.08,b1],x0:[x0,x0+.08,b0,b1],x1:[x1-.08,x1,b0,b1]}[head];P(q,hb[0],hb[1],hb[2],hb[3],0,1.0,0x9b6b3e);
+  const pw={b1:[x0+.15,x1-.15,b1-.45,b1-.12],b0:[x0+.15,x1-.15,b0+.12,b0+.45],x0:[x0+.12,x0+.45,b0+.15,b1-.15],x1:[x1-.45,x1-.12,b0+.15,b1-.15]}[head];P(q,pw[0],pw[1],pw[2],pw[3],.52,.62,0xffffff);return q};
+ K.sofa=(x0,x1,b0,b1,back,c,t,n)=>{const q=IT(t||'Sofa',n||'');P(q,x0,x1,b0,b1,0,.42,c||0x5b7a99);const bk={b0:[x0,x1,b0,b0+.2],b1:[x0,x1,b1-.2,b1],x0:[x0,x0+.2,b0,b1],x1:[x1-.2,x1,b0,b1]}[back];P(q,bk[0],bk[1],bk[2],bk[3],.42,.82,c||0x5b7a99);return q};
+ K.toilet=(x,b,face,kid,q)=>{q=q||IT(kid?'Bệt vệ sinh trẻ em':'Bệt vệ sinh','');const s=kid?.8:1,d={'x+':[1,0],'x-':[-1,0],'b+':[0,1],'b-':[0,-1]}[face];CY(q,x+d[0]*.1,b+d[1]*.1,0,kid?.3:.4,.18*s,0xffffff,16);const tx=x-d[0]*.12,tb=b-d[1]*.12,hx=d[0]?.09:.2*s,hb2=d[1]?.09:.2*s;P(q,tx-hx,tx+hx,tb-hb2,tb+hb2,0,kid?.55:.8,0xf2f4f6);return q};
+ K.desk=(x0,x1,b0,b1,t,n)=>{const q=IT(t||'Bàn làm việc',n||'');P(q,x0,x1,b0,b1,.71,.75,0xe9e4da);P(q,x0+.03,x0+.07,b0+.03,b1-.03,0,.71,0x8b95a1);P(q,x1-.07,x1-.03,b0+.03,b1-.03,0,.71,0x8b95a1);return q};
+ K.plant=(x,b,s)=>{const q=IT('Cây xanh trong chậu','Cây lọc không khí, không gai, không độc (lưỡi hổ, trầu bà, kim tiền)');CY(q,x,b,0,.4*s,.18*s,0xc96f3b);SP(q,x,.7*s,b,.32*s,0x5dae3b);return q};
+ K.kidWC=(name,bs,bas,zz)=>{const q=IT('Thiết bị '+name,'3 bệt trẻ em có vách ngăn thấp 1,0 m, chậu rửa thấp, vòi sen; nước nóng qua van trộn ≤ 40 °C','wc',[['Bệt trẻ em','3 cái, cao 28–30 cm'],['Chậu rửa','Bàn đá dài 1,3 m, cao 50–55 cm, 3 vòi']]);bs.forEach((b,k)=>{K.toilet(.4,b,'x+',1,q);if(k<2)P(q,.2,.95,b+.33,b+.37,0,1.0,0xdfe7ee)});P(q,.9,2.2,bas[0],bas[1],.5,.55,0xffffff);P(q,.95,2.15,bas[0]+.01,bas[1]-.03,0,.5,0xdfe5ea);return q};
+ return K}
+const FURN=[
+K=>{const {P,CY,IT}=K;
+ {const q=K.tall(.25,.6,.5,3.3,1.0,0xf3dca8,'Tủ giày + ghế thay dép','Tủ 40 ô cao 1,0 m sát tường trái, ghế băng thấp 25 cm phía trước để trẻ tự thay dép','sanh');P(q,.65,.95,.6,3.2,0,.25,0x12a39a)}
+ {const q=K.tall(5.3,7.4,2.9,3.4,1.05,0xffffff,'Quầy lễ tân thấp','Mặt quầy 1,05 m phía phụ huynh, đoạn hạ 0,7 m để trẻ nhìn thấy cô; máy nhận diện khuôn mặt, màn hình gọi tên','sanh');P(q,5.3,7.4,2.86,2.9,.1,.95,0x17284a)}
+ {const q=IT('Thảm tròn sinh hoạt chung','Vòng tròn chào buổi sáng, kể chuyện; ngày lễ cuộn thảm lại làm sân khấu','sanh',[['Đường kính','3,4 m'],['Gối ngồi','10 cái']]);CY(q,3.6,3.7,.03,.05,1.7,0x12a39a,40);for(let k=0;k<10;k++){const a=k/10*Math.PI*2;CY(q,3.6+Math.cos(a)*1.35,3.7+Math.sin(a)*1.35,.05,.2,.2,PAL[k%5],14)}}
+ K.tv(.2,.26,4.0,5.6,1.1,2.0,'Màn hình sảnh','Gọi tên trẻ khi xe tới; hiển thị điện mặt trời, chất lượng không khí, thực đơn');
+ {const q=K.tall(.3,1.05,5.7,7.0,.55,0xffffff,'Góc y tế','Giường 0,7 × 1,8 m, tủ thuốc khóa, rèm kéo; gần cửa ra sân để xử lý nhanh','sanh');P(q,1.3,1.33,5.5,7.1,0,2.0,K.C(0xcfe7f5,{transparent:true,opacity:.7,depthWrite:false}))}
+ K.tall(6.8,7.6,.2,.5,2.0,0xf5b400,'Tủ điện tổng MSB + tủ báo cháy','Hộc tường có cửa khóa; tủ báo cháy trung tâm cạnh tủ điện, có nguồn ưu tiên + ắc quy','dien');
+ K.plant(7.3,6.6,1.2);
+ K.ktable(3.6,9.0,1.2,.6,3);K.ktable(5.4,9.0,1.2,.6,3);K.ktable(4.5,10.9,1.2,.6,3);
+ K.shelf(2.6,6.4,12.05,12.42,1.0,'Tủ đệm ngủ + đồ cá nhân','Tủ thấp 1,0 m chứa đệm ngủ trưa, chăn gối từng trẻ; mặt tủ trưng bày sản phẩm','lop');
+ {const q=K.rug(.3,2.2,7.5,9.8,0xffe29a,'Góc xây dựng','Thảm + kệ khối gỗ, đồ chơi lắp ghép','lop');P(q,.25,.55,7.6,9.6,0,.8,0xf3dca8);for(let k=0;k<4;k++)P(q,.8+k*.3,1.0+k*.3,8.6,8.8,.05,.25+k*.1,PAL[k])}
+ K.tall(6.1,6.5,7.4,8.6,1.4,0xffffff,'Tủ đồ dùng của cô','Hồ sơ trẻ, sổ theo dõi, đồ dùng dạy học; có khóa','lop');
+ K.shelf(2.5,2.85,11.6,12.4,.9,'Góc khoa học','Kính lúp, hạt giống, bể quan sát; cây trồng trong chậu','lop',0xd8eef0);
+ K.kidWC('WC lớp A',[10.6,11.3,12.0],[10.07,10.5]);
+ K.tall(6.8,7.4,9.0,9.6,.9,0xc0c6cc,'Xe đẩy chia cơm inox','Đưa suất ăn từ bếp ra lớp theo lối đi một chiều','bep');
+ {const q=IT('Dãy bàn bếp inox','Cao 0,85 m dọc tường sau; nhận hàng → sơ chế → nấu → chia → rửa','bep',[['Dài','6,1 m'],['Bếp','Bếp từ công nghiệp 2 vùng nấu'],['Hút mùi','Chụp inox → ống lên mái trong hộp kỹ thuật']]);P(q,.3,6.4,13.75,14.28,0,.85,0xd9dde1);P(q,2.6,4.4,13.75,14.28,.85,.9,0x1b1f24);P(q,2.5,4.5,13.65,14.3,1.95,2.45,0xc0c6cc);P(q,4.8,6.0,13.8,14.2,.8,.86,0xaeb6bf)}
+ K.tall(1.5,4.0,12.9,13.4,.85,0xd9dde1,'Bàn sơ chế inox','Tách khu sống – chín; thớt màu riêng theo loại thực phẩm','bep');
+ K.tall(.3,1.0,12.6,13.25,1.9,0xe8edf2,'Tủ lạnh + tủ đông','Lưu mẫu thực phẩm 24 giờ theo quy định','bep');
+ K.tall(6.6,7.6,13.9,14.28,1.8,0xb8bfc8,'Giá inox đồ khô','','bep');
+ {const q=IT('Hồ bóng','Thành mềm cao 0,4 m, bóng nhựa an toàn; vệ sinh định kỳ','vuichoi',[['Kích thước','1,6 × 1,4 m']]);P(q,8.2,9.8,.4,.48,0,.4,0xffc531);P(q,8.2,9.8,1.72,1.8,0,.4,0xffc531);P(q,8.2,8.28,.4,1.8,0,.4,0xffc531);P(q,9.72,9.8,.4,1.8,0,.4,0xffc531);for(let k=0;k<18;k++)K.SP(q,8.45+(k%6)*.23,.32,.65+Math.floor(k/6)*.4,.1,PAL[k%5])}
+ {const q=IT('Tường leo cho trẻ','Bám tay nhựa màu, cao leo ≤ 2,0 m có đệm dưới chân; phía trên là lưới an toàn','vuichoi');P(q,10.3,10.36,.5,3.8,.2,3.0,0xf8e6b0);for(let k=0;k<14;k++)K.SP(q,10.28,.5+(k%4)*.65,.8+Math.floor(k/4)*.8,.06,PAL[k%5])}
+ {const q=IT('Lưới leo + ống trượt thông tầng','Lưới leo nối tầng 1 với tầng 2, ống trượt từ tầng 2 xuống; thuê đơn vị chuyên làm sân chơi trẻ em có chứng nhận','vuichoi');box(q,8.0,10.2,.3,7.0,zb(.4),zb(4.0),K.C(0x8b5cf6,{wireframe:true})).userData.soft=true;const curve=new B.CatmullRomCurve3([new B.Vector3(FX(8.3),4.1,zb(1.6)),new B.Vector3(FX(10.0),3.2,zb(2.4)),new B.Vector3(FX(8.4),1.8,zb(3.4)),new B.Vector3(FX(9.6),0.5,zb(2.0))]);q.add(new B.Mesh(new B.TubeGeometry(curve,40,0.32,10,false),K.C(0xffc531)))}
+ {const q=IT('Thiết bị WC giáo viên','Bệt, lavabo, gương; quạt hút','wc');K.toilet(10.1,6.35,'x-',0,q);P(q,9.0,9.7,6.55,6.9,.78,.84,0xffffff)}
+},
+K=>{const {P,IT}=K;
+ K.ktable(3.6,2.7,1.2,.6,3);K.ktable(5.8,2.7,1.2,.6,3);K.ktable(4.7,4.5,1.2,.6,3);
+ {const q=K.rug(.3,2.3,1.5,3.5,0xcfe8ff,'Góc đọc tiếng Anh','Thảm, kệ sách thấp, gối lười; sách tranh song ngữ','lop');P(q,.25,.5,1.6,3.3,0,.9,0xf3dca8);[[1.2,2.1],[1.8,2.9],[1.0,3.0]].forEach(([x,b],k)=>K.SP(q,x,.2,b,.25,PAL[k+1]))}
+ K.shelf(2.6,5.3,5.55,5.93,1.0,'Tủ đệm ngủ + đồ cá nhân','Tủ thấp 1,0 m; mặt tủ trưng bày','lop');
+ K.tv(3.1,4.7,5.9,5.94,1.25,2.15,'Màn hình tương tác 65"','Bài học tiếng Anh, STEAM; treo cao, dây đi âm tường');
+ K.tall(7.25,7.7,4.4,5.6,1.4,0xffffff,'Tủ đồ dùng của cô','','lop');
+ K.kidWC('WC lớp B',[4.2,4.9,5.6],[3.67,4.08]);
+ K.ktable(3.6,9.0,1.2,.6,3);K.ktable(5.4,9.0,1.2,.6,3);K.ktable(4.5,10.9,1.2,.6,3);
+ K.shelf(2.6,6.4,12.05,12.42,1.0,'Tủ đệm ngủ + đồ cá nhân','','lop');
+ {const q=K.rug(.3,2.2,7.5,9.8,0xffd6c2,'Góc nghệ thuật','Giá vẽ, màu nước, đất nặn','lop');P(q,.4,.9,8.0,8.6,0,1.2,0xf3dca8);P(q,1.2,1.7,8.8,9.4,0,1.2,0xf3dca8)}
+ K.kidWC('WC lớp C',[10.6,11.3,12.0],[10.07,10.5]);
+ K.ktable(2.4,13.3,1.2,.6,2,'Bàn STEAM có bánh xe','Bàn bánh xe khóa được, đổi bố cục theo bài; mặt chống trầy','steam');K.ktable(4.4,13.3,1.2,.6,2,'Bàn STEAM có bánh xe','Bàn bánh xe khóa được','steam');
+ {const q=K.tall(.25,.8,12.7,14.2,.85,0xd8eef0,'Bàn thí nghiệm + bồn rửa','Bồn rửa sâu, vòi cảm ứng; tủ dưới khóa','steam');P(q,.3,.75,13.1,13.6,.8,.86,0xaeb6bf)}
+ K.tall(1.2,5.8,14.0,14.28,1.8,0xf3dca8,'Tủ khóa dụng cụ STEAM','Robot, bộ lắp ghép, cảm biến; có khóa','steam');
+ K.rug(5.9,7.4,12.9,14.0,0xeaf4ff,'Thảm robot','Lập trình không màn hình (robot đi theo ô)','steam');
+ K.tv(2.6,4.6,12.56,12.6,1.0,2.0,'Bảng tương tác STEAM','');
+},
+K=>{const {P,IT}=K;
+ {const q=IT('Thiết bị 2 WC nam / nữ','Mỗi WC: bệt, lavabo; dùng chung cho tầng 3','wc');K.toilet(.7,12.15,'b-',0,q);K.toilet(1.85,12.15,'b-',0,q);P(q,.25,.55,11.0,11.5,.78,.84,0xffffff);P(q,2.05,2.35,11.0,11.5,.78,.84,0xffffff)}
+ K.tall(9.6,10.3,1.6,2.2,2.0,0x2b2f36,'Tủ mạng 42U + UPS','Switch, đầu ghi camera, UPS; quạt hút, khóa','dien');K.tall(9.9,10.35,3.0,4.0,2.0,0xc9ced4,'Kệ kho','','tang3');
+ if(t3==='open'){const q=IT('Hộp ổ điện + mạng chờ sẵn','Âm sàn, nắp kim loại; sau này kê bàn làm việc hoặc thiết bị gym','tang3');[[2.5,4],[5,4],[2.5,7.5],[5,7.5],[3.8,11.5]].forEach(([x,b])=>P(q,x-.12,x+.12,b-.12,b+.12,.03,.05,0x8b95a1))}
+ if(t3==='gym'){{const q=IT('Sàn đệm tập','Thảm EVA/cao su dày 40 mm; cần thêm sàn nổi cách âm để không ồn xuống lớp tầng 2','tang3');[[.4,3.8,1.6,5.0,0x6dbe45],[3.9,7.4,1.6,5.0,0x4f8fd6],[.4,3.8,5.1,8.6,0xffc531],[3.9,7.4,5.1,8.6,0xe85d04]].forEach(a=>P(q,a[0],a[1],a[2],a[3],.03,.07,a[4]))}
+  {const q=IT('Tường leo gym kids','Bám tay màu, đệm dày dưới chân','tang3');P(q,.2,.28,2,6,.2,3.0,0xf8e6b0);for(let k=0;k<12;k++)K.SP(q,.3,.6+(k%4)*.6,2.4+Math.floor(k/4)*1.2,.07,PAL[k%5])}
+  {const q=IT('Hồ bóng','','tang3');P(q,5.5,7.2,6.6,6.68,0,.45,0xe85d04);P(q,5.5,7.2,8.32,8.4,0,.45,0xe85d04);P(q,5.5,5.58,6.6,8.4,0,.45,0xe85d04);P(q,7.12,7.2,6.6,8.4,0,.45,0xe85d04);for(let k=0;k<15;k++)K.SP(q,5.75+(k%5)*.3,.35,6.9+Math.floor(k/5)*.5,.12,PAL[k%5])}
+  {const q=IT('Bạt nhún có lưới quây','Đường kính 1,6 m, lưới cao 1,5 m','tang3');K.CY(q,2.2,7.2,0,.4,.8,0x17284a,24);K.CY(q,2.2,7.2,.4,1.9,.8,K.C(0x9fd0ef,{transparent:true,opacity:.25,depthWrite:false}),24)}
+  K.tall(1.5,4.5,3.3,3.45,.25,0xb98b56,'Cầu thăng bằng','','tang3');
+  {const q=IT('Tủ đồ · ghế thay giày','Tủ ô cho từng trẻ, ghế băng thấp','tang3');P(q,2.6,6.4,9.55,9.95,0,1.2,0xf3dca8);P(q,2.6,6.4,9.05,9.35,0,.3,0x12a39a)}
+  K.tall(2.6,3.0,10.2,12.3,2.0,0xc9ced4,'Kệ kho dụng cụ','','tang3');K.sofa(.5,2.9,13.9,14.3,'b1',0x5b7a99,'Ghế chờ phụ huynh','');K.sofa(3.4,5.8,13.9,14.3,'b1',0x5b7a99,'Ghế chờ phụ huynh','');K.tall(1.2,2.4,13.1,13.6,.45,0xb98b56,'Bàn trà','','tang3')}
+ if(t3==='office'){[[2.5,3.9],[5.3,6.7]].forEach(([b0,b1])=>{const q=IT('Dãy bàn làm việc 8 chỗ','Bàn đôi, mỗi chỗ 1,4 × 0,7 m; ổ điện sàn + mạng dưới bàn','tang3');P(q,1.0,6.6,b0,b1,.71,.75,0xe9e4da);P(q,1.0,6.6,(b0+b1)/2-.01,(b0+b1)/2+.01,.75,1.1,0xc9d6e3);for(let k=0;k<4;k++){const x=1.7+k*1.4;[b0-.35,b1+.35].forEach(b=>K.CY(q,x,b,0,.47,.24,0x2b2f36,14))}});
+  K.tall(2.6,6.4,9.55,9.95,1.2,0xe9e4da,'Tủ hồ sơ','','tang3');{const q=IT('Pantry','Bồn rửa, tủ lạnh, máy pha cà phê; bàn đứng','tang3');P(q,2.6,6.4,12.05,12.45,0,.9,0xd9dde1);P(q,3.6,5.2,10.8,11.4,0,1.05,0xb98b56)}
+  {const q=IT('Phòng họp 8 người','Bàn 3,6 × 0,7 m, màn hình 75", vách kính cách âm','tang3');P(q,1.4,5.0,13.05,13.75,.71,.75,0xe9e4da);for(let k=0;k<4;k++){const x=1.85+k*.9;[12.8,14.0].forEach(b=>K.CY(q,x,b,0,.47,.2,0x2b2f36,14))}P(q,.2,.26,12.9,14.1,1.0,1.9,0x1b1f24)}}
+ if(t3==='meet'){K.tall(1.0,7.0,1.5,2.7,.3,0xb98b56,'Bục sân khấu thấp','Cao 0,3 m, mép bo, có dốc nhỏ','tang3');K.tv(2.4,5.4,1.5,1.55,1.0,2.9,'Màn chiếu / LED','');
+  {const q=IT('Ghế hội trường ~40 chỗ','Ghế xếp có liên kết hàng; lối đi giữa 1,2 m','tang3',[['Số ghế','40 (5 hàng × 8)']]);for(let r2=0;r2<5;r2++)for(let k=0;k<8;k++){const x=1.0+k*.8+(k>=4?.6:0),b=3.6+r2*.95;P(q,x-.22,x+.22,b-.22,b+.22,.42,.46,0x17284a);P(q,x-.22,x+.22,b+.18,b+.22,.46,.85,0x17284a)}}
+  K.tall(2.6,3.0,10.2,12.3,2.0,0xc9ced4,'Kệ kho bàn ghế','','tang3');K.sofa(.5,2.9,13.9,14.3,'b1',0x5b7a99,'Ghế phòng chờ','');K.tall(3.4,4.6,13.2,13.8,.45,0xb98b56,'Bàn trà','','tang3')}
+},
+K=>{const {P,IT}=K;
+ K.bed(2.9,4.7,3.75,5.75,'b1','Giường đôi 1,8 × 2,0 m');K.tall(2.45,2.85,5.3,5.72,.5,0xb98b56,'Tab đầu giường','');K.tall(4.75,5.15,5.3,5.72,.5,0xb98b56,'Tab đầu giường','');
+ K.tall(.25,.85,1.4,3.5,2.2,0xe9e4da,'Tủ quần áo âm tường','Cánh lùa, cao kịch trần');K.tall(6.9,7.7,2.2,3.2,.75,0xe9e4da,'Bàn trang điểm','');
+ {const q=IT('Thiết bị WC vợ chồng','Bệt, lavabo, sen tắm vách kính','wc');K.toilet(.45,5.25,'x+',0,q);P(q,1.4,2.3,3.66,4.1,.8,.86,0xffffff);P(q,.2,1.2,4.55,4.6,0,2.0,K.C(0x9fd0ef,{transparent:true,opacity:.35,depthWrite:false}))}
+ K.tall(.25,.85,5.9,6.9,2.2,0xd9d3c7,'Tủ âm · kho','Kệ đồ, vali, chăn màn');
+ K.tv(7.72,7.76,7.4,8.9,1.0,1.8,'Tivi phòng sinh hoạt','');K.sofa(5.6,6.3,7.1,8.9,'x0',0x5b7a99,'Sofa','');K.tall(6.45,7.0,7.6,8.4,.4,0xb98b56,'Bàn trà','');K.desk(.3,1.9,7.1,7.7,'Góc học bài','');
+ {const q=IT('Thiết bị WC chung','Bệt, lavabo, sen tắm','wc');K.toilet(.45,11.85,'x+',0,q);P(q,1.95,2.35,10.3,11.1,.8,.86,0xffffff);P(q,1.3,1.33,11.4,12.45,0,2.0,K.C(0x9fd0ef,{transparent:true,opacity:.35,depthWrite:false}))}
+ K.bed(.3,2.3,13.35,14.3,'x0','Giường đơn 1,0 × 2,0 m');K.desk(2.5,3.8,12.65,13.2,'Bàn học','');K.tall(3.25,3.85,10.4,12.3,2.2,0xe9e4da,'Tủ quần áo','');
+ K.bed(6.4,7.6,12.2,14.25,'b1','Giường 1,2 × 2,0 m');K.desk(4.1,5.5,13.75,14.28,'Bàn học','');K.tall(4.0,4.6,10.6,12.4,2.2,0xe9e4da,'Tủ quần áo','');K.rug(4.8,6.2,10.4,12.0,0xcfe8ff,'Thảm chơi','');
+ K.tall(9.75,10.35,1.6,4.0,2.2,0xe9e4da,'Tủ áo · kho','');
+},
+K=>{const {P,IT}=K;
+ {const q=IT('Bàn thờ 2 tầng','Gỗ tự nhiên; đặt sát tường giữa hướng ra mặt tiền, tránh dưới dầm','tang5',[['Tầng dưới','2,1 × 0,57 × cao 1,15 m'],['Tầng trên','1,3 × 0,37 m']]);P(q,2.85,4.95,4.35,4.92,0,1.15,0x8a3b1e);P(q,3.25,4.55,4.55,4.92,1.15,1.75,0x9b4a26);P(q,3.7,4.1,4.6,4.8,1.75,1.95,0xd4a017)}
+ {const q=IT('Bàn trà + chiếu ngồi','','tang5');P(q,3.2,4.6,2.4,3.0,0,.4,0xb98b56);P(q,2.7,5.1,1.9,3.5,.02,.03,0xd9c08a)}
+ K.tall(9.75,10.35,1.6,4.0,2.0,0x8a3b1e,'Tủ đồ thờ','Đồ lễ, hương, sớ','tang5');
+ {const q=IT('Bếp phụ','Bồn rửa, bếp điện 2 vùng, lò vi sóng; chuẩn bị đồ nướng BBQ','tang5');P(q,.25,.85,5.9,8.6,0,.85,0xe9e4da);P(q,.3,.8,6.4,7.0,.85,.88,0x1b1f24);P(q,.3,.8,7.6,8.2,.8,.86,0xaeb6bf)}
+ K.tall(.25,.95,5.1,5.8,1.8,0xe8edf2,'Tủ lạnh','','tang5');
+ {const q=IT('Bàn ăn 6 chỗ','','tang5');P(q,1.6,3.2,6.4,7.6,.72,.76,0xb98b56);[[1.9,6.15],[2.9,6.15],[1.9,7.85],[2.9,7.85],[1.35,7.0],[3.45,7.0]].forEach(([x,b])=>K.CY(q,x,b,0,.46,.2,0x8b6a4a,12))}
+ K.sofa(5.6,6.3,7.0,8.8,'x0',0x12a39a,'Sofa phòng gia đình','');K.tv(7.72,7.76,7.2,8.6,1.0,1.8,'Tivi','');
+ {const q=IT('Thiết bị WC · giặt sấy','Bệt, lavabo, sen tắm; máy giặt + máy sấy chồng','wc');K.toilet(.45,11.85,'x+',0,q);P(q,1.95,2.35,10.3,11.1,.8,.86,0xffffff);P(q,1.6,2.3,11.75,12.4,0,1.75,0xe8edf2);P(q,.2,1.1,11.42,11.46,0,2.0,K.C(0x9fd0ef,{transparent:true,opacity:.35,depthWrite:false}))}
+ {const q=IT('Giàn lam gỗ + mái bạt kéo','Cột + lam 50 × 150 mm; mái bạt kéo che mưa nắng khi ăn; dây leo (chanh leo, hoa giấy)','tang5',[['Phủ','5,2 × 5,0 m']]);[[2.6,9.7],[7.5,9.7],[2.6,14.3],[7.5,14.3]].forEach(([x,b])=>P(q,x-.06,x+.06,b-.06,b+.06,0,2.9,0xb98b56));for(let x=2.5;x<7.7;x+=.35)P(q,x,x+.08,9.5,14.5,2.75,2.9,0xb98b56)}
+ {const q=IT('Bàn ăn ngoài trời 8 chỗ','Gỗ nhựa chịu nắng mưa','tang5');P(q,3.6,6.2,10.4,11.4,.72,.78,0xb98b56);for(let k=0;k<4;k++){const x=3.9+k*.65;[10.05,11.75].forEach(b=>K.CY(q,x,b,0,.46,.2,0x8b6a4a,12))}}
+ {const q=IT('Quầy BBQ','Mặt đá, bếp nướng điện hoặc gas có van an toàn, bồn rửa; xa tấm pin, có bình chữa cháy','tang5',[['Dài','3,0 m']]);P(q,4.6,7.6,13.6,14.25,0,.9,0x8d8f91);P(q,5.2,6.2,13.7,14.15,.9,1.05,0x1b1f24);P(q,6.6,7.3,13.7,14.15,.86,.9,0xaeb6bf)}
+ {const q=IT('Góc suy nghĩ','Ghế nằm, kệ bonsai, đèn đọc sách; nhìn ra ruộng phía sau','tang5');P(q,.5,3.0,13.0,14.2,0,.45,0xf2c38b);P(q,.6,2.9,13.05,13.3,.45,.8,0xe0a96b);P(q,3.4,4.2,13.9,14.25,0,1.0,0xb98b56)}
+ [[.6,12.75],[3.3,12.9],[2.7,10],[7.3,10.2]].forEach(([x,b])=>K.plant(x,b,1.3));
+ {const q=IT('Thang thép lên mái','Thang cố định có lồng bảo vệ; lên bảo trì pin, bồn nước, bơm nhiệt','mai');P(q,7.55,7.6,11.4,11.45,0,3.5,0x3b4652);P(q,7.55,7.6,11.85,11.9,0,3.5,0x3b4652);for(let h=.3;h<3.4;h+=.3)P(q,7.55,7.6,11.45,11.85,h,h+.03,0x3b4652)}
+}];
+function buildLevel(i){let L=LV[i];if(!L){L={g:new B.Group(),ext:new B.Group(),int:new B.Group(),rooms:{}};L.g.name=FN[i];L.ext.name=FN[i]+' – sàn, cột, tường bao';L.int.name=FN[i]+' – phòng, cửa, nội thất';L.g.add(L.ext,L.int);scene.add(L.g);LV[i]=L}else{clearG(L.ext);clearG(L.int);L.rooms={}}
+ DOM='f'+i;L.parts=L.ext;slabOf(i,L);colsOf(i,L);extOf(i,L);L.parts=L.int;platesOf(i,L);PART(i).forEach(w=>wallRun(L,i,w[0],w[1],w[2],w[3],w[4],w[5]));coreOf(i,L);FURN[i](kit(i,L));DOM='shell'}
+for(let i=0;i<5;i++)buildLevel(i);
+/* ---------- MEP ---------- */
+DOM='shell';const I=(t,n,z,rows)=>nfo({t,n,z,rows,c:'Điện nước',kind:'mep'});
+pipe(mep,[[.35,-.7,zb(5.7)],[.35,18.6,zb(5.7)]],0x7a4b1e,.08,I('Trục thoát WC 1 · Φ110','uPVC Φ110 + ống thông hơi Φ60 lên mái, đi trong hộp sát tường trái; nhận WC lớp B, WC vợ chồng tầng 4','wc',[['Dài','~19 m']]));
+pipe(mep,[[.35,-.7,zb(12.2)],[.35,18.6,zb(12.2)]],0x7a4b1e,.08,I('Trục thoát WC 2 · Φ110','Nhận WC lớp A, lớp C, WC tầng 3, tầng 4, tầng 5','wc',[['Dài','~19 m']]));
+pipe(mep,[[.35,-.7,zb(12.2)],[.35,-.7,zb(5.7)],[.35,-.7,2.6],[1.2,-.7,1.6]],0x7a4b1e,.08,I('Ống thoát ngang dưới nền → bể phốt','uPVC Φ110 dốc ≥ 2%, có hố ga kiểm tra ở chỗ đổi hướng','wc'));pipe(mep,[[1.45,-.7,1.0],[1.45,-.7,-.6]],0x7a4b1e,.08,I('Ống sau bể phốt ra cống chung','Có hố ga cuối trước khi ra cống làng','wc'));
+pipe(mep,[[9.2,0,zb(6.4)],[9.2,-.6,zb(6.4)],[9.2,-.6,zb(.3)],[2.6,-.6,2.4]],0x7a4b1e,.05,I('Ống thoát WC giáo viên','Φ90 đi dưới nền tới bể phốt','wc'));
+box(mep,.3,2.6,-2.0,-.25,.4,2.6,mat(0x9c6b3e,{transparent:true,opacity:.55}),I('Bể phốt 3 ngăn','Dưới làn xe nên nắp loại chịu tải; xe hút đỗ ngoài đường','wc',[['Kích thước','2,3 × 2,2 × sâu 1,75 m'],['Dung tích','~7–8 m³ hữu ích']]));label(mep,'Bể phốt 3 ngăn',1.45,-.6,1.5,null,'tech','tech');
+box(mep,3.5,7.5,-1.7,-.25,4,6,mat(0x1f78d1,{transparent:true,opacity:.4}),I('Bể nước mưa ngầm','Gom nước từ mái và mái vòm, tưới vườn, bàn chơi nước; ống tràn ra cống','san',[['Kích thước','4,0 × 2,0 × sâu 1,45 m'],['Dung tích','~8 m³ hữu ích']]));label(mep,'Bể nước mưa ~8 m³',5.5,-.5,5,null,'tech','tech');
+pipe(mep,[[.15,6.4,.32],[.15,-.4,.32],[3.6,-.4,4.4]],0x38a3d1,.05,I('Ống nước mưa mái vòm','Φ90 theo cột thép xuống bể ngầm','san'));pipe(mep,[[10.45,6.4,.32],[10.45,-.4,.32],[7.4,-.4,4.4]],0x38a3d1,.05,I('Ống nước mưa mái vòm','Φ90 theo cột thép xuống bể ngầm','san'));pipe(mep,[[.5,H[5],zf+.2],[.5,-.4,zf+.2],[3.6,-.4,5.8]],0x38a3d1,.05,I('Ống nước mưa mái nhà','Φ110 đi trong hộp mặt tiền xuống bể ngầm','mai'));
+pipe(mep,[[10.3,.4,.05],[10.3,-.5,.05],[10.3,-.5,zb(13.9)],[10.3,18.9,zb(13.9)],[9.3,18.9,zb(2.6)]],0x1f78d1,.05,I('Ống cấp nước lên bồn mái','PPR D32 từ đồng hồ → bơm tăng áp + lọc tổng → bồn mái','dien',[['Dài','~45 m']]));
+pipe(mep,[[9.0,18.2,zb(2.6)],[10.0,18.2,zb(13.6)],[10.0,.6,zb(13.6)]],0x1f78d1,.045,I('Trục cấp nước lạnh xuống các tầng','PPR D32 trong hộp kỹ thuật, mỗi tầng một van khóa','dien'));
+pipe(mep,[[9.2,18.3,zb(8.2)],[10.15,18.3,zb(13.75)],[10.15,.6,zb(13.75)]],0xd1341f,.04,I('Trục nước nóng','PPR PN20 bọc cách nhiệt từ bơm nhiệt; tới WC trẻ qua van trộn ≤ 40 °C','dien'));
+for(let i=0;i<5;i++){const y=H[i]+2.95;pipe(mep,[[10.0,y,zb(13.6)],[.75,y,zb(13.6)],[.75,y,zb(3.8)]],0x1f78d1,.03,I('Nhánh cấp nước lạnh '+FN[i],'PPR D25 đi trên trần tới các WC sát tường trái','dien'));if(i!==2)pipe(mep,[[10.15,y+.12,zb(13.75)],[.95,y+.12,zb(13.75)],[.95,y+.12,zb(3.8)]],0xd1341f,.025,I('Nhánh nước nóng '+FN[i],'PPR PN20 D20 bọc cách nhiệt','dien'))}
+box(mep,6.6,7.6,-.8,-.2,zb(12.8),zb(13.6),mat(0x9ca3af),I('Bể tách mỡ inox','Dưới chậu rửa bếp; vớt mỡ hằng tuần','bep'));pipe(mep,[[7.6,-.5,zb(13.2)],[10.45,-.5,zb(13.2)],[10.45,-.5,-.6]],0x6b7280,.06,I('Ống thoát bếp → cống','Φ90 dưới nền, đi riêng không qua bể phốt','bep'));label(mep,'Bể tách mỡ → cống',7.1,.2,zb(13.2),null,'tech','tech');
+const yel=mat(0xf5b400);cyl(mep,-.6,-1.2,0,7,.12,mat(0x8a8f96));pipe(mep,[[-.6,6.6,-1.2],[.25,1.6,-.2]],0x333333,.025,I('Cáp điện lực vào nhà','Cáp 3 pha từ cột điện tới công tơ ở trụ cổng trái','dien'));box(mep,0,.5,.9,1.6,-.25,-.12,yel,I('Công tơ điện 3 pha','Ở trụ cổng trái','dien'));label(mep,'Công tơ · đồng hồ nước',5.3,3.4,-.6,null,'tech','tech');
+pipe(mep,[[.25,-.3,-.1],[7.15,-.3,zb(.4)],[7.15,.4,zb(.4)]],0xe0a100,.04,I('Cáp tổng công tơ → tủ MSB','Cu/XLPE 4 × 25 mm² (tạm tính) đi ống ngầm dưới sân','dien'));box(mep,6.7,7.65,.3,2.1,zb(.25),zb(.55),yel,I('Tủ điện tổng MSB','Sảnh tầng 1, có khóa; nhận lưới + điện mặt trời','dien'));label(mep,'Tủ điện tổng (sảnh)',7.2,2.6,zb(.4),null,'tech','tech');
+pipe(mep,[[7.2,3.4,zb(.55)],[7.6,3.4,zb(13.4)],[10.0,3.4,zb(13.4)]],0xe0a100,.035,I('Cáp trục MSB → hộp kỹ thuật','Đi trên trần tầng 1','dien'));box(mep,9.95,10.35,0,H[5]+.3,zb(13.3),zb(13.5),yel,I('Trục cáp điện','Máng cáp đứng trong hộp kỹ thuật, ngăn cháy tại mỗi sàn','dien'));
+for(let i=0;i<5;i++)box(mep,9.6,10.3,H[i]+1.2,H[i]+1.9,zb(13.25),zb(13.32),mat(0xff8f00),I('Tủ điện TĐ-T'+(i+1),'MCB tổng + RCBO 30 mA cho mạch khu trẻ','dien'));
+label(mep,'Hộp kỹ thuật: điện, cấp nước, hút mùi',10,9.3,zb(13.8),null,'tech','tech');label(mep,'Trục thoát WC 1',.35,9.2,zb(5.7),null,'tech','tech');label(mep,'Trục thoát WC 2',.35,12.6,zb(12.2),null,'tech','tech');
+pipe(mep,[[4,H[5]+.5,zb(5)],[9.8,H[5]+.5,zb(13.4)]],0xe0a100,.03,I('Cáp DC pin mặt trời → inverter','','mai'));box(mep,8.2,10.2,H[5],H[5]+.8,zb(9.4),zb(10.4),mat(0xfff0b3),I('Inverter hòa lưới','~10 kW, đặt trên mái có mái che, thông gió','mai'));label(mep,'Pin mặt trời → inverter → tủ tổng',5,H[5]+1.4,zb(6),null,'tech','tech');
+box(mep,8.1,10.1,0,H[5]+1.4,zb(4.2),zb(5.8),mat(0xff8f00,{transparent:true,opacity:.18,depthWrite:false}),I('Giếng thang máy','Nguồn 3 pha riêng từ MSB, bộ cứu hộ ARD','thangmay'));
+cyl(mep,8.6,zb(2.6),H[5],H[5]+1.6,.6,mat(0x9ec5e8,{transparent:true,opacity:.7}),I('Bồn nước mái 1,5 m³','','mai'));cyl(mep,9.9,zb(2.6),H[5],H[5]+1.6,.6,mat(0x9ec5e8,{transparent:true,opacity:.7}),I('Bồn nước mái 1,5 m³','','mai'));label(mep,'Bồn mái 2 × 1,5 m³',9.25,H[5]+2.2,zb(2.6),null,'tech','tech');
+box(mep,.3,.9,1.4,2.2,zb(.3),zb(.45),mat(0xe11d48),I('Tủ báo cháy trung tâm','Nguồn ưu tiên + ắc quy; truyền tin báo cháy theo quy định PCCC','dien'));
+/* ---------- STRUCTURE ---------- */
+const colM=mat(0x4b5563),beamM=mat(0x8b95a1),capM=mat(0x9aa3ad),pileM=mat(0xb8bfc6),slabG=mat(0xb8bfc8,{transparent:true,opacity:.25,depthWrite:false});
+AXN.forEach(([x,a])=>AYN.forEach(([b,n])=>{const terr=x<1&&b>12;const top=terr?H[4]+1.4:H[5];const z=zb(b),v=.25*.4*(H[2]+.6)+.22*.3*(top-H[2]);
+ const q=grpI(str,nfo({t:'Cột '+a+n+' (tầng 1 → mái)',kind:'colS',c:'Kết cấu',z:'ketcau',n:'Tầng 1–2: 250 × 400; tầng 3–5: 220 × 300 (sơ bộ)',rows:[['Cao','~'+fmt(top+.6,1)+' m (từ mặt đài)'],['Bê tông','~'+fmt(v,2)+' m³'],['Thép','~'+Math.round((H[2]+.6)*19+(top-H[2])*12.5)+' kg']]}));box(q,x-.125,x+.125,-.6,H[2],z-.2,z+.2,colM);box(q,x-.11,x+.11,H[2],top,z-.15,z+.15,colM);
+ const pq=grpI(str,nfo({t:'Đài + 2 cọc dưới cột '+a+n,kind:'pile',c:'Kết cấu',z:'ketcau',n:'Cọc ép BTCT 250 × 250 hoặc ly tâm D300; chiều dài theo khoan địa chất (mô hình giả định 8,5 m)',rows:[['Đài','~1,0 × 1,0 × 0,7 m, thép Φ16 a150 2 lớp'],['Cọc','2 cọc · 4Φ16, đai Φ6']]}));box(pq,Math.max(x-.5,-.1),Math.min(x+.5,W+.1),-1.5,-.8,z-.5,z+.5,capM);[-.25,.25].forEach(dz=>cyl(pq,x,z+dz,-10,-1.5,.15,pileM,null,10))}));
+for(let i=1;i<=5;i++){AYN.forEach(([b,n])=>{const z=zb(b);const q=grpI(str,nfo({t:'Dầm ngang trục '+n+' · sàn '+(i<5?FN[i]:'mái'),kind:'beam',c:'Kết cấu',z:'ketcau',n:'Nhịp A–B 7,8 m không cột giữa + nhịp B–C 2,8 m',rows:[['Tiết diện','250 × 600 (hoặc dầm bẹt + sàn dày)'],['Thép','4Φ20 dưới, 3Φ18 trên (sơ bộ)'],['Bê tông','~'+fmt(.25*.48*W,2)+' m³']]}));if(i===5&&b>12){box(q,7.8,W,H[5]-.5,H[5]-.12,z-.11,z+.11,beamM);return}box(q,0,W,H[i]-.6,H[i]-.12,z-.12,z+.12,beamM)});
+ AXN.forEach(([x,a])=>{const z1=(i===5&&x<8)?zb(9.5):zr;const q=grpI(str,nfo({t:'Dầm dọc trục '+a+' · sàn '+(i<5?FN[i]:'mái'),kind:'beam',c:'Kết cấu',z:'ketcau',n:'Dầm phụ nhịp 3,4–3,6 m',rows:[['Tiết diện','220 × 400 (sơ bộ)'],['Thép','3Φ16 dưới, 2Φ16 trên']]}));box(q,x-.11,x+.11,H[i]-.45,H[i]-.12,zf,z1,beamM)});if(i<5)box(str,0,W,H[i]-.12,H[i],zf,zr,slabG)}
+{const q=grpI(str,nfo({t:'Giằng móng',kind:'beam',c:'Kết cấu',z:'ketcau',n:'Nối các đài cọc theo 2 phương, đỡ tường tầng 1',rows:[['Tiết diện','300 × 500'],['Thép','3Φ18 trên, 3Φ18 dưới, đai Φ8 a150'],['Tổng dài','~96 m']]}));AYN.forEach(([b])=>box(q,0,W,-1.0,-.6,zb(b)-.15,zb(b)+.15,capM));AXN.forEach(([x])=>box(q,x-.15,x+.15,-1.0,-.6,zf,zr,capM))}
+box(str,0,8,-.3,-.12,0,3,mat(0x9aa3ad,{transparent:true,opacity:.6}),nfo({t:'Sàn làn xe chịu tải',kind:'slab',c:'Kết cấu',z:'san',A:24,n:'Bê tông 180 mm trên nền đầm chặt, thép Φ10 a200 2 lớp'}));
+{const q=grpI(str,nfo({t:'Khung thép mái vòm',kind:'beam',c:'Kết cấu',z:'vom',n:'2 cột thép góc + dàn mặt trước vượt 10,6 m; móng cột riêng'}));[.15,10.45].forEach(x=>{box(q,x-.11,x+.11,-1.2,6.5,.2,.42,steelS);box(q,x-.5,x+.5,-1.5,-.9,0,.8,capM)});box(q,0,W,5.75,6.5,.22,.42,steelS)}
+label(str,'Nhịp 7,8 m không cột giữa · dầm ~250×600',3.9,H[2]-.3,zb(7.2),null,'tech','str');label(str,'Cột 250×400 (T1–T2), 220×300 (T3–T5)',.2,5.8,zb(3.6),null,'tech','str');label(str,'Đài + 2 cọc mỗi cột, dài theo địa chất',4,-2.4,zb(10.8),null,'tech','str');label(str,'Dàn thép mái vòm 10,6 m',5.3,7.1,.3,null,'tech','str');
+/* ---------- kích thước ---------- */
+DOM='ground';const dm=new B.LineBasicMaterial({color:0x17284a});
+function dimSeg(x0,y0,z0,x1,y1,z1,txt,tk){const a=new B.Vector3(FX(x0),y0,z0),b=new B.Vector3(FX(x1),y1,z1);dims.add(new B.Line(new B.BufferGeometry().setFromPoints([a,b]),dm));const d=b.clone().sub(a).normalize(),n=tk||(Math.abs(d.y)>.5?new B.Vector3(.25,0,0):new B.Vector3(0,.25,0));[a,b].forEach(p=>dims.add(new B.Line(new B.BufferGeometry().setFromPoints([p.clone().sub(n),p.clone().add(n)]),dm)));const o=label(dims,txt,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,null,'dim','dim');return o}
+dimSeg(0,.05,-1.0,W,.05,-1.0,'Mặt tiền 10,60 m');dimSeg(1.8,2.65,-.4,8.0,2.65,-.4,'Cổng 6,20 m');dimSeg(W+.9,.05,0,W+.9,.05,YD,'Sân 6,25 m');dimSeg(W+.9,.05,YD,W+.9,.05,LD-.05,'Nhà 14,50 m');dimSeg(W+1.8,.05,0,W+1.8,.05,LD,'Sâu ~20,75 m');dimSeg(0,.05,zr+.9,7.8,.05,zr+.9,'7,80 m');dimSeg(7.8,.05,zr+.9,W,.05,zr+.9,'2,80 m');
+{const x=W+1.0,z=zf+1.2;dims.add(new B.Line(new B.BufferGeometry().setFromPoints([new B.Vector3(FX(x),0,z),new B.Vector3(FX(x),H[5]+.9,z)]),dm));H.forEach((h,i)=>{dims.add(new B.Line(new B.BufferGeometry().setFromPoints([new B.Vector3(FX(x)-.3,h,z),new B.Vector3(FX(x)+.3,h,z)]),dm));label(dims,(i===0?'±0,00':'+'+fmt(h,2))+(i<5?' · sàn '+FN[i]:' · mái'),x+.2,h+.15,z,null,'dim','dim')});label(dims,'+18,60 đỉnh tường mái',x+.2,H[5]+1.05,z,null,'dim','dim')}
+/* ---------- state ---------- */
+const ghost=new B.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.1,depthWrite:false});ghost.clippingPlanes=[PV];
+let mode='out',curF=0,cutH=1.6,secOn=false,secX=5.3,lblOn=true,dimOn=false,measOn=false,vomOn=true,ghostOn=false;const EX=5.2;
+const swapGhost=on=>{LV.forEach(L=>L.ext.traverse(o=>{if(!o.isMesh)return;if(on){if(!o.userData.m0)o.userData.m0=o.material;o.material=ghost}else if(o.userData.m0)o.material=o.userData.m0}));ghostOn=on};
+const LEG={mep:[['#7a4b1e','Thoát nước WC'],['#1f78d1','Cấp nước lạnh'],['#d1341f','Nước nóng'],['#6b7280','Thoát bếp'],['#38a3d1','Nước mưa'],['#f5b400','Điện, tủ điện']],str:[['#4b5563','Cột'],['#8b95a1','Dầm, giằng'],['#b8bfc6','Cọc, đài']]};
+const _wp=new B.Vector3();
+function applyLabels(){labels.forEach(o=>{const cat=o.userData.cat;let vis=lblOn||cat==='meas'||cat==='dim';let p=o.parent;while(p&&vis){if(!p.visible)vis=false;p=p.parent}
+ if(vis){if(cat==='room')vis=(mode==='fl'&&o.userData.f===curF)||(mode==='ex'&&o.userData.area>=9);else if(cat==='ext')vis=mode==='out';else if(cat==='tech')vis=mode==='mep';else if(cat==='str')vis=mode==='str';else if(cat==='floor')vis=mode==='ex';else if(cat==='yard')vis=mode==='out'&&host.clientWidth>=600}
+ if(vis&&o.userData.planes){o.getWorldPosition(_wp);if(o.userData.planes.some(pl=>pl.distanceToPoint(_wp)<0))vis=false}o.visible=vis;o.element.style.display=vis?'':'none'})}
+function applyState(){const fl=mode==='fl',ex=mode==='ex',mp=mode==='mep',st=mode==='str';
+ LV.forEach((L,i)=>{L.g.visible=!st&&!(fl&&curF<5&&i>curF);L.g.position.y=ex?i*EX:0;L.int.visible=!mp});
+ shell.visible=mode==='out'||fl;vom.visible=(mode==='out'||fl)&&vomOn;yard.visible=!st;ground.visible=!st;nb.forEach(b=>b.visible=mode==='out');mep.visible=mp;str.visible=st;dims.visible=dimOn&&!ex;
+ if(mp!==ghostOn)swapGhost(mp);
+ PS.constant=BIG;PF.forEach(p=>p.constant=BIG);if(fl&&curF<5){const h=H[curF]+cutH;PS.constant=h;PF[curF].constant=h}if(ex)PF.forEach((p,i)=>p.constant=i*EX+H[i]+1.3);PV.constant=secOn?-(W-secX):BIG;
+ scene.updateMatrixWorld(true);applyLabels();ui();if(SEL){let v=true,q=SEL;while(q){if(!q.visible){v=false;break}q=q.parent}if(v){const inf=SEL.userData.info;highlight(SEL,inf&&inf.kind==='room')}else highlight(null)}}
+function ui(){document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$("cFl").hidden=mode!=='fl';$("cSec").hidden=!secOn;$("cMeas").hidden=!measOn;
+ document.querySelectorAll('#flBtns button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fl===curF));$("t3sel3d").hidden=!(mode==='fl'&&curF===2);
+ const fh=curF<5?H[curF+1]-H[curF]:3.6;$("cut").max=fh.toFixed(2);$("cut").value=cutH;$("cutV").textContent=fmt(cutH,2)+' m';$("cut").disabled=curF>=5;
+ $("tSec").setAttribute('aria-pressed',secOn);$("tDim").setAttribute('aria-pressed',dimOn);$("tMeas").setAttribute('aria-pressed',measOn);$("tLbl").setAttribute('aria-pressed',lblOn);
+ const lg=LEG[mode];$("leg3d").hidden=!lg;if(lg)$("leg3d").innerHTML=lg.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+ $("bGate").hidden=$("bVom").hidden=$("gSep").hidden=!(mode==='out'||mode==='fl')}
+/* camera */
+let tw=null;const asp=()=>{const a=cam.aspect||1.6;return a<1.25?Math.pow(1.25/a,.72):1};
+function goCam(p,t,ms){tw={p0:cam.position.clone(),t0:ctl.target.clone(),p1:new B.Vector3(...p),t1:new B.Vector3(...t),s:performance.now(),d:ms||650}}
+function camFor(){let p,t;
+ if(secOn&&mode!=='str'){const yy=mode==='fl'&&curF<5?H[curF]+1.2:8;t=[W-secX,yy,13.5];p=[t[0]-29,yy+9,6]}
+ else if(mode==='out'){t=[5.3,7.5,9];p=[-24,19,-27]}
+ else if(mode==='fl'){if(curF>=5){t=[5.3,17,12];p=[-14,38,-12]}else{const y=H[curF];t=[5.3,y+.3,curF===0?10.6:13.4];p=[t[0]-8,y+17.5,t[2]-13.5]}}
+ else if(mode==='ex'){t=[5.3,(4*EX+H[4])/2+1,13];p=[-34,46,-28]}
+ else if(mode==='mep'){t=[5.3,8.6,10];p=[-25,21,-21]}else{t=[5.3,5,10];p=[-24,16,-22]}
+ const T=new B.Vector3(...t),P=new B.Vector3(...p).sub(T).multiplyScalar(asp()).add(T);goCam(P.toArray(),t)}
+function setMode(m,f){mode=m;if(f!=null)curF=f;ctl.minDistance=1.5;if(m==='fl'){const fh=curF<5?H[curF+1]-H[curF]:3.6;if(!(cutH>0)||cutH>fh)cutH=Math.min(1.6,fh)}if(m!=='fl')measHint();applyState();camFor()}
+const V={floor:f=>{cutH=1.6;setMode('fl',f)}};
+/* selection */
+let selHelper=null,SEL=null;
+function highlight(o,isRoom){if(selHelper){scene.remove(selHelper);selHelper.geometry.dispose();selHelper=null}if(!o)return;o.updateWorldMatrix(true,true);const bb=new B.Box3().setFromObject(o);if(bb.isEmpty())return;if(isRoom)bb.max.y=bb.min.y+1.0;selHelper=new B.Box3Helper(bb,0xffc531);selHelper.material.depthTest=false;selHelper.material.transparent=true;selHelper.renderOrder=999;scene.add(selHelper)}
+const ownerOf=o=>{while(o){if(o.userData.info||o.userData.zone)return o;o=o.parent}return null};
+const under=(o,g)=>{let p=o;while(p){if(p===g)return true;p=p.parent}return false};
+function describe(ow){const inf=ow.userData.info;if(inf&&inf.kind==='room'){const v=roomView(inf.f,inf.key);v.acts=[['fly','Phóng tới phòng'],['inside','Nhìn trong phòng'],['floor','Xem cả '+FN[inf.f]]];return v}
+ ow.updateWorldMatrix(true,true);const bb=new B.Box3().setFromObject(ow),sz=bb.getSize(new B.Vector3());const off=(mode==='ex'&&inf&&inf.f!=null)?inf.f*EX:0;
+ const z=inf?inf.z:ow.userData.zone,ZZ=z&&Z[z];const kind=inf&&inf.kind;
+ const v={id:(inf&&inf.id)||('zone:'+z),ref:inf?{type:'obj',id:inf.id}:{type:'zone',z},t:(inf&&inf.t)||(ZZ?ZZ.t:'Chi tiết'),cat:((inf&&inf.c)||(ZZ?'Hạng mục':''))+(inf&&inf.f!=null?' · '+FN[inf.f]:''),w:(inf&&inf.n)||(ZZ?ZZ.w:''),z,k:[],rows:[],acts:[['fly','Phóng tới']]};
+ if(kind==='wall'){v.k.push([fmt(inf.L,2)+' m','Dài'],[fmt(inf.Hh,2)+' m','Cao'],[Math.round(inf.T*1000)+' mm','Dày']);v.rows.push(['Diện tích (trừ cửa)',fmt(inf.A,1)+' m²']);if(inf.br)v.rows.push(['Gạch ước','~'+fmtN(inf.A*inf.br)+' viên (gạch 220×105×60, chưa tính hao hụt)'],['Trát + sơn','~'+fmt(inf.A*2,1)+' m² (2 mặt)']);if(inf.glass)v.rows.push(['Kính','~'+fmt(inf.A,1)+' m² kính cường lực'])}
+ else if(kind==='door'){v.k.push([fmt(inf.w,2)+' m','Rộng ô '+(inf.win?'cửa sổ':'cửa')],[fmt(inf.h,2)+' m','Cao']);if(!inf.win)v.rows.push(['Rộng thông thủy','~'+fmt(inf.w-.1,2)+' m'])}
+ else if(kind==='slab'){const th=inf.f===0?.15:.12;v.k.push([fmt(inf.A,1)+' m²','Diện tích']);v.rows.push(['Bê tông','~'+fmt(inf.A*th,1)+' m³ (dày '+Math.round(th*1000)+' mm)'],['Thép','~'+fmtN(inf.A*th*90)+' kg (≈ 90 kg/m³)'],['Cốp pha','~'+fmt(inf.A,0)+' m² ván phủ phim + cây chống'])}
+ else if(kind==='col'){const vol=inf.cw*inf.cd*inf.h;v.k.push([inf.sec,'Tiết diện (mm)'],[fmt(inf.h,2)+' m','Cao']);v.rows.push(['Bê tông','~'+fmt(vol,2)+' m³'],['Thép','~'+Math.round(inf.h*(inf.cw>.24?19:12.5))+' kg'],['Cốp pha','~'+fmt(2*(inf.cw+inf.cd)*inf.h,1)+' m²'])}
+ else if(kind==='stair'){v.k.push([inf.n+' bậc','Số bậc'],[Math.round(inf.rh*1000)+' mm','Cao bậc'],[Math.round(inf.td*1000)+' mm','Rộng bậc']);v.rows.push(['Kiểu','Chữ U, 2 vế rộng 1,2 m, chiếu nghỉ giữa tầng'],['Độ dốc',fmt(Math.atan(inf.rh/inf.td)*180/Math.PI,1)+'°'],['Chiếu nghỉ','Sâu '+fmt(inf.land,2)+' m'],['Tay vịn','2 tầng: 0,9 m người lớn + 0,6 m cho trẻ; song đứng ≤ 10 cm'],['Đối chiếu','Bậc ≤ 120 mm, vế ≥ 1,2 m theo yêu cầu trường mầm non'])}
+ else v.k.push([fmt(sz.x,2)+' × '+fmt(sz.z,2)+' m','Rộng × sâu'],[fmt(sz.y,2)+' m','Cao']);
+ const px0=W-bb.max.x,px1=W-bb.min.x;if(bb.max.z<=YD+.05&&bb.min.z>=-.3)v.rows.push(['Vị trí','Trong sân: cách tường rào trái '+fmt(Math.max(px0,0),2)+'–'+fmt(px1,2)+' m, cách hàng rào trước '+fmt(Math.max(bb.min.z,0),2)+'–'+fmt(bb.max.z,2)+' m']);else if(bb.min.z>=YD-.7&&bb.max.z<=zr+.3)v.rows.push(['Vị trí','Cách tường trái '+fmt(Math.max(px0,0),2)+'–'+fmt(Math.min(px1,W),2)+' m · sâu '+fmt(Math.max(bb.min.z-YD,0),2)+'–'+fmt(Math.min(bb.max.z-YD,BD),2)+' m từ mép trước nhà']);
+ v.rows.push(['Cao độ',(bb.min.y-off<0?'':'+')+fmt(bb.min.y-off,2)+' → +'+fmt(bb.max.y-off,2)+' m']);
+ if(inf&&inf.rows)v.rows=inf.rows.concat(v.rows);return v}
+function selObj(ow){SEL=ow;const inf=ow.userData.info;highlight(ow,inf&&inf.kind==='room');renderView(describe(ow))}
+function selRoom(f,key){if(!(mode==='fl'&&curF===f)&&mode!=='ex'){cutH=1.6;setMode('fl',f)}const o=LV[f]&&LV[f].rooms[key];if(o){SEL=o;highlight(o,true);const v=roomView(f,key);v.acts=[['fly','Phóng tới phòng'],['inside','Nhìn trong phòng'],['floor','Xem cả '+FN[f]]];renderView(v)}else{SEL=null;highlight(null);renderView(roomView(f,key))}}
+function selRoomName(f,pre){const o=roomsOf(f).find(r=>r.name.indexOf(pre)===0);if(o)selRoom(f,o.key)}
+function selZone(z){const v=zoneView(z);SEL=findZone(z);highlight(SEL);renderView(v)}
+function findZone(z){let best=null;[yard,shell,vom,...LV.map(L=>L.g),mep,str].some(g=>{g.traverse(o=>{if(best)return;const zz=(o.userData.info&&o.userData.info.z)||o.userData.zone;if(zz===z&&!(o.userData.info&&o.userData.info.kind==='room'))best=o});return !!best});return best}
+function findId(id){let r=null;scene.traverse(o=>{if(!r&&o.userData.info&&o.userData.info.id===id)r=o});return r}
+function flyTo(o){if(!o)return;const inf=o.userData.info||{};const L=inf.f!=null?LV[inf.f]:null;
+ if(inf.kind==='room'){if(!(mode==='fl'&&curF===inf.f)&&mode!=='ex'){cutH=1.6;setMode('fl',inf.f)}}
+ else if(L&&mode!=='ex'&&(under(o,L.int)||under(o,L.ext))&&!(mode==='fl'&&curF===inf.f)&&!(mode==='out'&&under(o,L.ext))){cutH=1.6;setMode('fl',inf.f)}
+ else if(!o.visible||(under(o,mep)&&mode!=='mep')){setMode(under(o,mep)?'mep':under(o,str)?'str':'out')}
+ o.updateWorldMatrix(true,true);const bb=new B.Box3().setFromObject(o),c=bb.getCenter(new B.Vector3()),r=Math.max(bb.getSize(new B.Vector3()).length(),3);let dir=inf.kind==='room'?new B.Vector3(-.45,1,-.62):cam.position.clone().sub(ctl.target);dir.normalize();if(dir.y<.35){dir.y=.35;dir.normalize()}
+ goCam(c.clone().add(dir.multiplyScalar(r*1.35*asp())).toArray(),c.toArray());highlight(o,inf.kind==='room')}
+function insideRoom(f,key){cutH=H[f+1]-H[f]-.05;setMode('fl',f);cutH=H[f+1]-H[f]-.05;applyState();const o=roomsOf(f).find(r=>r.key===key);if(!o)return;const R=o.rects.reduce((a,b)=>((b.x1-b.x0)*(b.b-b.a)>(a.x1-a.x0)*(a.b-a.a)?b:a));const cx=(R.x0+R.x1)/2,cb=(R.a+R.b)/2,hx=(R.x1-R.x0)/2*.62,hb=(R.b-R.a)/2*.62;
+ ctl.minDistance=.1;highlight(null);goCam([FX(cx-hx),H[f]+1.55,zb(cb-hb)],[FX(cx),H[f]+1.1,zb(cb)],900);toast('Kéo để nhìn quanh phòng · cuộn để tiến lùi')}
+V3H.room=selRoom;V3H.zone=selZone;V3H.obj=id=>{const o=findId(id);if(o){selObj(o);flyTo(o)}else toast('Không còn vật này (có thể đã đổi công năng tầng 3)')};V3H.floor=f=>V.floor(f);
+V3H.act=a=>{if(a==='fly'){if(SEL)flyTo(SEL);else if(CUR&&CUR.z){const o=findZone(CUR.z);if(o){SEL=o;flyTo(o)}}}else if(a==='inside'&&CUR&&CUR.ref&&CUR.ref.type==='room')insideRoom(CUR.ref.f,CUR.ref.key);else if(a==='floor'&&CUR&&CUR.ref)V.floor(CUR.ref.f)};
+/* measure */
+let mA=null;const mmM=new B.MeshBasicMaterial({color:0xe11d48,depthTest:false}),mlM=new B.LineBasicMaterial({color:0xe11d48,depthTest:false});
+function measHint(t){$("measHint").textContent=t||'Đo: bấm điểm thứ nhất'}
+function measPt(p){const s=new B.Mesh(cg('ms',()=>new B.SphereGeometry(.07,10,8)),mmM);s.position.copy(p);s.renderOrder=998;meas.add(s);if(!mA){mA=p.clone();measHint('Đo: bấm điểm thứ hai');return}
+ const ln=new B.Line(new B.BufferGeometry().setFromPoints([mA,p]),mlM);ln.renderOrder=998;meas.add(ln);const d=mA.distanceTo(p),dh=Math.hypot(p.x-mA.x,p.z-mA.z),dv=Math.abs(p.y-mA.y);const el=document.createElement('div');el.className='lbl meas';el.innerHTML='<b>'+fmt(d,2)+' m</b>'+(dv>.05&&dh>.05?'<small>ngang '+fmt(dh,2)+' · đứng '+fmt(dv,2)+'</small>':'');const o=new B.CSS2DObject(el);o.position.copy(mA).add(p).multiplyScalar(.5);o.userData.cat='meas';meas.add(o);labels.push(o);mA=null;measHint('Đo: '+fmt(d,2)+' m · bấm tiếp để đo đoạn khác')}
+function clearMeas(){for(let k=meas.children.length-1;k>=0;k--){const c=meas.children[k];if(c.isCSS2DObject){labels.splice(labels.indexOf(c),1);c.element.remove()}meas.remove(c)}mA=null;measHint()}
+/* picking */
+const ray=new B.Raycaster(),mv=new B.Vector2();let down=null;
+function hits(e){const rc=ren.domElement.getBoundingClientRect();mv.x=(e.clientX-rc.left)/rc.width*2-1;mv.y=-(e.clientY-rc.top)/rc.height*2+1;ray.setFromCamera(mv,cam);const objs=[];[...LV.map(L=>L.g),shell,vom,yard,ground,mep,str].forEach(g=>{if(g.visible)g.traverseVisible(o=>{if(o.isMesh)objs.push(o)})});
+ return ray.intersectObjects(objs,false).filter(h=>{const ps=h.object.material.clippingPlanes;return !ps||!ps.some(p=>p.distanceToPoint(h.point)<-1e-4)})}
+ren.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+ren.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6){down=null;return}down=null;const hs=hits(e);
+ if(measOn){const h=hs.find(h=>h.object.material!==ghost)||hs[0];if(h)measPt(h.point);return}
+ const pref=hs.filter(h=>h.object.material!==ghost&&!h.object.userData.soft);
+ for(const h of (pref.length?pref:hs)){const ow=ownerOf(h.object);if(ow){selObj(ow);return}}});
+/* controls */
+$("flBtns").innerHTML=['T1','T2','T3','T4','T5','Mái'].map((n,i)=>`<button data-fl="${i}" aria-pressed="false" title="${FN[i]}">${n}</button>`).join('');
+$("flBtns").addEventListener('click',e=>{const b=e.target.closest('button');if(b){cutH=1.6;setMode('fl',+b.dataset.fl)}});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m==='fl')cutH=1.6;setMode(b.dataset.m)});
+$("cut").addEventListener('input',e=>{cutH=+e.target.value;applyState()});
+$("secx").addEventListener('input',e=>{secX=+e.target.value;$("secV").textContent=fmt(secX,2)+' m từ tường trái';applyState()});
+$("tSec").onclick=()=>{secOn=!secOn;applyState();camFor()};
+$("tDim").onclick=()=>{dimOn=!dimOn;applyState()};
+$("tLbl").onclick=()=>{lblOn=!lblOn;applyState()};
+$("tMeas").onclick=()=>{measOn=!measOn;if(!measOn)clearMeas();else{measHint();toast('Bấm 2 điểm trên mô hình để đo')}applyState()};
+$("measClr").onclick=clearMeas;
+$("bGate").onclick=()=>{gateOpen=gateOpen?0:1;$("bGate").setAttribute("aria-pressed",!!gateOpen);$("bGate").textContent=gateOpen?'Cổng mở':'Cổng đóng'};
+$("bVom").onclick=()=>{vomOn=!vomOn;$("bVom").setAttribute("aria-pressed",vomOn);applyState()};
+$("t3sel3d").addEventListener('change',e=>{t3=e.target.value;$("t3sel").value=t3;buildLevel(2);applyState();drawPlan();renderSum();if(!$("pRooms").hidden)renderRooms()});
+$("t3sel").addEventListener('change',()=>{$("t3sel3d").value=t3;buildLevel(2);applyState();renderSum()});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const t=ctl.target.clone(),a=asp();const o={front:[0,3,-28],'34':[-20,14,-22],top:[0,44,-.01],side:[-28,4,0]}[b.dataset.v];goCam(t.clone().add(new B.Vector3(...o).multiplyScalar(a)).toArray(),t.toArray())});
+const sec=$("mo-hinh");
+$("tFs").onclick=()=>{const on=!sec.classList.contains('fs');sec.classList.toggle('fs',on);document.body.style.overflow=on?'hidden':'';$("tFs").setAttribute('aria-pressed',on);$("tFs").textContent=on?'Thoát toàn màn hình':'Toàn màn hình';if(on&&sec.requestFullscreen&&!/iPhone|iPad/.test(navigator.userAgent))sec.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});setTimeout(size,60)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&sec.classList.contains('fs')){sec.classList.remove('fs');document.body.style.overflow='';$("tFs").setAttribute('aria-pressed',false);$("tFs").textContent='Toàn màn hình';setTimeout(size,60)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sec.classList.contains('fs')&&!document.fullscreenElement)$("tFs").click()});
+function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;ren.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+cam.position.set(-24,19,-27);ctl.target.set(5.3,7.5,9);applyState();camFor();
+window.EVO3D={scene,B,LV,cam,ctl,setMode,applyState,get mode(){return mode}};
+(function loop(){if(Math.abs(gateT-gateOpen)>0.001){gateT+=(gateOpen-gateT)*0.08;placeGate()}
+ if(tw){const k=Math.min(1,(performance.now()-tw.s)/tw.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(k>=1)tw=null}
+ ctl.update();ren.render(scene,cam);lr.render(scene,cam);requestAnimationFrame(loop)})();
+})()}
+}
+</script>
+</body>
+</html>
